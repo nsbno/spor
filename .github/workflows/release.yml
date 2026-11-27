@@ -43,50 +43,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Detect Published Packages
-        id: published
-        run: |
-          # Get published packages from changesets action output or detect from git diff
-          PUBLISHED_PACKAGES="${{ steps.changesets.outputs.publishedPackages }}"
-          
-          if [ -z "$PUBLISHED_PACKAGES" ]; then
-            # Fallback: detect packages with version changes
-            echo "No changesets output, detecting from package.json changes..."
-            PUBLISHED_PACKAGES=$(git diff HEAD~1 HEAD --name-only | \
-              grep -E 'packages/[^/]+/package.json' | \
-              while read file; do
-                dir=$(dirname "$file")
-                name=$(jq -r '.name' "$dir/package.json")
-                version=$(jq -r '.version' "$dir/package.json")
-                echo "{\"name\": \"$name\", \"version\": \"$version\"}"
-              done | jq -s '.')
-          fi
-          
-          echo "published_packages=$PUBLISHED_PACKAGES" >> $GITHUB_OUTPUT
-          echo "has_releases=$([ -z "$PUBLISHED_PACKAGES" ] && echo false || echo true)" >> $GITHUB_OUTPUT
-
-      - name: Create GitHub Releases
-        if: steps.published.outputs.has_releases == 'true'
-        run: |
-          PACKAGES='${{ steps.published.outputs.published_packages }}'
-          echo "$PACKAGES" | jq -r '.[] | @base64' | while read -r pkg; do
-            pkg_data=$(echo "$pkg" | base64 -d)
-            name=$(echo "$pkg_data" | jq -r '.name')
-            version=$(echo "$pkg_data" | jq -r '.version')
-            tag="${name}@${version}"
-            
-            echo "Creating release for $tag..."
-            gh release create "$tag" \
-              --generate-notes \
-              --title "$tag" || echo "Release $tag already exists or failed"
-          done
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Notify Slack on New Release
-        if: steps.published.outputs.has_releases == 'true'
+      - name: Notify Slack on New Release of @vygruppen/spor-react
+        if: steps.changesets.outputs.published == 'true'
         uses: ./.github/actions/slack-notify
         with:
           repo: ${{ github.repository }}
-          published_packages: ${{ steps.published.outputs.published_packages }}
+          published_packages: ${{ steps.changesets.outputs.publishedPackages }}
           webhook_url: ${{ secrets.SLACK_WEBHOOK_URL }}

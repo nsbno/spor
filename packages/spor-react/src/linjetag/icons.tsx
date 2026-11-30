@@ -78,7 +78,7 @@ const icons: Record<Variant, Record<Size, React.ComponentType>> = {
     lg: AltTransportFill30Icon,
   },
   walk: { sm: WalkFill18Icon, md: WalkFill24Icon, lg: WalkFill30Icon },
-  unknown: {
+  other: {
     sm: AltTransportFallbackFill18Icon,
     md: AltTransportFallbackFill24Icon,
     lg: AltTransportFallbackFill30Icon,

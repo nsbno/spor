@@ -38,7 +38,7 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       "airport-express-train": {},
       "vy-bus": {},
       "local-bus": {},
-      unknown: {},
+      other: {},
     },
     size: {
       ...travelTagSlotRecipe.variants?.size,

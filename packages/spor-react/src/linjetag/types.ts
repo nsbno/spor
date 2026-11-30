@@ -14,7 +14,7 @@ export type Variant =
   | "tram"
   | "alt-transport"
   | "walk"
-  | "unknown";
+  | "other";
 
 export type Size = "sm" | "md" | "lg";
 

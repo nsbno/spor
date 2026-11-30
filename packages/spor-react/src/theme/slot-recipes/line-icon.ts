@@ -84,7 +84,7 @@ export const lineIconSlotRecipe = defineSlotRecipe({
           color: "darkGrey",
         },
       },
-      unknown: {
+      other: {
         iconContainer: {
           backgroundColor: "linjetag.ukjent",
         },

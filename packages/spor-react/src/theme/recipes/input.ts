@@ -57,7 +57,13 @@ export const inputRecipe = defineRecipe({
           outlineColor: "outline.focus",
         },
         "&:-webkit-autofill, &:-webkit-autofill:focus": {
-          boxShadow: "0 0 0 1000px var(--spor-colors-surface-info-hover) inset",
+          _light: {
+            boxShadow: "0 0 0 1000px var(--spor-colors-surface-info) inset",
+          },
+          _dark: {
+            boxShadow:
+              "0 0 0 1000px var(--spor-colors-surface-info-active) inset",
+          },
           WebkitTextFillColor: "var(--spor-colors-text)",
         },
       },
@@ -81,7 +87,13 @@ export const inputRecipe = defineRecipe({
           outlineColor: "outline.focus",
         },
         "&:-webkit-autofill, &:-webkit-autofill:focus": {
-          boxShadow: "0 0 0 1000px var(--spor-colors-surface-info-hover) inset",
+          _light: {
+            boxShadow: "0 0 0 1000px var(--spor-colors-surface-info) inset",
+          },
+          _dark: {
+            boxShadow:
+              "0 0 0 1000px var(--spor-colors-surface-info-active) inset",
+          },
           WebkitTextFillColor: "var(--spor-colors-text)",
         },
       },

@@ -1,5 +1,12 @@
 # @vygruppen/spor-react
 
+## 15.0.1
+
+### Patch Changes
+
+- 425a814: Fix bug where table columns shift when opening and expanded table row
+- 9b80fc8: Adjust input autofill background color
+
 ## 15.0.0
 
 ### Major Changes

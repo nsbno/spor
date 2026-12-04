@@ -1,5 +1,13 @@
 # @vygruppen/spor-mcp-server
 
+## 2.2.15
+
+### Patch Changes
+
+- Updated dependencies [425a814]
+- Updated dependencies [9b80fc8]
+  - @vygruppen/spor-react@15.0.1
+
 ## 2.2.14
 
 ### Patch Changes

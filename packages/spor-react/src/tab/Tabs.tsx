@@ -3,8 +3,9 @@ import {
   RecipeVariantProps,
   Tabs as ChakraTabs,
   TabsRootProps as ChakraTabsRootProps,
+  TabsTriggerProps as ChakraTabsTriggerProps,
 } from "@chakra-ui/react";
-import { PropsWithChildren } from "react";
+import { Children, PropsWithChildren } from "react";
 
 import { tabsSlotRecipe } from "../theme/slot-recipes/tabs";
 
@@ -50,7 +51,8 @@ export type TabsProps = Exclude<
 > &
   PropsWithChildren<TabsVariantProps> & {
     /** Defaults to `core` */
-    variant?: "core" | "accent";
+    variant?: "core" | "accent" | "floating";
+    type?: "line" | "enclosed";
     /** Defaults to `sm` */
     size?: "xs" | "sm" | "md" | "lg";
     /** If Tabs should take up the full width or not. Defaults to `false` */
@@ -64,11 +66,36 @@ export const Tabs = ({
 }: TabsProps & {
   ref?: React.Ref<HTMLDivElement>;
 }) => {
-  const { variant = "core", size = "sm" } = props;
-  return <ChakraTabs.Root {...props} ref={ref} variant={variant} size={size} />;
+  const { variant = "core", size = "sm", type = "enclosed" } = props;
+  return (
+    <ChakraTabs.Root
+      {...props}
+      ref={ref}
+      variant={variant}
+      type={type}
+      size={size}
+    />
+  );
 };
 
 export const TabsList = ChakraTabs.List;
-export const TabsTrigger = ChakraTabs.Trigger;
+/**
+ * Text children are wrapped in a span carrying the label as `data-text`.
+ * The recipe uses it to reserve the bold width, so selecting a tab doesn't shift its siblings.
+ */
+export const TabsTrigger = ({
+  children,
+  ...props
+}: ChakraTabsTriggerProps & { ref?: React.Ref<HTMLButtonElement> }) => (
+  <ChakraTabs.Trigger {...props}>
+    {Children.map(children, (child) =>
+      typeof child === "string" ? (
+        <span data-text={child}>{child}</span>
+      ) : (
+        child
+      ),
+    )}
+  </ChakraTabs.Trigger>
+);
 export const TabsIndicator = ChakraTabs.Indicator;
 export const TabsContent = ChakraTabs.Content;

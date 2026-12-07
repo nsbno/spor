@@ -84,6 +84,11 @@ export const lineIconSlotRecipe = defineSlotRecipe({
           color: "darkGrey",
         },
       },
+      other: {
+        iconContainer: {
+          backgroundColor: "linjetag.ukjent",
+        },
+      },
       walk: {
         title: {
           color: "text",
@@ -113,6 +118,17 @@ export const lineIconSlotRecipe = defineSlotRecipe({
       lg: {
         iconContainer: {
           borderRadius: "sm",
+        },
+      },
+    },
+    disabled: {
+      true: {
+        iconContainer: {
+          backgroundColor: "surface.disabled",
+          color: "icon.disabled",
+        },
+        icon: {
+          color: "icon.disabled",
         },
       },
     },

@@ -9,6 +9,8 @@ minimumReleaseAgeExclude:
   # First Chakra whose @zag-js/toast handles the "critical" toast type.
   # Passes the age check on 2026-11-10. Remove then.
   - "@chakra-ui/react@3.38.0"
+  # Fixes critical GHSA-ghv9-86vm-4v8m. Passes the age check on 2026-12-05. Remove then.
+  - "cross-spawn@7.1.0"
 
 preferFrozenLockfile: true
 # Without this, the react-native-svg peer of spor-icon-react-native pulls in all of react-native.

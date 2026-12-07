@@ -1,5 +1,74 @@
 # @vygruppen/spor-icon-react
 
+## 5.3.0
+
+### Minor Changes
+
+- 38ddc31: Add icons for alt transport fallback
+
+### Patch Changes
+
+- 07c6223: Remove peer dependencies the icons don't use, and widen the `react-native-svg` peer range.
+
+  `@vygruppen/spor-icon-react-native` no longer lists `react-native` or `@shopify/restyle` as peers. The icons only import `react`, `react-native-svg` and your app's `app/spor` module. `react-native-svg` still requires `react-native` itself.
+
+  The `react-native-svg` peer range now covers versions 12.3 through 15, so apps on newer versions no longer get a peer warning.
+
+  `@vygruppen/spor-icon-react` no longer lists `react-dom` as a peer. It only imports `react` and `@chakra-ui/react`.
+
+## 5.2.0
+
+### Minor Changes
+
+- 3cb26f9: Add "send" icon
+
+### Patch Changes
+
+- 1983ec0: Build with tsup 8 and target ES2024. The output was previously built for `node16` (`spor-icon-react`: ES2017, `spor-icon-react-native`: ES2020).
+
+## 5.1.2
+
+### Patch Changes
+
+- d697199: Fix `createToast({ variant: "critical" })` crashing by requiring `@chakra-ui/react` 3.38 or newer. The `@zag-js/toast` version bundled with Chakra 3.35–3.37 threw on toast types it didn't know, and `critical` is a Spor-only type.
+
+## 5.1.1
+
+### Patch Changes
+
+- 224c251: Add caution icon
+
+## 5.1.0
+
+### Minor Changes
+
+- 9812e49: Add gift card icons (fill and outline, 18, 24, 30 sizes)
+
+## 5.0.4
+
+### Patch Changes
+
+- ee08c36: Add "log out" icon
+
+## 5.0.3
+
+### Patch Changes
+
+- 1272e1d: RadioCard bug: make the children of a RadioCard to by default be placed in a column instead of a row.
+
+## 5.0.2
+
+### Patch Changes
+
+- 5ee8079: Prevent id minification to avoid clip path collisions when multiple icons are on the same page
+
+## 5.0.1
+
+### Patch Changes
+
+- 5535288: New colors for the info, success, and error icons.
+- 4d64409: Add icons for thumbs up and down
+
 ## 5.0.0
 
 ### Major Changes

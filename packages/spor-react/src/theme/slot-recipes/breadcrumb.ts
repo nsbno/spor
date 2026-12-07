@@ -1,11 +1,13 @@
 import { defineSlotRecipe } from "@chakra-ui/react";
-import tokens from "@vygruppen/spor-design-tokens";
 
 import { breadcrumbAnatomy } from "./anatomy";
 
 export const breadcrumbSlotRecipe = defineSlotRecipe({
   slots: breadcrumbAnatomy.keys(),
   base: {
+    root: {
+      color: "text",
+    },
     list: {
       display: "inline-flex",
       flexWrap: "wrap",
@@ -14,11 +16,10 @@ export const breadcrumbSlotRecipe = defineSlotRecipe({
     },
     link: {
       cursor: "pointer",
-      padding: 0.5,
       borderRadius: "xs",
+      textDecoration: "underline",
     },
     currentLink: {
-      borderRadius: "xs",
       cursor: "default",
     },
     separator: {
@@ -33,12 +34,10 @@ export const breadcrumbSlotRecipe = defineSlotRecipe({
       core: {
         link: {
           _hover: {
-            outlineColor: "outline.core.hover",
-            outlineWidth: tokens.size.stroke.md,
-            outlineStyle: "solid",
+            textDecoration: "none",
+
             _active: {
               backgroundColor: "surface.core.active",
-              outline: "none",
             },
           },
         },

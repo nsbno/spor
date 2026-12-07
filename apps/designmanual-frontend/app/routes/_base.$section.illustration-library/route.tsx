@@ -44,19 +44,15 @@ function getUrlWithIllustrationSearchParameters(url: URL): URL | null {
   }
 
   if (!url.searchParams.has("sort")) {
-    url.searchParams.set("sort", "name");
+    url.searchParams.set("sort", "added");
     changed = true;
   }
 
   return changed ? url : null;
 }
 
-export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const url = new URL(request.url);
-
-  const updatedUrl = getUrlWithIllustrationSearchParameters(
-    new URL(request.url),
-  );
+export const loader = async ({ url }: LoaderFunctionArgs) => {
+  const updatedUrl = getUrlWithIllustrationSearchParameters(new URL(url));
   if (updatedUrl) {
     return redirect(
       updatedUrl.pathname + "?" + updatedUrl.searchParams.toString(),

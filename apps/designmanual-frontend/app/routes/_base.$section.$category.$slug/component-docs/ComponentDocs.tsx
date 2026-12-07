@@ -16,7 +16,7 @@ import { PortableText } from "~/features/portable-text/PortableText";
 import { CodeBlock } from "../../../features/portable-text/code-block/CodeBlock";
 import { LinkableHeading } from "../../../features/portable-text/LinkableHeading";
 
-export type Component = {
+type Component = {
   name: string;
   content: unknown[];
   props: {
@@ -33,10 +33,12 @@ type ComponentDocsProps = {
   component: Component;
 };
 export const ComponentDocs = ({ component }: ComponentDocsProps) => {
-  const visibleProps = component.props?.filter((property) => {
-    const platform = property.platform ?? "react, react-native";
-    return platform.split(", ").includes("react");
-  });
+  const visibleProps = component.props
+    ?.filter((property) => {
+      const platform = property.platform ?? "react, react-native";
+      return platform.split(", ").includes("react");
+    })
+    ?.toSorted((a, b) => a.name.localeCompare(b.name));
   return (
     <Box key={component.name} as="section" marginBottom={9}>
       <LinkableHeading as="h3" variant="sm" marginBottom={1}>
@@ -55,7 +57,7 @@ export const ComponentDocs = ({ component }: ComponentDocsProps) => {
             Props
           </Heading>
           <Box overflowX="auto" marginTop={3}>
-            <Table variant="core" colorPalette="grey" maxWidth="100%">
+            <Table maxWidth="100%">
               <TableHeader>
                 <TableRow>
                   <TableColumnHeader>Name</TableColumnHeader>

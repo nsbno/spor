@@ -1,5 +1,311 @@
 # @vygruppen/spor-react
 
+## 15.0.0
+
+### Major Changes
+
+- 05241b0: `@chakra-ui/react` is now a peer dependency (`^3.38.0`), so your app and Spor share one copy. Chakra's provider and theme live in React context, so two copies break theming.
+
+  npm and pnpm install peers automatically. On Yarn, or if your app uses a Chakra version below 3.38, install or upgrade it yourself:
+
+  ```sh
+  npm install @chakra-ui/react@^3.38.0
+  ```
+
+### Minor Changes
+
+- d53572a: Add new default train variant for line tags
+
+### Patch Changes
+
+- 07c6223: Internal modules import each other directly instead of through the package index, and `package.json` exports gain a `@vygruppen/source` condition for the Spor monorepo's dev server. Nothing changes for consumers.
+- b1e9c10: Updated patch and minor tooling dependencies to the latest compatible versions.
+- 07c6223: `CountryCodeSelect` now has its calling codes built in, so `awesome-phonenumber` is no longer a dependency.
+- 56933bf: Dialog and Drawer: add a outline.floating and adjust the boxshadow to be a bit smaller
+- 07c6223: - Drop the `react-icons` dependency. `ColorModeButton` now uses the Spor `ThemeOutline24Icon` and `ThemeFill24Icon` instead of `LuSun` and `LuMoon`.
+  - Add `useDebounceCallback` (from `usehooks-ts`) to the exports.
+- 7d632d4: TravelTag, InfoTag, and LineIcon: Improve styling in disabled state.
+- Updated dependencies [38ddc31]
+- Updated dependencies [07c6223]
+- Updated dependencies [07c6223]
+- Updated dependencies [07c6223]
+- Updated dependencies [8db9d43]
+- Updated dependencies [0d96b03]
+  - @vygruppen/spor-icon-react@5.3.0
+  - @vygruppen/spor-loader@0.7.2
+  - @vygruppen/spor-design-tokens@8.1.0
+
+## 14.2.1
+
+### Patch Changes
+
+- e6116c9: Update surface.service.highlight tokens for the vy-digital and cargonet theme. Also update the ServiceAlert to use surface.service.highlight token to make it darker
+- d5fa685: - Update the primary variant of TextLink to use the current text-color instead of text.core.
+  - Update AlertIcon to use the icon token for its color. Remove the styling that applies the icon token to all SVGs within Alert, as this overrides the styling of icons inside other components placed in the Alert.
+- Updated dependencies [e6116c9]
+  - @vygruppen/spor-design-tokens@8.0.1
+
+## 14.2.0
+
+### Minor Changes
+
+- 3369b8e: Make `@emotion/react` a peer dependency instead of a regular dependency.
+
+  Previously `spor-react` could load its own copy of `@emotion/react`, separate from the app's copy. When that happened, `SporProvider` and Chakra used a different Emotion context than the app's `CacheProvider`, so SSR style extraction and custom Emotion caches silently missed spor's styles.
+
+  If your app does not already depend on `@emotion/react`, add it:
+
+  ```sh
+  npm install @emotion/react
+  ```
+
+  npm 7+ and pnpm 8+ install missing peer dependencies automatically.
+
+- b26eb75: Add optional "useSporFonts" prop to the SporProvider that will decide whether font-faces are defined or not in the provider. Default value is true.
+
+### Patch Changes
+
+- 1983ec0: Build with tsup 8 and target ES2024. The output was previously built for `node16` (`spor-icon-react`: ES2017, `spor-icon-react-native`: ES2020).
+- f36ec90: Design tokens: Update all status outlines (outline.[status].default) to become darker in lightmode, and lighter in darkmode. This is to prevent the colors to blend in with the surface.[status].hover colors
+
+  Badge and Alert: Update styling from using outline.default to outline.core.highlight
+
+- c37ec21: Clean up package dependencies.
+  - **`@vygruppen/spor-react`**: Move `@react-types/datepicker` and `@react-types/shared` to `dependencies`. The published type declarations import from them, so consumers need them to type-check.
+  - **`@vygruppen/spor-codemods`**: Stop installing `@vygruppen/spor-react` with the codemods, since only the test fixtures use it. Remove the `jscodeshift` peer dependency, since the package already depends on `jscodeshift` directly.
+  - **`@vygruppen/spor-mcp-server`**: Remove the unused `@sanity/client` dependency.
+  - **`@vygruppen/oxlint-config`**: Add `@vygruppen/spor-design-tokens` as a dev dependency.
+
+- 46d6a65: Checkbox: Cursor becomes a pointer on hover. Remove focus-outline after interacting with the element.
+- 6d1383e: Change Input to use minHeight instead of height to improve accessibility
+- 06b024d: StaticCard: spread the css-prop with the recipe styling
+- dc51ede: Dialog: remove pointerevents on DialogPositioner and animation if dialog is non-modal
+- Updated dependencies [1983ec0]
+- Updated dependencies [ce24281]
+- Updated dependencies [f36ec90]
+- Updated dependencies [f4e458b]
+- Updated dependencies [3cb26f9]
+  - @vygruppen/spor-loader@0.7.1
+  - @vygruppen/spor-icon-react@5.2.0
+  - @vygruppen/spor-design-tokens@8.0.0
+
+## 14.1.1
+
+### Patch Changes
+
+- d697199: Fix `createToast({ variant: "critical" })` crashing by requiring `@chakra-ui/react` 3.38 or newer. The `@zag-js/toast` version bundled with Chakra 3.35–3.37 threw on toast types it didn't know, and `critical` is a Spor-only type.
+- aa582ae: Export the SporStatusToken type, which represents all possible values that can be assigned to data-color.
+- Updated dependencies [d697199]
+  - @vygruppen/spor-icon-react@5.1.2
+
+## 14.1.0
+
+### Minor Changes
+
+- 7a92bed: Checkbox: Add indeterminate state for checkbox when checked="indeterminate"
+
+### Patch Changes
+
+- 586073f: Date and Timepicker: Adjust the styling so they follow the size standard where the height is 54px (md) and 42px (small).
+- fd052cb: Autocomplete: fix spacing between icon and label when using autocomplete in size small
+- Updated dependencies [cbc7d01]
+  - @vygruppen/spor-design-tokens@7.0.1
+  - @vygruppen/spor-icon-react@5.1.1
+
+## 14.0.2
+
+### Patch Changes
+
+- 7fbbc5c: Update cargonet, teknologi, and utvikling theme to include new tokens. Add chakra's tooltip props to the Tooltip component
+- Updated dependencies [7fbbc5c]
+  - @vygruppen/spor-design-tokens@7.0.0
+
+## 14.0.1
+
+### Patch Changes
+
+- 224c251: Add caution icon
+- Updated dependencies [224c251]
+  - @vygruppen/spor-icon-react@5.1.1
+
+## 14.0.0
+
+### Major Changes
+
+- e09458f: Adds the `data-color` property to all Spor components. Set it to a status (`success`, `info`, `warning`, `critical`, `caution`, `neutral`, `notice`, or `service`) to change the default values of the `accent`, `brand`, `core`, `ghost`, and `floating` color tokens on that component and its children. For example, `data-color="info"` makes `surface.accent` resolve to `surface.info`.
+
+  Breaking changes:
+  - In `Alert`, replace the `variant` prop with `data-color` (for example, change `variant="info"` to `data-color="info"`).
+  - Components that used the `colorPalette` prop, such as `Badge` and `StaticCard`, now use `data-color` instead.
+  - Feedback icons (such as info, error, and success ) no longer have a preset color, so their color can follow the `data-color` value.
+  - The Toast `error` variant has been renamed to `critical`.
+
+  Migration
+  A new script has been added to the spor-codemods package. Please read the Readme for instructions on how to use it.
+
+- 540ec49: Update table with new design. Adds expandable table rows, stripes and new variant - accent.
+  Breaking! Removes core variant
+
+### Patch Changes
+
+- Updated dependencies [e09458f]
+  - @vygruppen/spor-design-tokens@6.0.0
+  - @vygruppen/spor-icon-react@5.1.0
+
+## 13.8.2
+
+### Patch Changes
+
+- 86d5ce7: ServiceAlert: use text.service and icon.service tokens instead of text.brand and icon.brand
+- Updated dependencies [9812e49]
+  - @vygruppen/spor-icon-react@5.1.0
+
+## 13.8.1
+
+### Patch Changes
+
+- f54a9cd: Dialog: Remove backdrop background when dialog is set to be a modal
+- bafddc3: Datepicker: Improve accessibility by solving focus-order issue in calendar navigation
+- c205685: AttachedInputs: remove override on zIndex on child components to solve bugs where elements such as errorText and selectItems got placed behind the inputfield
+- Updated dependencies [32d1fc4]
+  - @vygruppen/spor-design-tokens@5.1.2
+
+## 13.8.0
+
+### Minor Changes
+
+- d5a0149: RadioGroup: Introduce invalid state for RadioGroup, Radio, and RadioCard.
+
+### Patch Changes
+
+- 988b0ad: Select: adjust the styling of select-items to make them similar to the ones in Autocomplete
+- 64589d0: Tabs: Added indicator with animation when navigating between tabtriggers.
+- Updated dependencies [ee08c36]
+  - @vygruppen/spor-icon-react@5.0.4
+
+## 13.7.2
+
+### Patch Changes
+
+- ff28880: RadioCard: Make children take 100% width
+
+## 13.7.1
+
+### Patch Changes
+
+- 15a6c48: Badge: Added outline on badges
+- e4c369c: truncate long select labels when selected
+- ac7ec72: Remove aria-hidden property from Field component to support better screen reading of form elements.
+- 1272e1d: RadioCard bug: make the children of a RadioCard to by default be placed in a column instead of a row.
+- Updated dependencies [1272e1d]
+  - @vygruppen/spor-icon-react@5.0.3
+
+## 13.7.0
+
+### Minor Changes
+
+- b80fda2: Toast: Introduce "inverted" as a prop, that uses darkmode colors in lightmode, and lightmode colors in darkmode.
+- a1d5a12: Autocomplete: add a size-prop that can be set to either 'md' or 'sm'.
+
+### Patch Changes
+
+- e6bfa69: override safari autofill for input fields with spor colors
+- 6d0bf57: TextLink: Add non-breaking space for external icon so that it never breaks over to a newline alone.
+- 022e894: Separator: Change borderColor of the dashed separator to use the outline.default token
+  InputChip: Adjust the height of the different sizes to match with design.
+  TextLink: Change the ExternalLink-Icon to be of size 30x30 when TextLink is of size "lg"
+- Updated dependencies [783c84f]
+  - @vygruppen/spor-design-tokens@5.1.1
+
+## 13.6.0
+
+### Minor Changes
+
+- ce5b9e0: Add new VyTeknologi brand theme and deprecate VyUtvikling
+  - New `Brand.VyTeknologi` theme, usable with `<SporProvider theme={themes[Brand.VyTeknologi]}>`
+  - Three new color palettes with 12 steps each: `teal`, `pink` and `violet`, with named aliases (e.g. `grape` → `violet.900`, `moss` → `teal.700`, `jam` → `pink.800`)
+  - The existing `pink` alias (→ `red.50`) still resolves as before; the new range is available as `pink.50`–`pink.1100`
+  - `Brand.VyUtvikling` and `vyUtviklingColors` are marked as `@deprecated` — migrate to `Brand.VyTeknologi`
+  - The MCP server's `get_spor_tokens` tool now accepts `vyTeknologi` as a theme
+
+### Patch Changes
+
+- Updated dependencies [ce5b9e0]
+  - @vygruppen/spor-design-tokens@5.1.0
+
+## 13.5.0
+
+### Minor Changes
+
+- 44c4594: Date and time picker: Add `size` prop with `"sm"` and `"md"` variants (defaults to `"md"`)
+- bc0f4b4: RadioCards: Add "showIndicator" as an optional prop. If true, show a radiobutton-indicator on the left side of the content.
+- 3ca4098: Toast: Add action and closable props to Toast component for enhanced functionality
+
+## 13.4.6
+
+### Patch Changes
+
+- 4500a7b: Select: Fix border radius and spacing when dropdown opens above the trigger
+- Updated dependencies [cc9028e]
+- Updated dependencies [5ee8079]
+  - @vygruppen/spor-design-tokens@5.0.6
+  - @vygruppen/spor-icon-react@5.0.2
+
+## 13.4.5
+
+### Patch Changes
+
+- 5b62e2e: Time/Date-picker: Make the fontsize of the label smaller
+
+## 13.4.4
+
+### Patch Changes
+
+- 5535288: New colors for the info, success, and error icons.
+- Updated dependencies [5535288]
+- Updated dependencies [4d64409]
+  - @vygruppen/spor-icon-react@5.0.1
+
+## 13.4.3
+
+### Patch Changes
+
+- dea15ec: Solve accessibility problems: 1) adjust width of calendar-view in DatePicker to not overflow the screens view. 2) add asterisk to TimePicker when set to required. 3) Remove aria-assertive on errormessage in TimePicker.
+- 3426845: Add aria-labels to dateTime segments in TimePicker
+- dc7f5af: Add paddingleft to textarea and change the color of surface.ghost.hover in Vy-Digital theme
+- Updated dependencies [3b905c8]
+- Updated dependencies [5aabe19]
+- Updated dependencies [dc7f5af]
+  - @vygruppen/spor-design-tokens@5.0.5
+
+## 13.4.2
+
+### Patch Changes
+
+- 5e1ff50: Dialog: add possibility to send positioner-props to Chakra's positioner
+- b395020: Add brightRed colorPalette to Badge
+- c976a77: Breadcrumb: change styling of links to have an underline
+- 5a65a8e: AttachedInputs: removed "!important"-tag on styling, and added "flipButtonProps" as a prop to the AttahcedInput component to make it possible to override the styling of the button.
+
+## 13.4.1
+
+### Patch Changes
+
+- e5b9c5e: Added customization option for travel and info tags `descriptionProps` & `titleProps`
+- b6495d6: Update TravelTag background colours and walk LineIcon dark mode colour
+
+## 13.4.0
+
+### Minor Changes
+
+- 6412d40: Add size variant with options between small and medium for form elements, including Input, PasswordInput, PhonenumberInput, SearchInput, and Select
+
+### Patch Changes
+
+- e864f09: Phonenumber input: remove red border from countrycode select when invalid
+- 17a00b7: Remove padding around link in breadcrumb to prevent text from moving 3px when navigating between elements
+  - @vygruppen/spor-icon-react@5.0.0
+
 ## 13.3.2
 
 ### Patch Changes

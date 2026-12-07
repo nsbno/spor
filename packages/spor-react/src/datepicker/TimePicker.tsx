@@ -1,16 +1,18 @@
 "use client";
 import { BoxProps, useFieldContext } from "@chakra-ui/react";
 import { CalendarDateTime } from "@internationalized/date";
-import { TimeValue } from "@react-types/datepicker";
 import {
   DropdownLeftFill18Icon,
+  DropdownLeftFill24Icon,
   DropdownRightFill18Icon,
+  DropdownRightFill24Icon,
 } from "@vygruppen/spor-icon-react";
-import { useTimeFieldState } from "react-stately";
+import { TimeValue, useTimeFieldState } from "react-stately";
 
+import { IconButton } from "@/button";
+import { createTexts, useTranslation } from "@/i18n";
 import { Field, FieldBaseProps } from "@/input/Field";
 
-import { createTexts, IconButton, useTranslation } from "..";
 import { StyledField } from "./StyledField";
 import { TimeField } from "./TimeField";
 import { getCurrentTime, useCurrentLocale } from "./utils";
@@ -50,6 +52,11 @@ type TimePickerProps = Omit<BoxProps, "defaultValue" | "onChange"> &
      * Defaults to "core".
      */
     variant?: "core" | "floating" | "ghost";
+    /**
+     * The size of the time picker.
+     * Defaults to "md".
+     */
+    size?: "sm" | "md";
   };
 /** A time picker component.
  *
@@ -77,6 +84,7 @@ export const TimePicker = ({
   minuteInterval = 30,
   disabled: isDisabledExternally = false,
   name,
+  size = "md",
   ...boxProps
 }: TimePickerProps) => {
   const { disabled: fieldDisabled, invalid: fieldInvalid } =
@@ -137,16 +145,14 @@ export const TimePicker = ({
     <Field as="time" {...boxProps}>
       <StyledField
         width="fit-content"
-        paddingX={2}
         alignItems="center"
         justifyContent="space-between"
-        gap={2}
         opacity={isDisabled ? 0.5 : 1}
         pointerEvents={isDisabled ? "none" : "auto"}
         aria-disabled={isDisabled}
-        aria-live="assertive"
         aria-label={ariaLabel}
         position="relative"
+        size={size}
         {...boxProps}
       >
         <IconButton
@@ -155,7 +161,13 @@ export const TimePicker = ({
           borderRadius="xs"
           aria-label={backwardsLabel}
           title={backwardsLabel}
-          icon={<DropdownLeftFill18Icon />}
+          icon={
+            size == "sm" ? (
+              <DropdownLeftFill18Icon />
+            ) : (
+              <DropdownLeftFill24Icon />
+            )
+          }
           onClick={handleBackwardsClick}
           disabled={isDisabled}
           style={isDisabled ? { backgroundColor: "transparent" } : {}}
@@ -168,7 +180,13 @@ export const TimePicker = ({
           borderRadius="xs"
           aria-label={forwardsLabel}
           title={forwardsLabel}
-          icon={<DropdownRightFill18Icon />}
+          icon={
+            size == "sm" ? (
+              <DropdownRightFill18Icon />
+            ) : (
+              <DropdownRightFill24Icon />
+            )
+          }
           onClick={handleForwardClick}
           disabled={isDisabled}
           style={isDisabled ? { backgroundColor: "transparent" } : {}}

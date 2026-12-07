@@ -1,7 +1,6 @@
-import { groq } from "@sanity/groq-store";
 import { Box, Flex } from "@vygruppen/spor-react";
+import groq from "groq";
 import { LoaderFunctionArgs, useLoaderData } from "react-router";
-import invariant from "tiny-invariant";
 
 import {
   resolveAccordionGroq,
@@ -11,6 +10,7 @@ import {
   resolveFileListGroq,
   resolveImageAndTextListGroq,
   resolveImageBlockGroq,
+  resolveImageBlockSquareGroq,
   resolveImageCardListGroq,
   resolveLinkButtonGroq,
   resolveNonClickableBoxListGroq,
@@ -25,8 +25,12 @@ import { getClient } from "~/utils/sanity/client";
 import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-  invariant(params.section, "Expected params.section");
-  invariant(params.page, "Expected params.page");
+  if (!params.section) {
+    throw new Error("Expected params.section");
+  }
+  if (!params.page) {
+    throw new Error("Expected params.page");
+  }
   const draftId = new URL(request.url).searchParams.get("preview") ?? null;
   const draftMode =
     new URL(request.url).searchParams.get("sanity-preview-perspective") ===
@@ -40,6 +44,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       ...,
       ${resolveImageCardListGroq()},
       ${resolveImageBlockGroq()},
+      ${resolveImageBlockSquareGroq()},
       ${resolveTextBlocksGroq()},
       ${resolveImageAndTextListGroq()},
       ${resolveArticleHeaderGroq()},
@@ -92,7 +97,6 @@ export default function Index() {
           position="fixed"
           overflow="auto"
           right={0}
-          paddingLeft={1}
           paddingTop={3}
           top={`${headerOffset}px`}
           transition="all .3s linear"

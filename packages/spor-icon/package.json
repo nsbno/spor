@@ -1,6 +1,6 @@
 {
   "name": "@vygruppen/spor-icon",
-  "version": "3.6.0",
+  "version": "4.2.0",
   "main": "./dist/spor-icons.zip",
   "type": "module",
   "license": "MIT",
@@ -16,13 +16,8 @@
     "directory": "packages/spor-icon"
   },
   "scripts": {
-    "clean": "rimraf dist",
-    "prebuild": "pnpm clean",
-    "build": "mkdir dist && bestzip dist/spor-icons.zip svg/*",
-    "dev": "chokidar 'svg/**/*' -c 'pnpm build'"
-  },
-  "devDependencies": {
-    "bestzip": "^2.2.1",
-    "chokidar-cli": "^3.0.0"
+    "clean": "rm -rf dist",
+    "prebuild": "pnpm run clean",
+    "build": "mkdir -p dist && zip -r -X -9 -q dist/spor-icons.zip svg/*"
   }
 }

@@ -23,6 +23,11 @@ export const dialogSlotRecipe = defineSlotRecipe({
         animationName: "fade-out",
         animationDuration: "moderate",
       },
+      "&:has(~ [data-part='positioner'] [aria-modal='false'])": {
+        background: "none",
+        pointerEvents: "none",
+        animation: "none",
+      },
     },
     positioner: {
       display: "flex",
@@ -38,15 +43,17 @@ export const dialogSlotRecipe = defineSlotRecipe({
     },
     content: {
       display: "flex",
-      backgroundColor: "bg",
+      backgroundColor: "surface.floating",
+      color: "text",
       flexDirection: "column",
       position: "relative",
       width: "full",
-      outline: 0,
       borderRadius: "lg",
       marginY: "3.75rem",
       textStyle: "sm",
-      boxShadow: "lg",
+      boxShadow: "md",
+      outline: "1px solid",
+      outlineColor: "outline.floating",
       _open: {
         animationDuration: "moderate",
       },

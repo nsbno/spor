@@ -14,7 +14,6 @@ import {
   WarningFill18Icon,
   WarningFill24Icon,
 } from "@vygruppen/spor-icon-react";
-import clsx from "clsx";
 import { PropsWithChildren } from "react";
 
 import { travelTagSlotRecipe } from "../theme/slot-recipes/travel-tag";
@@ -102,24 +101,24 @@ function renderDeviationLevelIcon(
   switch (deviationLevel) {
     case "critical": {
       return size === "lg" ? (
-        <ErrorFill24Icon css={css} />
+        <ErrorFill24Icon color="icon.critical.highlight" css={css} />
       ) : (
-        <ErrorFill18Icon css={css} />
+        <ErrorFill18Icon color="icon.critical.highlight" css={css} />
       );
     }
     case "major":
     case "minor": {
       return size === "lg" ? (
-        <WarningFill24Icon css={css} />
+        <WarningFill24Icon color="icon.warning.highlight" css={css} />
       ) : (
-        <WarningFill18Icon css={css} />
+        <WarningFill18Icon color="icon.warning.highlight" css={css} />
       );
     }
     case "info": {
       return size === "lg" ? (
-        <InformationFill24Icon css={css} />
+        <InformationFill24Icon color="icon.info.highlight" css={css} />
       ) : (
-        <InformationFill18Icon css={css} />
+        <InformationFill18Icon color="icon.info.highlight" css={css} />
       );
     }
     default: {
@@ -139,6 +138,8 @@ export const TravelTag = function TravelTag({
   foregroundColor,
   backgroundColor,
   customIconVariant,
+  descriptionProps,
+  titleProps,
   ...rest
 }: TravelTagProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -155,7 +156,6 @@ export const TravelTag = function TravelTag({
       css={styles.container}
       aria-disabled={disabled}
       ref={ref}
-      className={clsx("light", rest.className)}
       backgroundColor={backgroundColor}
       {...rest}
     >
@@ -172,13 +172,13 @@ export const TravelTag = function TravelTag({
       />
       <Box css={styles.textContainer}>
         {title && (
-          <Box as="span" css={styles.title}>
+          <Box as="span" css={styles.title} {...titleProps}>
             {title}
           </Box>
         )}
         {title && description && " "}
         {description && (
-          <Box as="span" css={styles.description}>
+          <Box as="span" css={styles.description} {...descriptionProps}>
             {description}
           </Box>
         )}

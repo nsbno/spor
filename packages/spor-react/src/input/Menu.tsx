@@ -21,7 +21,11 @@ import {
 import { ReactNode, Ref } from "react";
 import { createContext, useContext } from "react";
 
-import { Button, ButtonProps, Checkbox } from "..";
+import { Button, ButtonProps } from "@/button";
+import { DataColorProvider, useDataColor } from "@/data-color-context";
+import { SporStatusToken } from "@/theme/tokens/global-css";
+
+import { Checkbox } from "./Checkbox";
 
 type Variant = Pick<MenuRootProps, "variant">;
 
@@ -48,11 +52,18 @@ export const useMenuContext = () => useContext(CustomMenuContext);
  * ```
  *
  */
-export const Menu = ({ children, ...props }: MenuRootProps) => {
+export const Menu = ({
+  children,
+  "data-color": dataColor,
+  ...props
+}: MenuRootProps & { "data-color"?: SporStatusToken }) => {
+  const dataColorFromContext = useDataColor();
   return (
-    <CustomMenuContext.Provider value={{ variant: props.variant }}>
-      <ChakraMenu.Root {...props}>{children}</ChakraMenu.Root>
-    </CustomMenuContext.Provider>
+    <DataColorProvider data-color={dataColor ?? dataColorFromContext}>
+      <CustomMenuContext.Provider value={{ variant: props.variant }}>
+        <ChakraMenu.Root {...props}>{children}</ChakraMenu.Root>
+      </CustomMenuContext.Provider>
+    </DataColorProvider>
   );
 };
 
@@ -61,10 +72,12 @@ export const MenuContent = ({
   ref,
   ...props
 }: MenuContentProps & { ref?: Ref<HTMLDivElement> }) => {
+  const dataColor = useDataColor();
+
   return (
     <Portal>
       <ChakraMenu.Positioner>
-        <ChakraMenu.Content ref={ref} {...props}>
+        <ChakraMenu.Content ref={ref} data-color={dataColor} {...props}>
           {children}
         </ChakraMenu.Content>
       </ChakraMenu.Positioner>
@@ -88,6 +101,8 @@ export const MenuTrigger = ({
   ...props
 }: MenuTriggerProps) => {
   const { variant } = useMenuContext();
+  const dataColor = useDataColor();
+
   const { open } = useChakraMenuContext();
   const ChevronIcon =
     size === "sm" ? DropdownDownFill18Icon : DropdownDownFill24Icon;
@@ -101,6 +116,7 @@ export const MenuTrigger = ({
   return (
     <ChakraMenu.Trigger asChild ref={ref}>
       <Button
+        data-color={dataColor}
         leftIcon={icon}
         variant={getButtonVariant()}
         size={size}

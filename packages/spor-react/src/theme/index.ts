@@ -16,6 +16,7 @@ import { globalCss } from "./tokens/global-css";
 import { keyframes } from "./tokens/keyframes";
 import { textStyles } from "./tokens/text-styles";
 
+export type { SporStatusToken } from "./tokens/global-css";
 export { createSystem, defineConfig } from "@chakra-ui/react";
 
 const generateTheme = (brand: Brand) => {
@@ -47,6 +48,10 @@ export const themes = {
   [Brand.VyUtvikling]: createSystem(
     defaultBaseConfig,
     generateTheme(Brand.VyUtvikling),
+  ),
+  [Brand.VyTeknologi]: createSystem(
+    defaultBaseConfig,
+    generateTheme(Brand.VyTeknologi),
   ),
 };
 

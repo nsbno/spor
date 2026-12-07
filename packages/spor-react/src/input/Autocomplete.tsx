@@ -11,9 +11,10 @@ import { CheckmarkFill18Icon } from "@vygruppen/spor-icon-react";
 import React from "react";
 
 import { CloseButton } from "@/button";
+import { createTexts, useTranslation } from "@/i18n";
 import { ColorSpinner } from "@/loader";
+import { SporStatusToken } from "@/theme/tokens/global-css";
 
-import { createTexts, useTranslation } from "..";
 import { FieldProps } from "./Field";
 import { Input } from "./Input";
 
@@ -28,6 +29,7 @@ type Props = {
   emptyLabel?: React.ReactNode;
   openOnFocus?: boolean;
   ref?: React.Ref<HTMLInputElement | null>;
+  "data-color"?: SporStatusToken;
 } & Omit<ComboboxRootProps, "collection"> &
   FieldProps;
 
@@ -50,6 +52,8 @@ export function Autocomplete({
   openOnClick = true,
   openOnFocus = true,
   ref,
+  size = "md",
+  "data-color": dataColor,
   ...rest
 }: Props) {
   const { contains } = useFilter({ sensitivity: "base" });
@@ -96,7 +100,7 @@ export function Autocomplete({
   });
 
   return (
-    <Combobox.RootProvider value={combobox}>
+    <Combobox.RootProvider value={combobox} data-color={dataColor}>
       <Combobox.Control css={css}>
         <Combobox.Input asChild>
           <Input
@@ -114,6 +118,7 @@ export function Autocomplete({
               if (openOnFocus && filteredChildren.length > 0)
                 combobox.setOpen(true);
             }}
+            size={size}
           />
         </Combobox.Input>
         <Combobox.IndicatorGroup>

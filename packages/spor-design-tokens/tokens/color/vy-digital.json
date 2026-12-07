@@ -10,7 +10,7 @@
         },
         "highlight": {
           "value": {
-            "_light": "colors.pine",
+            "_light": "colors.darkTeal",
             "_dark": "colors.coralGreen"
           }
         },
@@ -281,8 +281,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.dimGrey",
-              "_dark": "colors.steel"
+              "_light": "colors.osloGrey",
+              "_dark": "colors.osloGrey"
             }
           },
           "inverted": {
@@ -301,8 +301,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.darkBlue",
-              "_dark": "colors.denim"
+              "_light": "colors.glacier",
+              "_dark": "colors.glacier"
             }
           },
           "inverted": {
@@ -321,8 +321,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.primaryGreen",
-              "_dark": "colors.blueGreen"
+              "_light": "colors.greenHaze",
+              "_dark": "colors.azure"
             }
           },
           "inverted": {
@@ -341,8 +341,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.mustard",
-              "_dark": "colors.banana"
+              "_light": "colors.golden",
+              "_dark": "colors.golden"
             }
           },
           "inverted": {
@@ -361,8 +361,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.autumn",
-              "_dark": "colors.saffron"
+              "_light": "colors.pumpkin",
+              "_dark": "colors.pumpkin"
             }
           },
           "inverted": {
@@ -381,8 +381,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.brightRed",
-              "_dark": "colors.brightRed"
+              "_light": "colors.region",
+              "_dark": "colors.region"
             }
           },
           "inverted": {
@@ -401,8 +401,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.mustard",
-              "_dark": "colors.banana"
+              "_light": "colors.golden",
+              "_dark": "colors.golden"
             }
           },
           "inverted": {
@@ -422,7 +422,7 @@
           "highlight": {
             "value": {
               "_light": "colors.primaryGreen",
-              "_dark": "colors.blueGreen"
+              "_dark": "colors.greenHaze"
             }
           },
           "inverted": {
@@ -643,7 +643,7 @@
         "subtle": {
           "value": {
             "_light": "colors.seaMist",
-            "_dark": "colors.jungle"
+            "_dark": "colors.darkTeal"
           }
         },
         "highlight": {
@@ -695,19 +695,19 @@
         "accent": {
           "DEFAULT": {
             "value": {
-              "_light": "colors.seaMist",
+              "_light": "colors.coralGreen",
               "_dark": "colors.pine"
             }
           },
           "hover": {
             "value": {
-              "_light": "colors.coralGreen",
+              "_light": "colors.blueGreen",
               "_dark": "colors.darkTeal"
             }
           },
           "active": {
             "value": {
-              "_light": "colors.mint",
+              "_light": "colors.seaMist",
               "_dark": "colors.primaryGreen"
             }
           }

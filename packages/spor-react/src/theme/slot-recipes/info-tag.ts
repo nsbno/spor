@@ -30,6 +30,7 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       ferry: {},
       subway: {},
       tram: {},
+      train: {},
       "local-train": {},
       "region-train": {},
       "region-express-train": {},
@@ -37,6 +38,7 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       "airport-express-train": {},
       "vy-bus": {},
       "local-bus": {},
+      other: {},
     },
     size: {
       ...travelTagSlotRecipe.variants?.size,
@@ -56,6 +58,16 @@ export const infoTagSlotRecipe = defineSlotRecipe({
         ...travelTagSlotRecipe.variants?.size!.lg,
         iconContainer: {
           borderRadius: "sm",
+        },
+      },
+    },
+    disabled: {
+      true: {
+        title: {
+          color: "text.disabled",
+        },
+        description: {
+          color: "text.disabled",
         },
       },
     },

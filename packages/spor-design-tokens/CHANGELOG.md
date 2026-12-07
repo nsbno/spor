@@ -1,5 +1,104 @@
 # Changelog
 
+## 8.1.0
+
+### Minor Changes
+
+- 07c6223: Remove Style Dictionary metadata from the transition and shadow tokens.
+
+  `time.transition.*` and `depth.shadow.*` in the JS, ESM and React Native exports no longer include `keepDetails`, `filePath`, `isSource`, `original`, `name`, `attributes` or `path`. Their values, and fields like `duration`, `timing`, `elevation` and `offset`, are unchanged. If you read any of the removed fields, use the token JSON in `tokens/` instead.
+
+  The type declarations are now generated without `json-to-ts`. They describe the same shape as the runtime export, and the internal `RootObject` interface names are gone.
+
+- 0d96b03: Add ukjent linjetag color and update surfarce.transport.other color in vy-digital, vy-teknologi and cargonet themes
+
+### Patch Changes
+
+- 8db9d43: Update the neutral colors in the vy-teknologi theme to get a green tone in darkmode
+
+## 8.0.1
+
+### Patch Changes
+
+- e6116c9: Update surface.service.highlight tokens for the vy-digital and cargonet theme. Also update the ServiceAlert to use surface.service.highlight token to make it darker
+
+## 8.0.0
+
+### Major Changes
+
+- f4e458b: Remove the generated SCSS (`dist/_tokens.scss`) and Less (`dist/tokens.less`) token files. They were never exposed through the package `exports`. If you rely on them, use `@vygruppen/spor-design-tokens/tokens.css` (CSS variables) instead.
+
+### Minor Changes
+
+- ce24281: Add new tog linjetag color
+- f36ec90: Design tokens: Update all status outlines (outline.[status].default) to become darker in lightmode, and lighter in darkmode. This is to prevent the colors to blend in with the surface.[status].hover colors
+
+  Badge and Alert: Update styling from using outline.default to outline.core.highlight
+
+## 7.0.1
+
+### Patch Changes
+
+- cbc7d01: Update outline.highlight in CargoNet with new colorvalues
+
+## 7.0.0
+
+### Major Changes
+
+- 7fbbc5c: Update cargonet, teknologi, and utvikling theme to include new tokens. Add chakra's tooltip props to the Tooltip component
+
+## 6.0.0
+
+### Major Changes
+
+- e09458f: Adds the `data-color` property to all Spor components. Set it to a status (`success`, `info`, `warning`, `critical`, `caution`, `neutral`, `notice`, or `service`) to change the default values of the `accent`, `brand`, `core`, `ghost`, and `floating` color tokens on that component and its children. For example, `data-color="info"` makes `surface.accent` resolve to `surface.info`.
+
+  Breaking changes:
+  - In `Alert`, replace the `variant` prop with `data-color` (for example, change `variant="info"` to `data-color="info"`).
+  - Components that used the `colorPalette` prop, such as `Badge` and `StaticCard`, now use `data-color` instead.
+  - Feedback icons (such as info, error, and success ) no longer have a preset color, so their color can follow the `data-color` value.
+  - The Toast `error` variant has been renamed to `critical`.
+
+  Migration
+  A new script has been added to the spor-codemods package. Please read the Readme for instructions on how to use it.
+
+## 5.1.2
+
+### Patch Changes
+
+- 32d1fc4: Update linjetag colours for fjerntog, ferge, trikk and tbane
+
+## 5.1.1
+
+### Patch Changes
+
+- 783c84f: Add icon.subtle to the vy-teknologi theme, and adjust the darkmode-value of the token in the vy-digital and cargonet theme
+
+## 5.1.0
+
+### Minor Changes
+
+- ce5b9e0: Add new VyTeknologi brand theme and deprecate VyUtvikling
+  - New `Brand.VyTeknologi` theme, usable with `<SporProvider theme={themes[Brand.VyTeknologi]}>`
+  - Three new color palettes with 12 steps each: `teal`, `pink` and `violet`, with named aliases (e.g. `grape` → `violet.900`, `moss` → `teal.700`, `jam` → `pink.800`)
+  - The existing `pink` alias (→ `red.50`) still resolves as before; the new range is available as `pink.50`–`pink.1100`
+  - `Brand.VyUtvikling` and `vyUtviklingColors` are marked as `@deprecated` — migrate to `Brand.VyTeknologi`
+  - The MCP server's `get_spor_tokens` tool now accepts `vyTeknologi` as a theme
+
+## 5.0.6
+
+### Patch Changes
+
+- cc9028e: Update bg.accent token to be darkTeal in darkmode for vy-digital theme
+
+## 5.0.5
+
+### Patch Changes
+
+- 3b905c8: Adjust dark mode colors for shadow-token
+- 5aabe19: add icon.subtle as a colortoken
+- dc7f5af: Add paddingleft to textarea and change the color of surface.ghost.hover in Vy-Digital theme
+
 ## 5.0.4
 
 ### Patch Changes

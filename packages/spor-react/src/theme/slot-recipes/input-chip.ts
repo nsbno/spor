@@ -25,12 +25,11 @@ export const inputChipSlotRecipe = defineSlotRecipe({
     variant: {
       core: {
         root: {
-          backgroundColor: "surface",
           border: "1px solid",
           borderColor: "outline",
           "&:hover": {
             outline: "2px solid",
-            outlineColor: "outline.core.hover",
+            outlineColor: "outline.core.highlight",
           },
           "&:active": {
             outline: "none",
@@ -41,7 +40,7 @@ export const inputChipSlotRecipe = defineSlotRecipe({
       accent: {
         root: {
           backgroundColor: "surface.accent",
-          color: "text.highlight",
+          color: "text.accent",
           "& svg": {
             color: "icon.highlight",
           },
@@ -76,7 +75,7 @@ export const inputChipSlotRecipe = defineSlotRecipe({
         root: {
           fontSize: "desktop.xs",
           paddingX: "1.5",
-          paddingY: "0",
+          height: 5,
           fontWeight: "normal",
           borderRadius: "xs",
         },
@@ -85,17 +84,16 @@ export const inputChipSlotRecipe = defineSlotRecipe({
         root: {
           fontSize: "desktop.sm",
           paddingX: "2",
-          paddingY: "0.5",
+          height: 6,
           fontWeight: "bold",
           borderRadius: "9px",
         },
       },
       md: {
         root: {
-          padding: 5,
           fontSize: "desktop.md",
           paddingX: "2",
-          paddingY: "1",
+          height: 7,
           fontWeight: "bold",
           borderRadius: "sm",
         },
@@ -104,7 +102,7 @@ export const inputChipSlotRecipe = defineSlotRecipe({
         root: {
           fontSize: "desktop.md",
           paddingX: "2",
-          paddingY: "3",
+          height: "8",
           fontWeight: "bold",
           borderRadius: "md",
         },

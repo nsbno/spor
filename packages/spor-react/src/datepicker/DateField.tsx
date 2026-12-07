@@ -59,20 +59,25 @@ export const DateField = ({
   );
 
   return (
-    <Box minWidth="6rem" width="100%">
+    <Box width="100%">
       {props.label && (
-        <Box css={styles.inputLabel} position="absolute" paddingTop="2px">
-          <Label padding="0" {...props.labelProps}>
+        <Box css={styles.inputLabel} position="absolute">
+          <Label
+            padding="0"
+            fontSize={["mobile.2xs", "desktop.2xs"]}
+            color="text.subtle"
+            {...props.labelProps}
+          >
             {props.label} <Field.RequiredIndicator />
           </Label>
         </Box>
       )}
-      <Flex {...fieldProps} ref={ref} paddingTop="3" paddingBottom="0.5">
+      <Flex {...fieldProps} ref={ref} paddingTop="3">
         {state.segments.map((segment, index) => (
           <DateTimeSegment
             key={index}
             segment={segment}
-            ariaDescription={t(getAriaLabel(segment.type))}
+            ariaLabel={t(getAriaLabel(segment.type))}
             state={state}
           />
         ))}

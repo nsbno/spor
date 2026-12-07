@@ -1,5 +1,6 @@
 "use client";
 import {
+  Box,
   Flex,
   RecipeVariantProps,
   SystemStyleObject,
@@ -8,8 +9,12 @@ import {
 import { ArrowLeftFill24Icon } from "@vygruppen/spor-icon-react";
 import { PropsWithChildren } from "react";
 
-import { Box, createTexts, IconButton, Text, useTranslation } from "..";
+import { IconButton } from "@/button";
+import { createTexts, useTranslation } from "@/i18n";
+import { Text } from "@/typography";
+
 import { stepperSlotRecipe } from "../theme/slot-recipes/stepper";
+import { SporStatusToken } from "../theme/tokens/global-css";
 import { StepperStep } from ".";
 import { StepperProvider } from "./StepperContext";
 
@@ -42,6 +47,7 @@ type StepperProps = PropsWithChildren<StepperVariantProps> & {
   /** Disables all clicks */
   disabled?: boolean;
   css?: SystemStyleObject;
+  "data-color"?: SporStatusToken;
 };
 /**
  * A stepper is used to show which step of a process a user is currently in.
@@ -74,6 +80,7 @@ export const Stepper = function Stepper({
     variant,
     disabled,
     css,
+    ...rest
   } = props;
   const recipe = useSlotRecipe({ key: "stepper" });
   const style = recipe({ variant });
@@ -83,7 +90,7 @@ export const Stepper = function Stepper({
   const hideBackButtonOnFirstStep = activeStep === 1 && !onBackButtonClick;
 
   return (
-    <Box css={{ ...style.root, ...css }} ref={ref}>
+    <Box css={{ ...style.root, ...css }} ref={ref} {...rest}>
       <StepperProvider
         onClick={onClick}
         activeStep={activeStep}

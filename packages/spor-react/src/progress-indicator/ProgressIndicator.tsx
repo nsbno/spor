@@ -1,5 +1,6 @@
 "use client";
 import {
+  Box,
   BoxProps,
   RecipeVariantProps,
   SystemStyleObject,
@@ -7,7 +8,8 @@ import {
 } from "@chakra-ui/react";
 import React, { PropsWithChildren } from "react";
 
-import { Box, createTexts, useTranslation } from "..";
+import { createTexts, useTranslation } from "@/i18n";
+
 import { progressIndicatorRecipe } from "../theme/slot-recipes/progress-indicator";
 import { ProgressDot } from "./ProgressDot";
 
@@ -20,7 +22,6 @@ export type ProgressIndicatorProps = BoxProps &
     children?: React.ReactNode;
     numberOfSteps: number;
     activeStep: number;
-    colorPalette?: string;
     css?: SystemStyleObject;
   };
 
@@ -43,6 +44,7 @@ export const ProgressIndicator = ({
   numberOfSteps,
   activeStep,
   css,
+  ...rest
 }: ProgressIndicatorProps & {
   ref?: React.Ref<HTMLDivElement>;
 }) => {
@@ -62,6 +64,7 @@ export const ProgressIndicator = ({
       aria-valuenow={activeStep}
       aria-valuetext={t(texts.stepsOf(activeStep, numberOfSteps))}
       ref={ref}
+      {...rest}
     >
       <Box css={{ ...styles.container, ...css }}>
         {Array.from({ length: numberOfSteps }, (_, index) => (

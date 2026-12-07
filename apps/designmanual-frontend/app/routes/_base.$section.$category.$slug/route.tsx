@@ -1,19 +1,15 @@
 import { PortableTextBlock } from "@portabletext/react";
-import { groq } from "@sanity/groq-store";
-import { sidesporConfig } from "@vygruppen/sidespor-config";
 import { LinkOutOutline18Icon } from "@vygruppen/spor-icon-react";
 import {
   Badge,
   Box,
   Button,
-  createSystem,
   Flex,
   Heading,
-  SporProvider,
   Stack,
   Text,
-  themes,
 } from "@vygruppen/spor-react";
+import groq from "groq";
 import { type ComponentProps, PropsWithChildren } from "react";
 import {
   Link,
@@ -21,13 +17,13 @@ import {
   type MetaFunction,
   useLoaderData,
 } from "react-router";
-import invariant from "tiny-invariant";
 
 import { ArticleAlert } from "~/features/portable-text/components/ArticleAlert";
 import { ArticleBadge } from "~/features/portable-text/components/ArticleBadge";
 import { PortableText } from "~/features/portable-text/PortableText";
 import { useHeaderOffset } from "~/root/layout/HeaderOffsetContext";
 import { ComponentDocs } from "~/routes/_base.$section.$category.$slug/component-docs/ComponentDocs";
+import { getIcon } from "~/utils/getIcon";
 import { ArticleBadgeType } from "~/utils/initialSanityData.server";
 import { getClient } from "~/utils/sanity/client";
 import {
@@ -41,7 +37,9 @@ import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 import { ExamplesSection } from "./component-docs/ExampleSection";
 
 type ResourceLink = {
-  linkType: "figma" | "react" | "react-native";
+  linkType: "figma" | "react" | "react-native" | "custom";
+  buttonText?: string;
+  icon?: string;
   url: string;
 };
 
@@ -70,15 +68,16 @@ type ComponentSection = {
   codeExamples: CodeExample[];
 };
 
-export const extendedSystemConfigWithSidespor = createSystem(
-  themes.VyDigital._config,
-  sidesporConfig,
-);
-
 export const loader = async ({ params, request }: LoaderFunctionArgs) => {
-  invariant(params.category, "Expected params.category");
-  invariant(params.slug, "Expected params.slug");
-  invariant(params.section, "Expected params.slug");
+  if (!params.category) {
+    throw new Error("Expected params.category");
+  }
+  if (!params.slug) {
+    throw new Error("Expected params.slug");
+  }
+  if (!params.section) {
+    throw new Error("Expected params.section");
+  }
   const draftMode =
     new URL(request.url).searchParams.get("sanity-preview-perspective") ===
     "drafts";
@@ -94,10 +93,15 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
       "slug": slug.current
     },
     badges[] {
-      badgeType, 
+      badgeType,
       description
     },
-    resourceLinks[linkType == "react" || linkType == "react-native" || linkType == "figma"],
+    resourceLinks[linkType == "react" || linkType == "react-native" || linkType == "figma" || linkType == "custom"] {
+      linkType,
+      buttonText,
+      icon,
+      url
+    },
     content[]{
       _type == 'reference' => @->,
       _type != 'reference' => @,
@@ -143,11 +147,11 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
   };
 };
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  if (!data) {
+export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
+  if (!loaderData) {
     return [];
   }
-  const [article] = data.initialData;
+  const [article] = loaderData.initialData;
   const title = `${article.title} – ${article?.category?.title ?? "…"} – Spor`;
   const description = blockContentToPlainText(
     article.introduction ??
@@ -199,7 +203,7 @@ export default function ArticlePage() {
           {article.badges?.map((badge: ArticleBadgeType) => (
             <ArticleBadge key={badge.badgeType} badgeType={badge.badgeType} />
           ))}
-          {isPreview && <Badge colorPalette="yellow">Preview</Badge>}
+          {isPreview && <Badge data-color="caution">Preview</Badge>}
         </Flex>
         <Flex direction="column" gap={5}>
           <Flex gap={3} direction="column">
@@ -218,62 +222,51 @@ export default function ArticlePage() {
                 }}
               />
             )}
-            <Flex gap={1}>
-              {article.resourceLinks?.map((link: ResourceLink) => (
-                <Button
-                  asChild
-                  key={link.url}
-                  variant="tertiary"
-                  size="sm"
-                  rightIcon={<LinkOutOutline18Icon />}
-                >
-                  <Link to={link.url} target="_blank">
-                    {mapLinkToLabel(link.linkType)}
-                  </Link>
-                </Button>
-              ))}
-            </Flex>
+            {article.resourceLinks && article.resourceLinks.length > 0 && (
+              <Flex gap={1}>
+                {article.resourceLinks?.map((link: ResourceLink) => (
+                  <Button
+                    asChild
+                    key={link.url}
+                    variant="tertiary"
+                    size="sm"
+                    rightIcon={<LinkOutOutline18Icon />}
+                    leftIcon={
+                      link.linkType === "custom" && link.icon
+                        ? getIcon({ iconName: link.icon, size: 24 })
+                        : undefined
+                    }
+                  >
+                    <Link to={link.url} target="_blank">
+                      {link.linkType === "custom"
+                        ? link.buttonText
+                        : mapLinkToLabel(link.linkType)}
+                    </Link>
+                  </Button>
+                ))}
+              </Flex>
+            )}
           </Flex>
-          <Stack direction="column" gap={2}>
-            {article.badges?.map((badge: ArticleBadgeType, index: number) => (
-              <ArticleAlert
-                key={index}
-                badgeType={badge.badgeType}
-                description={badge.description}
-              />
-            ))}
-          </Stack>
-
-          <Box
-            width="20%"
-            display="none"
-            position="fixed"
-            overflow="auto"
-            right={0}
-            paddingLeft={1}
-            paddingTop={3}
-            top={`${headerOffset}px`}
-            transition="all .3s linear"
-            height={`calc(100vh - ${headerOffset}px)`}
-            css={{
-              [`@media screen and (min-width: 1110px)`]: {
-                display: "block",
-              },
-            }}
-          >
-            <RightSidebar />
-          </Box>
+          {article.badges && article.badges.length > 0 && (
+            <Stack direction="column" gap={2}>
+              {article.badges?.map((badge: ArticleBadgeType, index: number) => (
+                <ArticleAlert
+                  key={index}
+                  badgeType={badge.badgeType}
+                  description={badge.description}
+                />
+              ))}
+            </Stack>
+          )}
 
           {article.componentSections ? (
-            <ComponentSections
-              id={article._id}
-              sections={article.componentSections}
-              component={article.title}
-            />
-          ) : article.title.includes("Sidespor") ? (
-            <SporProvider theme={extendedSystemConfigWithSidespor}>
-              <PortableText value={article.content} />
-            </SporProvider>
+            <Flex gap="5" marginTop={6} direction="column">
+              <ComponentSections
+                id={article._id}
+                sections={article.componentSections}
+                component={article.title}
+              />
+            </Flex>
           ) : (
             <Box>
               <PortableText value={article.content} />
@@ -290,6 +283,24 @@ export default function ArticlePage() {
           },
         }}
       />
+      <Box
+        width="20%"
+        display="none"
+        position="fixed"
+        overflow="auto"
+        right={0}
+        paddingTop={8}
+        top={`${headerOffset}px`}
+        transition="all .3s linear"
+        height={`calc(100vh - ${headerOffset}px)`}
+        css={{
+          [`@media screen and (min-width: 1110px)`]: {
+            display: "block",
+          },
+        }}
+      >
+        <RightSidebar />
+      </Box>
     </Flex>
   );
 }

@@ -11,7 +11,10 @@ import {
   useFieldContext,
   useSlotRecipe,
 } from "@chakra-ui/react";
-import { CalendarOutline24Icon } from "@vygruppen/spor-icon-react";
+import {
+  CalendarOutline18Icon,
+  CalendarOutline30Icon,
+} from "@vygruppen/spor-icon-react";
 import React, { PropsWithChildren, useId, useRef } from "react";
 import {
   AriaDatePickerProps,
@@ -24,6 +27,7 @@ import { useDatePickerState } from "react-stately";
 import { Field, FieldBaseProps } from "@/input/Field";
 
 import { datePickerSlotRecipe } from "../theme/slot-recipes/datepicker";
+import { SporStatusToken } from "../theme/tokens/global-css";
 import { Calendar } from "./Calendar";
 import { CalendarTriggerButton } from "./CalendarTriggerButton";
 import { DateField } from "./DateField";
@@ -48,6 +52,7 @@ type DatePickerProps = Omit<AriaDatePickerProps<DateValue>, "onChange"> &
     overrideBorderColor?: string;
     isActive?: boolean;
     onClick?: () => void;
+    "data-color"?: SporStatusToken;
   } & FieldBaseProps & {
     css?: SystemStyleObject;
   };
@@ -56,6 +61,7 @@ type DatePickerProps = Omit<AriaDatePickerProps<DateValue>, "onChange"> &
  * A date picker component.
  *
  * There are three different variants –`core`, `floating` and `ghost`.
+ * There are two different sizes - `sm` and `md`
  *
  * ```tsx
  * <DatePicker label="Dato" variant="core" />
@@ -65,6 +71,7 @@ type DatePickerProps = Omit<AriaDatePickerProps<DateValue>, "onChange"> &
 export const DatePicker = ({
   ref: externalRef,
   variant,
+  size,
   errorText,
   minHeight,
   showYearNavigation,
@@ -74,6 +81,7 @@ export const DatePicker = ({
   helperText,
   positioning,
   css,
+  "data-color": dataColor,
   ...props
 }: DatePickerProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -92,6 +100,18 @@ export const DatePicker = ({
   const ref = externalRef ?? internalRef;
   const { labelProps, fieldProps, buttonProps, dialogProps, calendarProps } =
     useDatePicker(props, state, ref as React.MutableRefObject<HTMLDivElement>);
+
+  const focusCalendarTrigger = () => {
+    (ref as React.RefObject<HTMLElement>).current?.focus();
+  };
+
+  const calendarPropsWithFocus = {
+    ...calendarProps,
+    onChange: (value: DateValue) => {
+      calendarProps.onChange?.(value);
+      focusCalendarTrigger();
+    },
+  };
 
   const inputGroupId = `input-group-${useId()}`;
 
@@ -115,9 +135,9 @@ export const DatePicker = ({
   const popoverContent = (
     <ChakraPopover.Positioner>
       <ChakraPopover.Content css={styles.calendarPopover}>
-        <ChakraPopover.Body minWidth="20rem">
+        <ChakraPopover.Body minWidth="18rem">
           <Calendar
-            {...calendarProps}
+            {...calendarPropsWithFocus}
             variant={variant}
             showYearNavigation={showYearNavigation}
             css={css}
@@ -135,8 +155,15 @@ export const DatePicker = ({
         flexDirection="column"
         width={width}
         css={css}
+        data-color={dataColor}
       >
-        <ChakraPopover.Root {...dialogProps} positioning={positioning}>
+        <ChakraPopover.Root
+          positioning={positioning}
+          onOpenChange={({ open }) => {
+            if (!open) focusCalendarTrigger();
+          }}
+          {...dialogProps}
+        >
           <Field
             display="inline-flex"
             id={inputGroupId}
@@ -144,27 +171,29 @@ export const DatePicker = ({
             invalid={invalid}
             helperText={helperText}
             required={props.required}
+            size={size}
           >
             <PopoverAnchor>
               <StyledField
                 variant={variant}
+                size={size}
                 onClick={onFieldClick}
-                paddingX={3}
                 minHeight={minHeight}
                 isDisabled={props.isDisabled}
                 isActive={props.isActive}
                 overrideBorderColor={props.overrideBorderColor}
               >
                 {props.noCalendar ? (
-                  <Box pr={3} pl={0.5} mr={0.5}>
-                    <CalendarOutline24Icon />
-                  </Box>
+                  size === "sm" ? (
+                    <CalendarOutline18Icon flexShrink={0} marginX="1.5" />
+                  ) : (
+                    <CalendarOutline30Icon flexShrink={0} marginX="0.5" />
+                  )
                 ) : (
                   <ChakraPopover.Trigger asChild>
                     <CalendarTriggerButton
-                      paddingLeft={1}
-                      paddingRight={1}
                       variant={variant}
+                      size={size}
                       ref={ref}
                       {...buttonProps}
                     />

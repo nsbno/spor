@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert as ChakraAlert, Box } from "@chakra-ui/react";
+import { Box } from "@chakra-ui/react";
 import {
   AltTransportFill24Icon,
+  CautionFill24Icon,
   ErrorFill24Icon,
-  ErrorOutline24Icon,
   IconComponent,
   InformationFill24Icon,
   QuestionFill24Icon,
@@ -13,10 +13,10 @@ import {
   WarningFill24Icon,
 } from "@vygruppen/spor-icon-react";
 
-import { AlertProps } from "./Alert";
+import { SporStatusToken } from "@/theme/tokens/global-css";
 
 type AlertIconProps = {
-  variant: ChakraAlert.RootProps["variant"];
+  variant: SporStatusToken;
   customIcon?: IconComponent;
 };
 
@@ -41,47 +41,34 @@ export const AlertIcon = ({
   );
 };
 
-export const BaseAlertIcon = ({
-  variant,
-}: {
-  variant: AlertProps["variant"];
-}) => {
-  const css = {
-    "& path:first-of-type": {
-      fill: `icon.${variant}`,
-    },
-    "& path:not(:first-of-type)": {
-      fill: `surface.${variant}`,
-    },
-  };
-
+export const BaseAlertIcon = ({ variant }: { variant: SporStatusToken }) => {
   switch (variant) {
     case "info": {
-      return <InformationFill24Icon css={css} />;
+      return <InformationFill24Icon />;
     }
     case "success": {
-      return <SuccessFill24Icon css={css} />;
+      return <SuccessFill24Icon />;
     }
-    case "important": {
+    case "warning": {
       return <WarningFill24Icon />;
     }
-    case "alt": {
-      return <AltTransportFill24Icon css={css} />;
+    case "notice": {
+      return <AltTransportFill24Icon />;
     }
-    case "error": {
-      return <ErrorFill24Icon css={css} />;
+    case "critical": {
+      return <ErrorFill24Icon />;
     }
-    case "error-secondary": {
-      return <ErrorOutline24Icon css={css} />;
+    case "caution": {
+      return <CautionFill24Icon />;
     }
     case "neutral": {
-      return <QuestionFill24Icon css={css} />;
+      return <QuestionFill24Icon />;
     }
     case "service": {
       return <ServiceFill24Icon />;
     }
     default: {
-      return <InformationFill24Icon css={css} />;
+      return <InformationFill24Icon />;
     }
   }
 };

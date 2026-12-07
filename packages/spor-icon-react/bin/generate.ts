@@ -1,13 +1,21 @@
-import { transform } from "@svgr/core";
-import Case from "case";
-import fs from "fs-extra";
+import fs from "node:fs/promises";
+import path from "node:path";
 
-import { componentTemplate } from "./componentTemplate";
-import { typeDefinitionTemplate } from "./typeDefinitionTemplate";
+import { transform } from "@svgr/core";
+
+import { componentTemplate } from "./componentTemplate.ts";
+import { createComponentName } from "./createComponentName.ts";
+import { typeDefinitionTemplate } from "./typeDefinitionTemplate.ts";
 
 const SVG_PATH = "../spor-icon/svg";
 const TMP_PATH = "./tmp";
 const DIST_PATH = "./dist";
+
+/** Writes a file, creating any missing parent directories first */
+async function outputFile(filePath: string, content: string) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, content);
+}
 
 await run();
 
@@ -37,9 +45,17 @@ type IconMetadata = {
 async function loadIcons() {
   const icons: IconData[] = [];
 
-  const categories = await fs.readdir(SVG_PATH);
+  const allEntries = await fs.readdir(SVG_PATH, { withFileTypes: true });
+  const categories = allEntries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
   for (const category of categories) {
-    const filesInCategory = await fs.readdir(`${SVG_PATH}/${category}`);
+    const allFilesInCategory = await fs.readdir(`${SVG_PATH}/${category}`, {
+      withFileTypes: true,
+    });
+    const filesInCategory = allFilesInCategory
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".svg"))
+      .map((entry) => entry.name);
     for (const fileName of filesInCategory) {
       const metadata = getMetadata({ fileName, category });
       const componentName = createComponentName(metadata);
@@ -91,15 +107,6 @@ function getPixelSizeOrFallback(size: string) {
   return sizeInPixelsRegex.test(size) ? size.slice(0, 2) : size;
 }
 
-/** Creates the lookup key for a given icon */
-function createComponentName({
-  name = "",
-  modifier = "",
-  size = "",
-}: IconMetadata) {
-  return Case.pascal(`${name} ${modifier} ${size} Icon`);
-}
-
 async function generateComponents(icons: IconData[]) {
   await Promise.all(icons.map((element) => generateComponent(element)));
   await generateIndexFiles(icons);
@@ -108,7 +115,15 @@ async function generateComponents(icons: IconData[]) {
 async function generateComponent(iconData: IconData) {
   const isFeedback = iconData.metadata.category === "feedback";
   const pathCount = (iconData.icon.match(/<path[\s>]/g) || []).length;
-  const shouldKeepOriginalFill = isFeedback && pathCount > 1;
+  const feedbackIconsToKeepOriginalFill = [
+    "thumbs down",
+    "thumbs up",
+    "checkmark",
+  ];
+  const shouldKeepOriginalFill =
+    isFeedback &&
+    pathCount > 1 &&
+    !feedbackIconsToKeepOriginalFill.includes(iconData.metadata.name);
 
   let jsCode = await transform(
     iconData.icon,
@@ -129,6 +144,10 @@ async function generateComponent(iconData: IconData) {
             params: {
               overrides: {
                 removeViewBox: false,
+                convertColors: false,
+                cleanupIds: {
+                  minify: false,
+                },
               },
             },
           },
@@ -156,7 +175,7 @@ async function generateComponent(iconData: IconData) {
 }
 
 function createComponentFile(iconData: IconData, content: string) {
-  return fs.outputFile(
+  return outputFile(
     createFilePath(iconData.metadata.category, iconData.componentName),
     content,
   );
@@ -193,7 +212,7 @@ function generateCategoryIndexFile(icons: IconData[], category: string) {
     )
     .join("\n");
 
-  return fs.outputFile(`${TMP_PATH}/${category}/index.ts`, content);
+  return outputFile(`${TMP_PATH}/${category}/index.ts`, content);
 }
 
 function generateRootIndexFile(categories: string[]) {
@@ -201,12 +220,12 @@ function generateRootIndexFile(categories: string[]) {
     .map((category) => `export * from "./${category}";`)
     .join("\n");
 
-  return fs.outputFile(`${TMP_PATH}/index.ts`, content);
+  return outputFile(`${TMP_PATH}/index.ts`, content);
 }
 
 function generateTypeDefinitions(icons: IconData[]) {
   const typeDefinitionString = typeDefinitionTemplate(icons);
-  return fs.outputFile(`${DIST_PATH}/types.d.ts`, typeDefinitionString);
+  return outputFile(`${DIST_PATH}/types.d.ts`, typeDefinitionString);
 }
 
 function generateMetadataJson(icons: IconData[]) {
@@ -214,5 +233,8 @@ function generateMetadataJson(icons: IconData[]) {
   for (const entry of icons) {
     metadata[entry.componentName] = entry.metadata;
   }
-  return fs.outputJson(`${DIST_PATH}/metadata.json`, metadata);
+  return outputFile(
+    `${DIST_PATH}/metadata.json`,
+    JSON.stringify(metadata) + "\n",
+  );
 }

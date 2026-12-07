@@ -1,7 +1,7 @@
-/* eslint-disable simple-import-sort/imports */
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* oxlint-disable simple-import-sort/imports */
+/* oxlint-disable typescript/no-explicit-any */
 import { ButtonProps } from "@chakra-ui/react";
-import { vercelStegaClean } from "@vercel/stega";
+import { stegaClean } from "@sanity/client/stega";
 import {
   PortableTextReactComponents,
   PortableText as SanityPortableText,
@@ -26,7 +26,7 @@ import {
   Text,
   TextLink,
 } from "@vygruppen/spor-react";
-import deepmerge from "deepmerge";
+import { defu } from "defu";
 import React from "react";
 import { Link } from "react-router";
 
@@ -53,10 +53,15 @@ import { RichTableSerializer } from "./serializers/RichTableSerializer";
 import { TableChartSerializer } from "./serializers/TableChartSerializer";
 import { TextBlocksSerializer } from "./serializers/TextBlocksSerializer";
 import { VideoPlayerSerializer } from "./serializers/VideoPlayerSerializer";
+import { ImageBlockSquareSerializer } from "./serializers/ImageBlockSquareSerializer";
 
 const components: Partial<PortableTextReactComponents> = {
   marks: {
-    code: ({ children }) => <Code>{children}</Code>,
+    code: ({ children }) => (
+      <Code backgroundColor="surface.disabled" color="text.accent">
+        {children}
+      </Code>
+    ),
     link: ({ value, children }) => {
       const isInternal = value.href.startsWith("/");
       if (isInternal) {
@@ -166,6 +171,7 @@ const components: Partial<PortableTextReactComponents> = {
     textBlock: TextBlockSerializer,
     textBlocks: TextBlocksSerializer,
     imageBlock: ImageBlockSerializer,
+    imageBlockSquare: ImageBlockSquareSerializer,
     imageAndTextList: ImageAndTextListSerializer,
     imageCardList: ImageCardListSerializer,
     cards: CardSerializer,
@@ -314,7 +320,7 @@ const components: Partial<PortableTextReactComponents> = {
       return (
         <Box
           as="article"
-          backgroundColor="bg.brand"
+          backgroundColor="bg.highlight"
           color="text"
           marginTop={3}
           padding={4}
@@ -363,7 +369,7 @@ const components: Partial<PortableTextReactComponents> = {
           return (
             <StaticCard
               key={example._key}
-              colorPalette={getColorPalette(example.weight)}
+              data-color={getColorPalette(example.weight)}
               padding={[2, null, 4]}
             >
               <Flex gap={2} alignItems="center" marginBottom={2}>
@@ -372,14 +378,12 @@ const components: Partial<PortableTextReactComponents> = {
                   {getHeading(example.weight)}
                 </Heading>
               </Flex>
-
               <Box
                 css={{ "> :last-child": { marginBottom: 0 } }}
                 marginBottom={2}
               >
                 <PortableText value={example.content} />
               </Box>
-
               {example.image && (
                 <Box>
                   <Image
@@ -431,14 +435,13 @@ export const PortableText = ({
   components?: any;
 }) => {
   const rootData = useRouteLoaderData("root") as
-    | { isPreview?: boolean }
-    | undefined;
+    { isPreview?: boolean } | undefined;
   const isPreview = rootData?.isPreview ?? false;
 
   return (
     <SanityPortableText
-      value={isPreview ? value : vercelStegaClean(value)}
-      components={deepmerge(components, componentsOverrides)}
+      value={isPreview ? value : stegaClean(value)}
+      components={defu(componentsOverrides, components)}
     />
   );
 };

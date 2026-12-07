@@ -1,0 +1,29 @@
+{
+  "name": "@vygruppen/oxlint-config",
+  "version": "0.1.1",
+  "type": "module",
+  "exports": {
+    ".": "./index.mjs",
+    "./plugin": "./plugin.js"
+  },
+  "scripts": {
+    "build": "node ./build-tokens.js",
+    "prepare": "pnpm build"
+  },
+  "files": [
+    "dist",
+    "index.mjs",
+    "plugin.js",
+    "custom-rules"
+  ],
+  "dependencies": {
+    "eslint-plugin-simple-import-sort": "catalog:"
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.89.0"
+  },
+  "devDependencies": {
+    "@vygruppen/spor-design-tokens": "workspace:*",
+    "oxlint": "catalog:"
+  }
+}

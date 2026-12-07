@@ -1,6 +1,6 @@
 import { MdAddLink, MdArticle } from "react-icons/md";
 import { defineField, defineType } from "sanity";
-import { API_VERSION } from "../../sanity.config";
+import { API_VERSION } from "../../constants";
 
 // This is the ID of the components category
 // It's used to filter out a few fields when editing an article that's a
@@ -114,9 +114,36 @@ export const article = defineType({
                   { title: "Figma", value: "figma" },
                   { title: "React", value: "react" },
                   { title: "React Native", value: "react-native" },
+                  { title: "Custom", value: "custom" },
                 ],
               },
               validation: (Rule) => Rule.required(),
+            },
+            {
+              name: "buttonText",
+              type: "string",
+              title: "Button text",
+              hidden: ({ parent }) => {
+                return parent?.linkType !== "custom";
+              },
+              validation: (Rule) =>
+                Rule.custom((value, context) => {
+                  if (
+                    (context.parent as any)?.linkType === "custom" &&
+                    !value
+                  ) {
+                    return "Required";
+                  }
+                  return true;
+                }),
+            },
+            {
+              name: "icon",
+              type: "icon",
+              title: "Icon",
+              hidden: ({ parent }) => {
+                return parent?.linkType !== "custom";
+              },
             },
             {
               name: "url",

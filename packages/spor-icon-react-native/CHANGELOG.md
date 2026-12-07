@@ -1,5 +1,78 @@
 # @vygruppen/spor-icon-react-native
 
+## 2.19.0
+
+### Minor Changes
+
+- 38ddc31: Add icons for alt transport fallback
+
+### Patch Changes
+
+- 07c6223: Remove peer dependencies the icons don't use, and widen the `react-native-svg` peer range.
+
+  `@vygruppen/spor-icon-react-native` no longer lists `react-native` or `@shopify/restyle` as peers. The icons only import `react`, `react-native-svg` and your app's `app/spor` module. `react-native-svg` still requires `react-native` itself.
+
+  The `react-native-svg` peer range now covers versions 12.3 through 15, so apps on newer versions no longer get a peer warning.
+
+  `@vygruppen/spor-icon-react` no longer lists `react-dom` as a peer. It only imports `react` and `@chakra-ui/react`.
+
+## 2.18.0
+
+### Minor Changes
+
+- 3cb26f9: Add "send" icon
+
+### Patch Changes
+
+- 1983ec0: Build with tsup 8 and target ES2024. The output was previously built for `node16` (`spor-icon-react`: ES2017, `spor-icon-react-native`: ES2020).
+
+## 2.17.1
+
+### Patch Changes
+
+- 224c251: Add caution icon
+
+## 2.17.0
+
+### Minor Changes
+
+- 9812e49: Add gift card icons (fill and outline, 18, 24, 30 sizes)
+
+## 2.16.5
+
+### Patch Changes
+
+- ee08c36: Add "log out" icon
+
+## 2.16.4
+
+### Patch Changes
+
+- 1272e1d: RadioCard bug: make the children of a RadioCard to by default be placed in a column instead of a row.
+
+## 2.16.3
+
+### Patch Changes
+
+- 9ba3d5b: Fix duotone status icons rendering with the wrong color in React Native
+
+  The duotone "Fill" status icons (`InformationFill*`, `ErrorFill*`, `SuccessFill*`)
+  shipped with web CSS variables (e.g. `var(--spor-colors-icon-info)`) as their SVG
+  `fill` values. `react-native-svg` cannot parse these, which produced warnings like
+  `"var(--spor-colors-icon-info)" is not a valid color or brush` and caused the icons
+  to fall back to a default color, losing their two-tone appearance.
+
+  The icon generator now maps these CSS variables to the corresponding theme colors
+  (e.g. `theme.colors["icon.info"]`), so the icons resolve their colors from the
+  active Spor theme instead.
+
+## 2.16.2
+
+### Patch Changes
+
+- 5535288: New colors for the info, success, and error icons.
+- 4d64409: Add icons for thumbs up and down
+
 ## 2.16.1
 
 ### Patch Changes

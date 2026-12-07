@@ -1,10 +1,19 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+
 import { transform } from "@svgr/core";
-import Case from "case";
-import fs from "fs-extra";
+
+import { createComponentName } from "./createComponentName.ts";
 
 const SVG_PATH = "../spor-icon/svg";
 const TMP_PATH = "./tmp";
 const DIST_PATH = "./dist";
+
+/** Writes a file, creating any missing parent directories first */
+async function outputFile(filePath: string, content: string) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, content);
+}
 
 const typeDefinitionTemplate = (iconsData: IconData[]) => {
   return `
@@ -26,7 +35,7 @@ declare module "@vygruppen/spor-icon-react-native" {
 
 function generateTypeDefinitions(icons: IconData[]) {
   const typeDefinitionString = typeDefinitionTemplate(icons);
-  return fs.outputFile(`${DIST_PATH}/types.d.ts`, typeDefinitionString);
+  return outputFile(`${DIST_PATH}/types.d.ts`, typeDefinitionString);
 }
 
 const run = async () => {
@@ -55,10 +64,19 @@ type IconMetadata = {
 async function loadIcons() {
   const icons: IconData[] = [];
 
-  const categories = await fs.readdir(SVG_PATH);
+  const allEntries = await fs.readdir(SVG_PATH, { withFileTypes: true });
+  const categories = allEntries
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
   for (const category of categories) {
-    const filesInCategory = await fs.readdir(`${SVG_PATH}/${category}`);
-    for (const fileName of filesInCategory) {
+    const filesInCategory = await fs.readdir(`${SVG_PATH}/${category}`, {
+      withFileTypes: true,
+    });
+    for (const entry of filesInCategory.filter(
+      // eslint-disable-next-line unicorn/prevent-abbreviations
+      (e) => e.isFile() && e.name.endsWith(".svg"),
+    )) {
+      const fileName = entry.name;
       const metadata = getMetadata({ fileName, category });
       const componentName = createComponentName(metadata);
 
@@ -111,15 +129,6 @@ function getPixelSizeOrFallback(size: string) {
   return sizeInPixelsRegex.test(size) ? size.slice(0, 2) : size;
 }
 
-/** Creates the lookup key for a given icon */
-function createComponentName({
-  name = "",
-  modifier = "",
-  size = "",
-}: IconMetadata) {
-  return Case.pascal(`${name} ${modifier} ${size} Icon`);
-}
-
 async function generateComponents(icons: IconData[]) {
   await Promise.all(icons.map((icon) => generateComponent(icon)));
   await generateRootIndexFile(icons);
@@ -133,8 +142,8 @@ async function generateComponent(iconData: IconData) {
       expandProps: "end",
       ref: true,
       titleProp: false,
-      svgo: true,
       native: true,
+      plugins: ["@svgr/plugin-jsx"],
       replaceAttrValues: {
         "#2B2B2C": `{theme.colors[color] ?? "#2B2B2C"}`,
       },
@@ -150,6 +159,13 @@ async function generateComponent(iconData: IconData) {
   // It looks hacky, it is hacky, but it works.
   jsCode = "import { Box, useTheme } from 'app/spor';\n" + jsCode;
   jsCode = jsCode
+    // Duotone status icons ship with web CSS variables (`var(--spor-colors-*)`)
+    // as fills, which react-native-svg can't parse. Map them to theme colors.
+    .replaceAll(
+      /fill="var\(--spor-colors-([a-z-]+)\)"/g,
+      (_match, token: string) =>
+        `fill={theme.colors["${token.replaceAll("-", ".")}"]}`,
+    )
     .replace("{...props}", "")
     .replace("props", '{ color = "icon.default", width, height, ...props }')
     // Weird regex alert!
@@ -169,7 +185,7 @@ async function generateComponent(iconData: IconData) {
 }
 
 function createComponentFile(iconData: IconData, content: string) {
-  return fs.outputFile(createFilePath(iconData.componentName), content);
+  return outputFile(createFilePath(iconData.componentName), content);
 }
 
 function createFilePath(componentName: string) {
@@ -184,5 +200,5 @@ function generateRootIndexFile(icons: IconData[]) {
     )
     .join("\n");
 
-  return fs.outputFile(`${TMP_PATH}/index.ts`, content);
+  return outputFile(`${TMP_PATH}/index.ts`, content);
 }

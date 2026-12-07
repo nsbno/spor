@@ -4,13 +4,13 @@ import { PropsWithChildren, RefObject, useRef } from "react";
 import { useDateSegment } from "react-aria";
 import { DateFieldState, DateSegment } from "react-stately";
 
-import { DatePickerVariantProps } from "..";
+import { DatePickerVariantProps } from "./DatePicker";
 
 type DateTimeSegmentProps = PropsWithChildren<DatePickerVariantProps> & {
   segment: DateSegment;
   state: DateFieldState;
   ariaLabel?: string;
-  ariaDescription?: string;
+  ariaLabelledby?: string;
 };
 /**
  * A date time segment is a part of a date or a time stamp.
@@ -24,7 +24,7 @@ export const DateTimeSegment = ({
   segment,
   state,
   ariaLabel,
-  ariaDescription,
+  ariaLabelledby,
   variant,
 }: DateTimeSegmentProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -57,10 +57,9 @@ export const DateTimeSegment = ({
       textAlign="center"
       outline="none"
       borderRadius="xs"
-      fontSize={["mobile.sm", "desktop.sm"]}
       css={styles.dateTimeSegment}
-      aria-label={ariaDescription}
-      aria-labelledby={ariaLabel}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
     >
       {isPaddable(segment.type) ? segment.text.padStart(2, "0") : segment.text}
     </Box>
@@ -68,8 +67,4 @@ export const DateTimeSegment = ({
 };
 
 const isPaddable = (segmentType: DateSegment["type"]) =>
-  segmentType === "month" ||
-  segmentType === "day" ||
-  segmentType === "hour" ||
-  segmentType === "minute" ||
-  segmentType === "second";
+  ["month", "day", "hour", "minute", "second"].includes(segmentType);

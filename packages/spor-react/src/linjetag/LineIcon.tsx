@@ -5,7 +5,6 @@ import {
   RecipeVariantProps,
   useSlotRecipe,
 } from "@chakra-ui/react";
-import clsx from "clsx";
 import { PropsWithChildren } from "react";
 
 import { lineIconSlotRecipe } from "../theme/slot-recipes/line-icon";
@@ -28,7 +27,6 @@ export type LineIconProps = Exclude<BoxProps, "variant"> &
     size?: TagProps["size"];
     foregroundColor?: string;
     backgroundColor?: string;
-    disabled?: boolean;
     target?: string;
     label: string;
   };
@@ -67,7 +65,6 @@ export const LineIcon = function LineIcon({
   ref,
   variant,
   size = "md",
-  foregroundColor,
   disabled,
   style,
   target = "lineIcon",
@@ -77,7 +74,7 @@ export const LineIcon = function LineIcon({
   ref?: React.Ref<HTMLDivElement>;
 }) {
   const recipe = useSlotRecipe({ key: "lineIcon" });
-  const styles = recipe({ variant, size, ...rest });
+  const styles = recipe({ variant, size, disabled, ...rest });
 
   const targetPadding = () => {
     return target === "travelTag" ? 0.5 : 1;
@@ -86,12 +83,6 @@ export const LineIcon = function LineIcon({
   const borderContainer = () => {
     return variant === "walk" && target === "travelTag" ? 0 : "1px";
   };
-
-  if (foregroundColor) {
-    styles.iconContainer.backgroundColor = disabled
-      ? "surface.disabled"
-      : foregroundColor;
-  }
 
   function getIconVariant() {
     if (variant === "custom") {
@@ -111,7 +102,11 @@ export const LineIcon = function LineIcon({
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
       aria-label={label}
       ref={ref}
-      className={clsx("light", rest.className)}
+      className={
+        variant === "walk" || disabled
+          ? undefined
+          : ["light", rest.className].filter(Boolean).join(" ")
+      }
     >
       <LinjeTagIcon size={size} css={styles.icon} variant={getIconVariant()} />
     </Box>

@@ -1,9 +1,12 @@
 "use client";
 import { useControllableState } from "@chakra-ui/react";
 
-import { createTexts, Input, InputProps, useTranslation } from "..";
+import { createTexts, useTranslation } from "@/i18n";
+import { SporStatusToken } from "@/theme/tokens/global-css";
+
 import { AttachedInputs } from "./AttachedInputs";
 import { CountryCodeSelect } from "./CountryCodeSelect";
+import { Input, InputProps } from "./Input";
 
 export type CountryCodeAndPhoneNumber = {
   countryCode: string;
@@ -43,9 +46,11 @@ type PhoneNumberInputProps = Omit<InputProps, "value"> & {
 
 export const PhoneNumberInput = ({
   ref,
+  "data-color": dataColor,
   ...props
 }: PhoneNumberInputProps & {
   ref?: React.Ref<HTMLInputElement>;
+  "data-color"?: SporStatusToken;
 }) => {
   const {
     label: externalLabel,
@@ -82,7 +87,11 @@ export const PhoneNumberInput = ({
   };
 
   return (
-    <AttachedInputs display="grid" gridTemplateColumns="1fr 10fr">
+    <AttachedInputs
+      display="grid"
+      gridTemplateColumns="1fr 10fr"
+      data-color={dataColor}
+    >
       <CountryCodeSelect
         value={[value.countryCode]}
         onValueChange={handleCountryCodeChange}
@@ -93,6 +102,7 @@ export const PhoneNumberInput = ({
         allowedCountryCodes={allowedCountryCodes}
         data-state="on"
         size={size}
+        data-color={dataColor}
       />
       <Input
         ref={ref}

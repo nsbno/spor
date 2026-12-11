@@ -1,5 +1,20 @@
 # @vygruppen/spor-react
 
+## 15.1.0
+
+### Minor Changes
+
+- add608b: Add "other" line tag variant
+
+### Patch Changes
+
+- 425a814: Fix bug where table columns shift when opening and expanded table row
+- 9b80fc8: Adjust input autofill background color
+- Updated dependencies [8d090fc]
+- Updated dependencies [429b466]
+  - @vygruppen/spor-design-tokens@8.1.1
+  - @vygruppen/spor-icon-react@5.3.1
+
 ## 15.0.0
 
 ### Major Changes

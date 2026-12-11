@@ -140,6 +140,7 @@ export const TravelTag = function TravelTag({
   customIconVariant,
   descriptionProps,
   titleProps,
+  style,
   ...rest
 }: TravelTagProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -157,13 +158,17 @@ export const TravelTag = function TravelTag({
       aria-disabled={disabled}
       ref={ref}
       backgroundColor={backgroundColor}
+      style={style}
       {...rest}
     >
       <LineIcon
         variant={variant}
         size={size}
-        foregroundColor={foregroundColor}
-        backgroundColor={backgroundColor}
+        style={
+          foregroundColor && !disabled
+            ? { backgroundColor: foregroundColor }
+            : undefined
+        }
         customIconVariant={customIconVariant}
         disabled={disabled}
         target="travelTag"

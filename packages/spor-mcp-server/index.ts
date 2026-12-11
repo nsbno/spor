@@ -89,6 +89,7 @@ interface ComponentSection {
   title: string;
   customTitle?: string;
   content?: SanityContent[];
+  codeExamples?: SanityCodeExample[];
   components?: Array<{ _ref: string }>;
 }
 
@@ -187,7 +188,7 @@ function blocksToMarkdown(blocks: SanityContent[]): string {
       const ce = block as SanityCodeExample;
       const code = ce.reactCode?.code?.trim();
       if (code) {
-        lines.push("```tsx", code, "```");
+        lines.push(codeFence(code, ce.reactCode?.language));
       }
     }
   }
@@ -196,13 +197,37 @@ function blocksToMarkdown(blocks: SanityContent[]): string {
   return lines.join("\n\n");
 }
 
+function codeFence(code: string, language?: string): string {
+  return [`\`\`\`${language?.trim() || "tsx"}`, code, "\`\`\`"].join("\n");
+}
+
+/**
+ * Renders an entry of a section's `codeExamples` field with its title and description.
+ */
+function codeExampleToMarkdown(example: SanityCodeExample): string {
+  const code = example.reactCode?.code?.trim();
+  if (!code) return "";
+  return [
+    example.title?.trim() && `### ${example.title.trim()}`,
+    example.description?.trim(),
+    codeFence(code, example.reactCode?.language),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+interface CodeExampleSnippet {
+  title: string;
+  description?: string;
+  code: string;
+  language: string;
+}
+
 /**
  * Extracts all code examples (TSX snippets) from a section's content.
  */
-function extractCodeExamples(
-  content: SanityContent[],
-): Array<{ title: string; code: string; language: string }> {
-  const examples: Array<{ title: string; code: string; language: string }> = [];
+function extractCodeExamples(content: SanityContent[]): CodeExampleSnippet[] {
+  const examples: CodeExampleSnippet[] = [];
   let lastHeading = "Example";
 
   for (const item of content) {
@@ -223,7 +248,8 @@ function extractCodeExamples(
         const code = ce.reactCode?.code?.trim();
         if (code) {
           examples.push({
-            title: lastHeading,
+            title: ce.title?.trim() || lastHeading,
+            description: ce.description?.trim() || undefined,
             code,
             language: ce.reactCode?.language?.trim() || "tsx",
           });
@@ -270,8 +296,12 @@ function formatArticle(article: SanityArticle): string {
 
   // Sections
   for (const section of article.componentSections ?? []) {
-    const sectionTitle = section.title ?? "Section";
-    parts.push(`## ${capitalize(sectionTitle)}`);
+    parts.push(`## ${sectionHeading(section)}`);
+
+    for (const example of visibleCodeExamples(section)) {
+      const markdown = codeExampleToMarkdown(example);
+      if (markdown) parts.push(markdown);
+    }
 
     if (section.content?.length) {
       parts.push(blocksToMarkdown(section.content));
@@ -285,6 +315,31 @@ function capitalize(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/**
+ * Section headings as design.vy.no shows them.
+ */
+function sectionHeading(section: ComponentSection): string {
+  switch (section.title) {
+    case "codeExamples": {
+      return "Code examples";
+    }
+    case "other": {
+      return section.customTitle?.trim() || "Other";
+    }
+    default: {
+      return capitalize(section.title ?? "Section");
+    }
+  }
+}
+
+/**
+ * Studio keeps `codeExamples` on a section after its title changes, but
+ * design.vy.no only shows the field on sections titled "codeExamples".
+ */
+function visibleCodeExamples(section: ComponentSection): SanityCodeExample[] {
+  return section.title === "codeExamples" ? (section.codeExamples ?? []) : [];
+}
+
 function normalizeSectionTitle(title?: string): string {
   return (title ?? "")
     .normalize("NFKC")
@@ -293,19 +348,28 @@ function normalizeSectionTitle(title?: string): string {
     .toLowerCase();
 }
 
-function findExamplesContent(article: SanityArticle): SanityContent[] {
+function isExamplesSection(section: ComponentSection): boolean {
+  return [section.title, section.customTitle]
+    .map((title) => normalizeSectionTitle(title))
+    .some((title) => ["examples", "codeexamples"].includes(title));
+}
+
+/**
+ * Code examples from the examples sections, in page order, or from every
+ * section when those hold none.
+ */
+function findCodeExamples(article: SanityArticle): CodeExampleSnippet[] {
   const sections = article.componentSections ?? [];
-  const examplesSection = sections.find((section) => {
-    const title = normalizeSectionTitle(section.title);
-    const customTitle = normalizeSectionTitle(section.customTitle);
-    return title === "examples" || customTitle === "examples";
-  });
+  const fromSections = (selected: ComponentSection[]) =>
+    extractCodeExamples(
+      selected.flatMap((section) => [
+        ...visibleCodeExamples(section),
+        ...(section.content ?? []),
+      ]),
+    );
 
-  if (examplesSection?.content?.length) {
-    return examplesSection.content;
-  }
-
-  return sections.flatMap((section) => section.content ?? []);
+  const examples = fromSections(sections.filter(isExamplesSection));
+  return examples.length > 0 ? examples : fromSections(sections);
 }
 
 /**
@@ -436,20 +500,7 @@ server.registerTool(
       };
     }
 
-    const content = findExamplesContent(article);
-
-    if (content.length === 0) {
-      return {
-        content: [
-          {
-            type: "text",
-            text: `No code examples found for "${article.title}".`,
-          },
-        ],
-      };
-    }
-
-    const examples = extractCodeExamples(content);
+    const examples = findCodeExamples(article);
 
     if (examples.length === 0) {
       return {
@@ -465,7 +516,7 @@ server.registerTool(
     const formatted = examples
       .map(
         (example, index) =>
-          `### Example ${index + 1}: ${example.title}\n\n\`\`\`${example.language}\n${example.code}\n\`\`\``,
+          `### Example ${index + 1}: ${example.title}\n\n${example.description ? `${example.description}\n\n` : ""}\`\`\`${example.language}\n${example.code}\n\`\`\``,
       )
       .join("\n\n---\n\n");
 
@@ -552,15 +603,21 @@ server.registerTool(
       const introMatch = article.introduction
         ?.flatMap((block) => (block as SanityBlock).children ?? [])
         .some((span) => span.text.toLowerCase().includes(normalizedQuery));
-      const sectionMatch = article.componentSections?.some((section) =>
-        section.content?.some((block) => {
-          if (block._type === "block") {
-            return (block as SanityBlock).children?.some((span) =>
-              span.text.toLowerCase().includes(normalizedQuery),
-            );
-          }
-          return false;
-        }),
+      const sectionMatch = article.componentSections?.some(
+        (section) =>
+          section.content?.some((block) => {
+            if (block._type === "block") {
+              return (block as SanityBlock).children?.some((span) =>
+                span.text.toLowerCase().includes(normalizedQuery),
+              );
+            }
+            return false;
+          }) ||
+          visibleCodeExamples(section).some((example) =>
+            [example.title, example.description].some((text) =>
+              text?.toLowerCase().includes(normalizedQuery),
+            ),
+          ),
       );
       return titleMatch || introMatch || sectionMatch;
     });

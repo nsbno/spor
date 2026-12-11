@@ -361,8 +361,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.autumn",
-              "_dark": "colors.saffron"
+              "_light": "colors.pumpkin",
+              "_dark": "colors.pumpkin"
             }
           },
           "inverted": {
@@ -599,8 +599,8 @@
           },
           "highlight": {
             "value": {
-              "_light": "colors.region",
-              "_dark": "colors.region"
+              "_light": "colors.brightRed",
+              "_dark": "colors.brightRed"
             }
           }
         },
@@ -642,8 +642,8 @@
         },
         "subtle": {
           "value": {
-            "_light": "colors.seaMist",
-            "_dark": "colors.jungle"
+            "_light": "colors.mint",
+            "_dark": "colors.darkTeal"
           }
         },
         "highlight": {

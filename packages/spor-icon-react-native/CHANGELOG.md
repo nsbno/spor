@@ -1,5 +1,11 @@
 # @vygruppen/spor-icon-react-native
 
+## 2.19.1
+
+### Patch Changes
+
+- 429b466: Replace `case` with native string manipulation in the icon generators.
+
 ## 2.19.0
 
 ### Minor Changes

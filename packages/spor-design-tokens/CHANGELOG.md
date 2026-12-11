@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.1.1
+
+### Patch Changes
+
+- 8d090fc: Update the colortokens icon.caution.highlight, outline.critical.highlight, and surface.subtle
+
 ## 8.1.0
 
 ### Minor Changes

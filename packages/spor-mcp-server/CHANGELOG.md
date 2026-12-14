@@ -1,5 +1,17 @@
 # @vygruppen/spor-mcp-server
 
+## 2.2.15
+
+### Patch Changes
+
+- f349529: Read code examples from the `codeExamples` field of article sections, the way design.vy.no shows them. `get_component_examples` returns examples again, `get_component_docs` lists them with their title and description under "Code examples", and `search_components` matches their titles and descriptions.
+- Updated dependencies [add608b]
+- Updated dependencies [8d090fc]
+- Updated dependencies [425a814]
+- Updated dependencies [9b80fc8]
+  - @vygruppen/spor-react@15.1.0
+  - @vygruppen/spor-design-tokens@8.1.1
+
 ## 2.2.14
 
 ### Patch Changes

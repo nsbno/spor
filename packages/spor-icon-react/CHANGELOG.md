@@ -1,5 +1,11 @@
 # @vygruppen/spor-icon-react
 
+## 5.3.1
+
+### Patch Changes
+
+- 429b466: Replace `case` with native string manipulation in the icon generators.
+
 ## 5.3.0
 
 ### Minor Changes

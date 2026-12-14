@@ -21,6 +21,14 @@ export const tabsSlotRecipe = defineSlotRecipe({
 
     trigger: {
       gap: 1,
+      display: "flex",
+      cursor: "pointer",
+      justifyContent: "center",
+      alignItems: "center",
+      transitionProperty: "common",
+      transitionDuration: "normal",
+      whiteSpace: "nowrap",
+      position: "relative",
     },
 
     indicator: {
@@ -120,17 +128,9 @@ export const tabsSlotRecipe = defineSlotRecipe({
           overflow: "visible",
         },
         trigger: {
-          display: "flex",
-          cursor: "pointer",
-          justifyContent: "center",
-          alignItems: "center",
-          transitionProperty: "common",
-          transitionDuration: "normal",
           height: "calc(100% + 1px)",
           alignSelf: "flex-start",
-          whiteSpace: "nowrap",
-          position: "relative",
-          // Always present (transparent) so changing the border colour never changes the box size
+          // Always present (transparent) so changing the tab never changes the box size
           borderTop: "sm",
           borderLeft: "sm",
           borderRight: "sm",
@@ -170,16 +170,8 @@ export const tabsSlotRecipe = defineSlotRecipe({
         },
         trigger: {
           fontWeight: "bold",
-          display: "flex",
-          cursor: "pointer",
-          justifyContent: "center",
-          alignItems: "center",
-          transitionProperty: "common",
-          transitionDuration: "normal",
           height: "100%",
-          whiteSpace: "nowrap",
           borderRadius: "xl",
-          position: "relative",
           ".spor-tabs__list:has(.spor-tabs__indicator) &": {
             transition: "color 0.2s ease",
           },

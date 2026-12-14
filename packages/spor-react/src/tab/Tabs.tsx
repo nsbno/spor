@@ -52,7 +52,6 @@ export type TabsProps = Exclude<
   PropsWithChildren<TabsVariantProps> & {
     /** Defaults to `core` */
     variant?: "core" | "accent" | "floating";
-    type?: "line" | "enclosed";
     /** Defaults to `sm` */
     size?: "xs" | "sm" | "md" | "lg";
     /** If Tabs should take up the full width or not. Defaults to `false` */
@@ -60,23 +59,7 @@ export type TabsProps = Exclude<
     /** Defaults to `start` */
     justify?: "start" | "center" | "end";
   };
-export const Tabs = ({
-  ref,
-  ...props
-}: TabsProps & {
-  ref?: React.Ref<HTMLDivElement>;
-}) => {
-  const { variant = "core", size = "sm", type = "enclosed" } = props;
-  return (
-    <ChakraTabs.Root
-      {...props}
-      ref={ref}
-      variant={variant}
-      type={type}
-      size={size}
-    />
-  );
-};
+export const Tabs = ChakraTabs.Root;
 
 export const TabsList = ChakraTabs.List;
 /**

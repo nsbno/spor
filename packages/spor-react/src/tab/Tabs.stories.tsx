@@ -27,11 +27,11 @@ const meta = {
     fitted: { control: "boolean" },
     justify: { control: "select", options: ["start", "center", "end"] },
   },
-} satisfies Meta<typeof Tabs>;
+} satisfies Meta<TabsProps>;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<TabsProps>;
 
 const variants = ["core", "accent", "floating"] as const;
 const types = ["line", "enclosed"] as const;

@@ -105,6 +105,7 @@ export const LineIcon = function LineIcon({
 
   return (
     <Box
+      {...rest}
       css={{ ...styles.iconContainer, ...style }}
       padding={targetPadding()}
       borderWidth={borderContainer()}
@@ -123,7 +124,6 @@ export const LineIcon = function LineIcon({
             ? foregroundColor
             : backgroundColor
       }
-      {...rest}
     >
       <LinjeTagIcon size={size} css={styles.icon} variant={getIconVariant()} />
     </Box>

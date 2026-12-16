@@ -10,7 +10,6 @@ import {
   TableColumnHeaderProps as ChakraTableColumnHeaderProps,
   TableRootProps as ChakraTableProps,
   TableRowProps as ChakraTableRowProps,
-  useSlotRecipe,
   useTableStyles,
 } from "@chakra-ui/react";
 import {
@@ -31,7 +30,7 @@ import {
   useState,
 } from "react";
 
-import { tableSlotRecipe } from "../theme/slot-recipes/table";
+import type { tableSlotRecipe } from "../theme/slot-recipes/table";
 import {
   applyDomSort,
   captureRowOrder,
@@ -97,15 +96,11 @@ export const Table = ({
   const dataColor = (rest as Record<string, unknown>)["data-color"] as
     string | undefined;
 
-  const recipe = useSlotRecipe({ key: "table" });
-  const styles = recipe({ variant, size, striped });
-
   return (
     <ChakraTable.Root
       variant={variant}
       size={size}
       striped={striped}
-      css={styles}
       ref={ref}
       {...(disableHover ? { "data-disable-hover": "" } : {})}
       {...rest}

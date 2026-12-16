@@ -61,7 +61,7 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
  * <LineIcon
  *  variant="custom"
  *  customIconVariant="ferry"
- *  backgroundColor="#c0ffee"
+ *  foregroundColor="#c0ffee"
  * />
  * ```
  *

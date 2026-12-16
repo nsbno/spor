@@ -88,6 +88,7 @@ export const InfoTag = ({
 
   const styles = recipe({
     size,
+    disabled,
     ...rest,
   });
 

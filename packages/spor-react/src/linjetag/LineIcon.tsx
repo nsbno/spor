@@ -32,7 +32,7 @@ export type CustomVariantProps = {
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
 export type LineIconProps = VariantProps &
-  Exclude<BoxProps, "variant"> &
+  BoxProps &
   PropsWithChildren<LineIconVariantProps> & {
     size?: Size;
     target?: string;
@@ -77,6 +77,7 @@ export const LineIcon = function LineIcon({
   target = "lineIcon",
   label,
   foregroundColor,
+  backgroundColor,
   ...rest
 }: LineIconProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -102,14 +103,9 @@ export const LineIcon = function LineIcon({
     return variant;
   }
 
-  const customBackgroundStyle =
-    variant === "custom" && foregroundColor
-      ? { backgroundColor: foregroundColor }
-      : undefined;
-
   return (
     <Box
-      css={{ ...styles.iconContainer, ...style, ...customBackgroundStyle }}
+      css={{ ...styles.iconContainer, ...style }}
       padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
@@ -119,6 +115,11 @@ export const LineIcon = function LineIcon({
         variant === "walk" || disabled
           ? undefined
           : ["light", rest.className].filter(Boolean).join(" ")
+      }
+      backgroundColor={
+        variant === "custom" && foregroundColor && !disabled
+          ? foregroundColor
+          : backgroundColor
       }
       {...rest}
     >

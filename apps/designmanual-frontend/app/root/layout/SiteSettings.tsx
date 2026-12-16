@@ -22,19 +22,20 @@ export const SiteSettings = () => {
         withChevron={false}
         fontWeight="bold"
         minWidth="auto"
-        title="Site settings"
+        title="Utseende"
       >
-        <Text display={{ base: "none", lg: "block" }}>Appearance</Text>
+        <Text display={{ base: "none", lg: "block" }}>Utseende</Text>
       </CardSelectTrigger>
       <CardSelectContent>
         <Stack gap="4">
-          <Text variant="sm">Change the appearance of the site</Text>
+          <Text variant="sm">Endre utseendet på siden</Text>
           <Switch
             id="site-settings-dark-mode"
             size="sm"
             onChange={() => toggleColorMode()}
             defaultChecked={colorMode === "dark"}
-            label="Dark mode"
+            label="Mørk modus"
+            whiteSpace="nowrap"
           />
           <BrandSwitcher />
         </Stack>

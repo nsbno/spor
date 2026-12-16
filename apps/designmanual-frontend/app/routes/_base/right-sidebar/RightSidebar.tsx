@@ -6,11 +6,12 @@ import { useHeadingsMenu } from "~/utils/useHeadingsMenu";
 export const RightSidebar = () => {
   const rawHeadingsMenu = useHeadingsMenu();
   const onThisPageLinks = rawHeadingsMenu;
+  const isSpor = location.pathname?.includes("spor") ?? false;
 
   return (
     <Stack gap={1} as="nav" paddingLeft="3">
       <Text fontWeight="bold" marginLeft={2}>
-        On this page
+        {isSpor ? "On this page" : "På denne siden"}
       </Text>
       <Stack gap={1} as="ol">
         {onThisPageLinks?.map((section) => (

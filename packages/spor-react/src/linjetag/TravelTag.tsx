@@ -176,7 +176,7 @@ export const TravelTag = function TravelTag({
       css={styles.container}
       aria-disabled={disabled}
       ref={ref}
-      backgroundColor={backgroundColor}
+      backgroundColor={disabled ? undefined : backgroundColor}
       style={style}
       {...rest}
     >

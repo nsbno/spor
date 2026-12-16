@@ -5,6 +5,8 @@
   "exclude": ["dist", "build", "node_modules", "tmp"],
   "compilerOptions": {
     "rootDir": ".",
-    "jsx": "react"
+    "types": ["node"],
+    "jsx": "react",
+    "rewriteRelativeImportExtensions": true
   }
 }

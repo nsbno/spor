@@ -95,8 +95,7 @@ export const Table = ({
   };
 
   const dataColor = (rest as Record<string, unknown>)["data-color"] as
-    | string
-    | undefined;
+    string | undefined;
 
   const recipe = useSlotRecipe({ key: "table" });
   const styles = recipe({ variant, size, striped });
@@ -319,7 +318,9 @@ export const ExpandableTableRow = ({
         />
         <TableCell colSpan={columnCount}>
           <Collapsible.Root open={isOpen}>
-            <Collapsible.Content>{content}</Collapsible.Content>
+            <Collapsible.Content contain="inline-size">
+              {content}
+            </Collapsible.Content>
           </Collapsible.Root>
         </TableCell>
       </ChakraTable.Row>

@@ -26,6 +26,9 @@ export const travelTagSlotRecipe = defineSlotRecipe({
           boxShadow: "none",
         },
       },
+      _disabled: {
+        color: "text.disabled",
+      },
     },
     textContainer: {
       color: "text",
@@ -62,6 +65,7 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       none: {},
     },
     variant: {
+      train: {},
       "local-train": {},
       "region-train": {},
       "region-express-train": {},
@@ -73,6 +77,7 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       subway: {},
       tram: {},
       "alt-transport": {},
+      other: {},
       walk: {
         container: {
           backgroundColor: "none",

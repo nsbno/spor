@@ -1,9 +1,10 @@
 {
   "name": "@vygruppen/spor-loader",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "type": "module",
   "exports": {
     ".": {
+      "@vygruppen/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
@@ -22,7 +23,6 @@
   },
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

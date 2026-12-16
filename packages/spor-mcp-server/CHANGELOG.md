@@ -1,5 +1,36 @@
 # @vygruppen/spor-mcp-server
 
+## 2.2.15
+
+### Patch Changes
+
+- f349529: Read code examples from the `codeExamples` field of article sections, the way design.vy.no shows them. `get_component_examples` returns examples again, `get_component_docs` lists them with their title and description under "Code examples", and `search_components` matches their titles and descriptions.
+- Updated dependencies [add608b]
+- Updated dependencies [8d090fc]
+- Updated dependencies [425a814]
+- Updated dependencies [9b80fc8]
+  - @vygruppen/spor-react@15.1.0
+  - @vygruppen/spor-design-tokens@8.1.1
+
+## 2.2.14
+
+### Patch Changes
+
+- 05241b0: Install `react`, `react-dom`, `@chakra-ui/react` and `@emotion/react`, which `@vygruppen/spor-react` needs as peers. The server imports spor-react to list its exports.
+- Updated dependencies [05241b0]
+- Updated dependencies [07c6223]
+- Updated dependencies [d53572a]
+- Updated dependencies [b1e9c10]
+- Updated dependencies [07c6223]
+- Updated dependencies [56933bf]
+- Updated dependencies [07c6223]
+- Updated dependencies [07c6223]
+- Updated dependencies [8db9d43]
+- Updated dependencies [7d632d4]
+- Updated dependencies [0d96b03]
+  - @vygruppen/spor-react@15.0.0
+  - @vygruppen/spor-design-tokens@8.1.0
+
 ## 2.2.13
 
 ### Patch Changes

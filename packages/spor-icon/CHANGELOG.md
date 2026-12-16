@@ -1,5 +1,17 @@
 # @vygruppen/spor-icon
 
+## 4.2.1
+
+### Patch Changes
+
+- 96dcd64: Remove opacity from drawHandle svg as this blocks color customization, and has too little contrast
+
+## 4.2.0
+
+### Minor Changes
+
+- 38ddc31: Add icons for alt transport fallback
+
 ## 4.1.0
 
 ### Minor Changes

@@ -15,8 +15,6 @@ type LineIconVariantProps = RecipeVariantProps<typeof lineIconSlotRecipe>;
 
 type DefaultVariantProps = {
   variant: Variant;
-  foregroundColor?: never;
-  customIconVariant?: never;
 };
 
 type CustomVariantProps = {
@@ -37,6 +35,8 @@ export type LineIconProps = VariantProps &
     size?: Size;
     target?: string;
     label?: string;
+    foregroundColor?: string;
+    customIconVariant?: Variant;
   };
 
 /**
@@ -95,10 +95,7 @@ export const LineIcon = function LineIcon({
 
   function getIconVariant() {
     if (variant === "custom") {
-      if ("customIconVariant" in rest && rest.customIconVariant) {
-        return rest.customIconVariant;
-      }
-      return "train";
+      return rest.customIconVariant ?? "train";
     }
     return variant;
   }

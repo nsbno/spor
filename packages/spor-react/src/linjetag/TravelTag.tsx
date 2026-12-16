@@ -17,7 +17,7 @@ import {
 import { PropsWithChildren } from "react";
 
 import { travelTagSlotRecipe } from "../theme/slot-recipes/travel-tag";
-import { LineIcon } from "./LineIcon";
+import { LineIcon, LineIconProps } from "./LineIcon";
 import type { Size, Variant } from "./types";
 
 type TravelTagVariantProps = RecipeVariantProps<typeof travelTagSlotRecipe>;
@@ -55,6 +55,8 @@ export type TravelTagProps = VariantProps &
     titleProps?: BoxProps;
     deviationLevel?: DeviationLevels;
     disabled?: boolean;
+    foregroundColor?: string;
+    customIconVariant?: Variant;
   };
 
 /**
@@ -168,7 +170,24 @@ export const TravelTag = function TravelTag({
     deviationLevel,
   });
 
-  const isCustom = variant === "custom";
+  function getLineIconProps(): LineIconProps {
+    if (variant === "custom") {
+      return {
+        variant: "custom",
+        foregroundColor: foregroundColor,
+        customIconVariant: customIconVariant,
+        size: size,
+        disabled: disabled,
+        target: "travelTag",
+      };
+    }
+    return {
+      variant: variant,
+      size: size,
+      disabled: disabled,
+      target: "travelTag",
+    };
+  }
 
   return (
     <Box
@@ -178,23 +197,7 @@ export const TravelTag = function TravelTag({
       backgroundColor={disabled ? undefined : backgroundColor}
       {...rest}
     >
-      {isCustom ? (
-        <LineIcon
-          variant="custom"
-          size={size}
-          foregroundColor={foregroundColor}
-          customIconVariant={customIconVariant}
-          disabled={disabled}
-          target="travelTag"
-        />
-      ) : (
-        <LineIcon
-          variant={variant}
-          size={size}
-          disabled={disabled}
-          target="travelTag"
-        />
-      )}
+      <LineIcon {...getLineIconProps()} />
       <Box css={styles.textContainer}>
         {title && (
           <Box as="span" css={styles.title} {...titleProps}>

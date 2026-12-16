@@ -8,7 +8,7 @@ import {
 import { PropsWithChildren } from "react";
 
 import { infoTagSlotRecipe } from "../theme/slot-recipes/info-tag";
-import { LineIcon } from "./LineIcon";
+import { LineIcon, LineIconProps } from "./LineIcon";
 import type { Size, Variant } from "./types";
 
 type InfoTagVariantProps = RecipeVariantProps<typeof infoTagSlotRecipe>;
@@ -40,6 +40,8 @@ export type InfoTagProps = VariantProps &
     descriptionProps?: BoxProps;
     titleProps?: BoxProps;
     disabled?: boolean;
+    foregroundColor?: string;
+    customIconVariant?: Variant;
   };
 /**
  * An info tag component.
@@ -92,21 +94,26 @@ export const InfoTag = ({
     ...rest,
   });
 
-  const isCustom = variant === "custom";
+  function getLineIconProps(): LineIconProps {
+    if (variant === "custom") {
+      return {
+        variant: "custom",
+        foregroundColor: foregroundColor,
+        customIconVariant: customIconVariant,
+        size: size,
+        disabled: disabled,
+      };
+    }
+    return {
+      variant: variant,
+      size: size,
+      disabled: disabled,
+    };
+  }
 
   return (
     <Box css={styles.container} {...rest}>
-      {isCustom ? (
-        <LineIcon
-          variant="custom"
-          size={size}
-          foregroundColor={foregroundColor}
-          customIconVariant={customIconVariant}
-          disabled={disabled}
-        />
-      ) : (
-        <LineIcon variant={variant} size={size} disabled={disabled} />
-      )}
+      <LineIcon {...getLineIconProps()} />
       <Box css={styles.textContainer}>
         {title && (
           <Box as="span" css={styles.title} {...titleProps}>

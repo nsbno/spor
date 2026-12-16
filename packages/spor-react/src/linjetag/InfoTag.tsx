@@ -15,8 +15,6 @@ type InfoTagVariantProps = RecipeVariantProps<typeof infoTagSlotRecipe>;
 
 type DefaultVariantProps = {
   variant: Variant;
-  foregroundColor: never;
-  customIconVariant: never;
 };
 
 type CustomVariantProps = {

@@ -58,7 +58,12 @@ export const travelTagSlotRecipe = defineSlotRecipe({
   },
   variants: {
     deviationLevel: {
-      critical: {},
+      critical: {
+        container: {
+          border: "1px solid",
+          borderColor: "outline.critical.highlight",
+        },
+      },
       major: {},
       minor: {},
       info: {},

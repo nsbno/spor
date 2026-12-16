@@ -1,5 +1,11 @@
 # @vygruppen/spor-react
 
+## 15.1.1
+
+### Patch Changes
+
+- 616703e: Remove injected css to fix styling issue when doing SSR
+
 ## 15.1.0
 
 ### Minor Changes

@@ -31,7 +31,7 @@ type DefaultVariantProps = {
   customIconVariant: never;
 };
 
-export type CustomVariantProps = {
+type CustomVariantProps = {
   variant: "custom";
   /** When variant="custom", the foreground (icon) color of the tag */
   foregroundColor: string;

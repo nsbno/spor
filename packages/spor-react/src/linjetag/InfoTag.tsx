@@ -19,7 +19,7 @@ type DefaultVariantProps = {
   customIconVariant: never;
 };
 
-export type CustomVariantProps = {
+type CustomVariantProps = {
   variant: "custom";
   /** When variant="custom", the custom color of the icon */
   foregroundColor: string;

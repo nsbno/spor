@@ -60,6 +60,16 @@ export type InfoTagProps = VariantProps &
  * />
  * ```
  *
+ * If required, you can also override the colors and icons in these line tags:
+ *
+ * ```tsx
+ * <InfoTag
+ *  variant="custom"
+ *  customIconVariant="ferry"
+ *  foregroundColor="#b4da55"
+ * />
+ * ```
+ *
  * @see https://spor.vy.no/components/line-tags
  */
 export const InfoTag = ({
@@ -72,18 +82,19 @@ export const InfoTag = ({
   titleProps,
   customIconVariant,
   disabled,
-  ...customProps
+  ...rest
 }: InfoTagProps) => {
   const recipe = useSlotRecipe({ key: "infoTag" });
 
   const styles = recipe({
     size,
-    ...customProps,
+    ...rest,
   });
 
   const isCustom = variant === "custom";
+
   return (
-    <Box css={styles.container}>
+    <Box css={styles.container} {...rest}>
       {isCustom ? (
         <LineIcon
           variant="custom"

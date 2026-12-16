@@ -21,6 +21,8 @@ type DefaultVariantProps = {
 
 export type CustomVariantProps = {
   variant: "custom";
+  /** Deprecated, does nothing. Kept for backward compatibility */
+  foregroundColor?: string;
   /** When variant="custom", the custom color of the icon */
   backgroundColor: string;
   /** When variant="custom", this is the icon you want to display.

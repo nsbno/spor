@@ -15,13 +15,14 @@ type LineIconVariantProps = RecipeVariantProps<typeof lineIconSlotRecipe>;
 
 type DefaultVariantProps = {
   variant: Variant;
+  foregroundColor?: never;
   backgroundColor?: never;
   customIconVariant?: never;
 };
 
 export type CustomVariantProps = {
   variant: "custom";
-  /** Deprecated, does nothing. Kept for backward compatibility */
+  /** Deprecated. Use backgroundColor instead */
   foregroundColor?: string;
   /** When variant="custom", the custom color of the icon */
   backgroundColor: string;
@@ -78,6 +79,7 @@ export const LineIcon = function LineIcon({
   style,
   target = "lineIcon",
   label,
+  foregroundColor,
   backgroundColor,
   ...rest
 }: LineIconProps & {
@@ -105,8 +107,8 @@ export const LineIcon = function LineIcon({
   }
 
   const customBackgroundStyle =
-    variant === "custom" && backgroundColor
-      ? { backgroundColor: backgroundColor }
+    variant === "custom" && (backgroundColor || foregroundColor)
+      ? { backgroundColor: backgroundColor || foregroundColor }
       : undefined;
 
   return (

@@ -78,6 +78,7 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       tram: {},
       "alt-transport": {},
       other: {},
+      custom: {},
       walk: {
         container: {
           backgroundColor: "none",

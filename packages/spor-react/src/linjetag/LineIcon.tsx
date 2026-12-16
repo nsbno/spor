@@ -9,26 +9,34 @@ import { PropsWithChildren } from "react";
 
 import { lineIconSlotRecipe } from "../theme/slot-recipes/line-icon";
 import { LinjeTagIcon } from "./icons";
-import { CustomVariantProps, TagProps } from "./types";
+import { Size, Variant } from "./types";
 
 type LineIconVariantProps = RecipeVariantProps<typeof lineIconSlotRecipe>;
 
-type DefaultVariants = Exclude<TagProps["variant"], "custom">;
-
 type DefaultVariantProps = {
-  variant: DefaultVariants;
+  variant: Variant;
+  backgroundColor?: never;
+  customIconVariant?: never;
+};
+
+export type CustomVariantProps = {
+  variant: "custom";
+  /** When variant="custom", the custom color of the icon */
+  backgroundColor: string;
+  /** When variant="custom", this is the icon you want to display.
+   * It should be one of the other variants
+   */
+  customIconVariant: Variant;
 };
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type LineIconProps = Exclude<BoxProps, "variant"> &
-  VariantProps &
+export type LineIconProps = VariantProps &
+  Exclude<BoxProps, "variant"> &
   PropsWithChildren<LineIconVariantProps> & {
-    size?: TagProps["size"];
-    foregroundColor?: string;
-    backgroundColor?: string;
+    size?: Size;
     target?: string;
-    label: string;
+    label?: string;
   };
 
 /**
@@ -53,7 +61,6 @@ export type LineIconProps = Exclude<BoxProps, "variant"> &
  * <LineIcon
  *  variant="custom"
  *  customIconVariant="ferry"
- *  foregroundColor="#b4da55"
  *  backgroundColor="#c0ffee"
  * />
  * ```
@@ -69,6 +76,7 @@ export const LineIcon = function LineIcon({
   style,
   target = "lineIcon",
   label,
+  backgroundColor,
   ...rest
 }: LineIconProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -86,17 +94,22 @@ export const LineIcon = function LineIcon({
 
   function getIconVariant() {
     if (variant === "custom") {
-      if ("customIconVariant" in rest) {
+      if ("customIconVariant" in rest && rest.customIconVariant) {
         return rest.customIconVariant;
       }
-      return "local-train";
+      return "train";
     }
     return variant;
   }
 
+  const customBackgroundStyle =
+    variant === "custom" && backgroundColor
+      ? { backgroundColor: backgroundColor }
+      : undefined;
+
   return (
     <Box
-      css={{ ...styles.iconContainer, ...style }}
+      css={{ ...styles.iconContainer, ...style, ...customBackgroundStyle }}
       padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}

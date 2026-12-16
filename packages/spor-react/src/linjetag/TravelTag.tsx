@@ -18,26 +18,43 @@ import { PropsWithChildren } from "react";
 
 import { travelTagSlotRecipe } from "../theme/slot-recipes/travel-tag";
 import { LineIcon } from "./LineIcon";
-import type { TagProps } from "./types";
+import type { Size, Variant } from "./types";
 
 type TravelTagVariantProps = RecipeVariantProps<typeof travelTagSlotRecipe>;
 
 type DeviationLevels = "critical" | "major" | "minor" | "info" | "none";
 
-export type TravelTagProps = TagProps &
+type DefaultVariantProps = {
+  variant: Variant;
+  foregroundColor: never;
+  backgroundColor: never;
+  customIconVariant: never;
+};
+
+export type CustomVariantProps = {
+  variant: "custom";
+  /** When variant="custom", the foreground (icon) color of the tag */
+  foregroundColor: string;
+  /** When variant="custom", the background color of the tag */
+  backgroundColor: string;
+  /** When variant="custom", this is the icon you want to display.
+   * It should be one of the other variants
+   */
+  customIconVariant: Variant;
+};
+
+type VariantProps = DefaultVariantProps | CustomVariantProps;
+
+export type TravelTagProps = VariantProps &
   BoxProps &
   PropsWithChildren<TravelTagVariantProps> & {
+    size?: Size;
+    title: string;
+    description?: string;
+    descriptionProps?: BoxProps;
+    titleProps?: BoxProps;
     deviationLevel?: DeviationLevels;
     disabled?: boolean;
-    foregroundColor?: string;
-    /**
-     * Needs to be defined if variant is custom
-     */
-    backgroundColor?: string;
-    /**
-     * Define a custom icon variant
-     */
-    customIconVariant?: string;
   };
 
 /**
@@ -152,6 +169,8 @@ export const TravelTag = function TravelTag({
     deviationLevel,
   });
 
+  const isCustom = variant === "custom";
+
   return (
     <Box
       css={styles.container}
@@ -161,20 +180,23 @@ export const TravelTag = function TravelTag({
       style={style}
       {...rest}
     >
-      <LineIcon
-        variant={variant}
-        size={size}
-        style={
-          foregroundColor && !disabled
-            ? { backgroundColor: foregroundColor }
-            : undefined
-        }
-        customIconVariant={customIconVariant}
-        disabled={disabled}
-        target="travelTag"
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        {...(rest as any)} //Find a way to not use any here
-      />
+      {isCustom ? (
+        <LineIcon
+          variant="custom"
+          size={size}
+          backgroundColor={foregroundColor}
+          customIconVariant={customIconVariant}
+          disabled={disabled}
+          target="travelTag"
+        />
+      ) : (
+        <LineIcon
+          variant={variant}
+          size={size}
+          disabled={disabled}
+          target="travelTag"
+        />
+      )}
       <Box css={styles.textContainer}>
         {title && (
           <Box as="span" css={styles.title} {...titleProps}>

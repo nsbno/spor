@@ -99,7 +99,7 @@ export const InfoTag = ({
         <LineIcon
           variant="custom"
           size={size}
-          backgroundColor={foregroundColor}
+          foregroundColor={foregroundColor}
           customIconVariant={customIconVariant}
           disabled={disabled}
         />

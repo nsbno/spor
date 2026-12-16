@@ -184,7 +184,7 @@ export const TravelTag = function TravelTag({
         <LineIcon
           variant="custom"
           size={size}
-          backgroundColor={foregroundColor}
+          foregroundColor={foregroundColor}
           customIconVariant={customIconVariant}
           disabled={disabled}
           target="travelTag"

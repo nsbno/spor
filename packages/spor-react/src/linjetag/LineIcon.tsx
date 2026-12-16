@@ -16,16 +16,13 @@ type LineIconVariantProps = RecipeVariantProps<typeof lineIconSlotRecipe>;
 type DefaultVariantProps = {
   variant: Variant;
   foregroundColor?: never;
-  backgroundColor?: never;
   customIconVariant?: never;
 };
 
 export type CustomVariantProps = {
   variant: "custom";
-  /** Deprecated. Use backgroundColor instead */
-  foregroundColor?: string;
   /** When variant="custom", the custom color of the icon */
-  backgroundColor: string;
+  foregroundColor: string;
   /** When variant="custom", this is the icon you want to display.
    * It should be one of the other variants
    */
@@ -80,7 +77,6 @@ export const LineIcon = function LineIcon({
   target = "lineIcon",
   label,
   foregroundColor,
-  backgroundColor,
   ...rest
 }: LineIconProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -107,8 +103,8 @@ export const LineIcon = function LineIcon({
   }
 
   const customBackgroundStyle =
-    variant === "custom" && (backgroundColor || foregroundColor)
-      ? { backgroundColor: backgroundColor || foregroundColor }
+    variant === "custom" && foregroundColor
+      ? { backgroundColor: foregroundColor }
       : undefined;
 
   return (
@@ -124,6 +120,7 @@ export const LineIcon = function LineIcon({
           ? undefined
           : ["light", rest.className].filter(Boolean).join(" ")
       }
+      {...rest}
     >
       <LinjeTagIcon size={size} css={styles.icon} variant={getIconVariant()} />
     </Box>

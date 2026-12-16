@@ -117,9 +117,11 @@ export const LineIcon = function LineIcon({
           : ["light", rest.className].filter(Boolean).join(" ")
       }
       backgroundColor={
-        variant === "custom" && foregroundColor && !disabled
-          ? foregroundColor
-          : backgroundColor
+        disabled
+          ? undefined
+          : variant === "custom" && foregroundColor
+            ? foregroundColor
+            : backgroundColor
       }
       {...rest}
     >

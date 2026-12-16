@@ -31,9 +31,9 @@ type CustomVariantProps = {
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type InfoTagProps = VariantProps &
-  BoxProps &
-  PropsWithChildren<InfoTagVariantProps> & {
+export type InfoTagProps = Omit<InfoTagVariantProps, "variant"> &
+  VariantProps &
+  PropsWithChildren<BoxProps> & {
     size?: Size;
     title: string;
     description?: string;

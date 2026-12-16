@@ -29,9 +29,9 @@ type CustomVariantProps = {
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type LineIconProps = VariantProps &
-  BoxProps &
-  PropsWithChildren<LineIconVariantProps> & {
+export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
+  VariantProps &
+  PropsWithChildren<BoxProps> & {
     size?: Size;
     target?: string;
     label?: string;

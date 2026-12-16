@@ -45,9 +45,9 @@ type CustomVariantProps = {
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type TravelTagProps = VariantProps &
-  BoxProps &
-  PropsWithChildren<TravelTagVariantProps> & {
+export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
+  VariantProps &
+  PropsWithChildren<BoxProps> & {
     size?: Size;
     title: string;
     description?: string;
@@ -165,7 +165,7 @@ export const TravelTag = function TravelTag({
 }) {
   const recipie = useSlotRecipe({ key: "travelTag" });
   const styles = recipie({
-    variant,
+    variant: variant === "custom" ? undefined : variant,
     size,
     deviationLevel,
   });

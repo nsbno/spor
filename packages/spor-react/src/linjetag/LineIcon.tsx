@@ -107,7 +107,7 @@ export const LineIcon = function LineIcon({
       padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
-      aria-label={label}
+      aria-label={rest["aria-label"] ?? label}
       ref={ref}
       className={
         variant === "walk" || disabled

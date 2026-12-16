@@ -26,9 +26,6 @@ type DeviationLevels = "critical" | "major" | "minor" | "info" | "none";
 
 type DefaultVariantProps = {
   variant: Variant;
-  foregroundColor: never;
-  backgroundColor: never;
-  customIconVariant: never;
 };
 
 type CustomVariantProps = {

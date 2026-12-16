@@ -96,7 +96,7 @@ export const SiteHeader = ({
 
   const routeData = useRouteLoaderData<typeof loader>("root");
   const slug = useLocation().pathname.slice(1);
-  const currentSection = slug?.split("/")[0] || "";
+  const currentSection = slug?.split("/", 1)[0] || "";
   const sections = routeData?.initialSanityData?.siteSettings?.topMenu || [];
   const heightSpacer = ["72px", "90px", "105px", "105px"];
 
@@ -242,7 +242,7 @@ const SearchDocsButton = ({ onSearchClick }: { onSearchClick: () => void }) => {
         icon={<SearchFill18Icon />}
         variant="ghost"
         size="md"
-        aria-label={`Search documentation, ${isMac ? "cmd" : "ctrl"} + k to open modal`}
+        aria-label={`Søk gjennom dokumenter, ${isMac ? "cmd" : "ctrl"} + k to open modal`}
         onClick={onSearchClick}
         display={{ base: "flex", lg: "none" }}
       />
@@ -255,7 +255,7 @@ const SearchDocsButton = ({ onSearchClick }: { onSearchClick: () => void }) => {
         display={{ base: "none", lg: "flex" }}
         border="none"
       >
-        Search
+        Søk
       </Button>
     </>
   );

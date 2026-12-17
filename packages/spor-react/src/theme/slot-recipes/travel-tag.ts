@@ -132,7 +132,7 @@ export const travelTagSlotRecipe = defineSlotRecipe({
           borderRadius: "0.5625rem", // 9px
         },
         textContainer: {
-          marginLeft: 2,
+          marginLeft: 1.5,
           fontSize: "mobile.md",
         },
       },

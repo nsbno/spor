@@ -130,7 +130,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
           minWidth: "36px",
         },
         title: {
-          fontSize: "16px",
+          fontSize: "mobile.sm",
         },
       },
       lg: {
@@ -140,7 +140,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
           minWidth: "42px",
         },
         title: {
-          fontSize: "18px",
+          fontSize: "mobile.md",
         },
       },
     },

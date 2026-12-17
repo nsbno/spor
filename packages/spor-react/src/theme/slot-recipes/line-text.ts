@@ -17,7 +17,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
     },
     title: {
       lineHeight: "normal",
-      fontWeight: "700",
+      fontWeight: "bold",
       color: "text.brand",
       "[aria-disabled=true] &": {
         color: "text.disabled",

@@ -63,6 +63,10 @@ export const travelTagSlotRecipe = defineSlotRecipe({
           border: "1px solid",
           borderColor: "outline.critical.highlight",
         },
+        deviationIcon: {
+          background:
+            "radial-gradient(circle closest-side, white 70%, transparent 70%)",
+        },
       },
       major: {},
       minor: {},

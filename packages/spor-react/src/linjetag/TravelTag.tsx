@@ -143,6 +143,7 @@ function renderDeviationLevelIcon(
   }
 }
 
+//Todo: maybe call the prop "hideIcon" ?
 export const TravelTag = function TravelTag({
   ref,
   variant,

@@ -11,9 +11,13 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
+      textAlign: "center",
     },
     title: {
       color: "text.brand",
+      "[aria-disabled=true] &": {
+        color: "text.disabled",
+      },
     },
   },
   variants: {
@@ -99,16 +103,19 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       sm: {
         textContainer: {
           borderRadius: "0.5625rem",
+          fontSize: "mobile.xs",
         },
       },
       md: {
         textContainer: {
           borderRadius: "0.5625rem",
+          fontSize: "mobile.xs",
         },
       },
       lg: {
         textContainer: {
           borderRadius: "sm",
+          fontSize: "mobile.sm",
         },
       },
     },
@@ -116,7 +123,6 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       true: {
         textContainer: {
           backgroundColor: "surface.disabled",
-          color: "icon.disabled",
         },
         title: {
           color: "text.disabled",

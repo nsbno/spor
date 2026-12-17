@@ -3,7 +3,6 @@ import {
   Box,
   BoxProps,
   RecipeVariantProps,
-  Text,
   useSlotRecipe,
 } from "@chakra-ui/react";
 import { PropsWithChildren } from "react";
@@ -30,6 +29,7 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
   VariantProps &
   PropsWithChildren<BoxProps> & {
     title: string;
+    titleProps?: BoxProps;
     size?: Size;
     target?: string;
     backgroundColor?: string;
@@ -104,7 +104,9 @@ export const LineText = function LineText({
       }
       backgroundColor={disabled ? undefined : backgroundColor}
     >
-      <Text css={styles.title}>{title}</Text>
+      <Box as="span" css={styles.title} {...rest.titleProps}>
+        {title}
+      </Box>
     </Box>
   );
 };

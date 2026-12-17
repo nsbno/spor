@@ -28,7 +28,7 @@ export const BrandSwitcher = () => {
       <Heading as="h3" variant="md" fontWeight="bold">
         Theme
       </Heading>
-      <fetcher.Form method="post" action="/api/brand">
+      <fetcher.Form method="post">
         <Tabs
           variant="accent"
           size="md"

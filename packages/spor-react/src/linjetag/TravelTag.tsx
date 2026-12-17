@@ -18,6 +18,7 @@ import { PropsWithChildren } from "react";
 
 import { travelTagSlotRecipe } from "../theme/slot-recipes/travel-tag";
 import { LineIcon, LineIconProps } from "./LineIcon";
+import { LineText } from "./LineText";
 import type { Size, Variant } from "./types";
 
 type TravelTagVariantProps = RecipeVariantProps<typeof travelTagSlotRecipe>;
@@ -54,6 +55,7 @@ export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
     disabled?: boolean;
     foregroundColor?: string;
     customIconVariant?: Variant;
+    hideIcon?: boolean; //Todo: need better prop name
   };
 
 /**
@@ -143,6 +145,20 @@ function renderDeviationLevelIcon(
   }
 }
 
+function mapToLineTextSize(size: Size): "xs" | "sm" | "md" | "lg" {
+  switch (size) {
+    case "sm": {
+      return "xs";
+    }
+    case "md": {
+      return "sm";
+    }
+    case "lg": {
+      return "md";
+    }
+  }
+}
+
 //Todo: maybe call the prop "hideIcon" ?
 export const TravelTag = function TravelTag({
   ref,
@@ -157,6 +173,7 @@ export const TravelTag = function TravelTag({
   customIconVariant,
   descriptionProps,
   titleProps,
+  hideIcon = false,
   ...rest
 }: TravelTagProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -187,6 +204,8 @@ export const TravelTag = function TravelTag({
     };
   }
 
+  const showTitle = title && !hideIcon;
+
   return (
     <Box
       css={styles.container}
@@ -195,14 +214,24 @@ export const TravelTag = function TravelTag({
       backgroundColor={disabled ? undefined : backgroundColor}
       {...rest}
     >
-      <LineIcon {...getLineIconProps()} />
+      {hideIcon ? (
+        <LineText
+          title={title}
+          variant={variant === "custom" ? "train" : variant}
+          size={mapToLineTextSize(size)}
+          disabled={disabled}
+          titleProps={titleProps}
+        />
+      ) : (
+        <LineIcon {...getLineIconProps()} />
+      )}
       <Box css={styles.textContainer}>
-        {title && (
+        {showTitle && (
           <Box as="span" css={styles.title} {...titleProps}>
             {title}
           </Box>
         )}
-        {title && description && " "}
+        {showTitle && description && " "}
         {description && (
           <Box as="span" css={styles.description} {...descriptionProps}>
             {description}

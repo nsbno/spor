@@ -8,7 +8,7 @@ import {
 import { PropsWithChildren } from "react";
 
 import { lineTextSlotRecipe } from "../theme/slot-recipes/line-text";
-import { Size, Variant } from "./types";
+import { Variant } from "./types";
 
 type LineTextVariantProps = RecipeVariantProps<typeof lineTextSlotRecipe>;
 
@@ -30,8 +30,8 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
   PropsWithChildren<BoxProps> & {
     title: string;
     titleProps?: BoxProps;
-    size?: Size;
-    target?: string;
+    disabled?: boolean;
+    size?: "xs" | "sm" | "md" | "lg";
     backgroundColor?: string;
   };
 
@@ -70,7 +70,6 @@ export const LineText = function LineText({
   size = "md",
   disabled,
   style,
-  target = "lineText",
   title,
   backgroundColor,
   ...rest
@@ -80,25 +79,14 @@ export const LineText = function LineText({
   const recipe = useSlotRecipe({ key: "lineText" });
   const styles = recipe({ variant, size, disabled, ...rest });
 
-  const targetPadding = () => {
-    return target === "travelTag" ? 0.5 : 1;
-  };
-
-  const borderContainer = () => {
-    return variant === "walk" && target === "travelTag" ? 0 : "1px";
-  };
-
   //Todo: disabled design?
   return (
     <Box
       {...rest}
       ref={ref}
       css={{ ...styles.textContainer, ...style }}
-      padding={targetPadding()}
-      borderWidth={borderContainer()}
-      borderColor={variant === "walk" ? "outline.core" : "transparent"}
       className={
-        variant === "walk" || disabled
+        disabled
           ? undefined
           : ["light", rest.className].filter(Boolean).join(" ")
       }

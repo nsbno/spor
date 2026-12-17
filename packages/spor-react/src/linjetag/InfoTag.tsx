@@ -9,6 +9,7 @@ import { PropsWithChildren } from "react";
 
 import { infoTagSlotRecipe } from "../theme/slot-recipes/info-tag";
 import { LineIcon, LineIconProps } from "./LineIcon";
+import { LineText } from "./LineText";
 import type { Size, Variant } from "./types";
 
 type InfoTagVariantProps = RecipeVariantProps<typeof infoTagSlotRecipe>;
@@ -40,6 +41,7 @@ export type InfoTagProps = Omit<InfoTagVariantProps, "variant"> &
     disabled?: boolean;
     foregroundColor?: string;
     customIconVariant?: Variant;
+    hideIcon?: boolean; //Todo: need better prop name
   };
 /**
  * An info tag component.
@@ -82,6 +84,7 @@ export const InfoTag = ({
   titleProps,
   customIconVariant,
   disabled,
+  hideIcon = false,
   ...rest
 }: InfoTagProps) => {
   const recipe = useSlotRecipe({ key: "infoTag" });
@@ -109,16 +112,28 @@ export const InfoTag = ({
     };
   }
 
+  const showTitle = title && !hideIcon;
+
   return (
     <Box css={styles.container} {...rest}>
-      <LineIcon {...getLineIconProps()} />
+      {hideIcon ? (
+        <LineText
+          title={title}
+          variant={variant === "custom" ? "train" : variant}
+          size={size}
+          disabled={disabled}
+          titleProps={titleProps}
+        />
+      ) : (
+        <LineIcon {...getLineIconProps()} />
+      )}
       <Box css={styles.textContainer}>
-        {title && (
+        {showTitle && (
           <Box as="span" css={styles.title} {...titleProps}>
             {title}
           </Box>
         )}
-        {title && description && " "}
+        {showTitle && description && " "}
         {description && (
           <Box as="span" css={styles.description} {...descriptionProps}>
             {description}

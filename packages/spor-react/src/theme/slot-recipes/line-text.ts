@@ -14,6 +14,8 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       textAlign: "center",
     },
     title: {
+      lineHeight: "normal",
+      fontWeight: "700",
       color: "text.brand",
       "[aria-disabled=true] &": {
         color: "text.disabled",
@@ -99,23 +101,47 @@ export const lineTextSlotRecipe = defineSlotRecipe({
         textContainer: {},
       },
     },
+    //Todo: sizes matched design, but current line tags are 2px larger than design
+    //Todo: adjust min x padding
     size: {
+      xs: {
+        textContainer: {
+          borderRadius: "0.5625rem",
+          height: "24px",
+          minWidth: "24px",
+        },
+        title: {
+          fontSize: "13px",
+        },
+      },
       sm: {
         textContainer: {
           borderRadius: "0.5625rem",
-          fontSize: "mobile.xs",
+          height: "30px",
+          minWidth: "30px",
+        },
+        title: {
+          fontSize: "13px",
         },
       },
       md: {
         textContainer: {
           borderRadius: "0.5625rem",
-          fontSize: "mobile.xs",
+          height: "36px",
+          minWidth: "36px",
+        },
+        title: {
+          fontSize: "16px",
         },
       },
       lg: {
         textContainer: {
           borderRadius: "sm",
-          fontSize: "mobile.sm",
+          height: "42px",
+          minWidth: "42px",
+        },
+        title: {
+          fontSize: "18px",
         },
       },
     },

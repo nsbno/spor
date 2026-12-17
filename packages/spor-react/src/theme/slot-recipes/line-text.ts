@@ -12,6 +12,8 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       justifyContent: "center",
       alignItems: "center",
       textAlign: "center",
+      paddingX: 1,
+      borderRadius: "0.5625rem",
     },
     title: {
       lineHeight: "normal",
@@ -102,13 +104,12 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       },
     },
     //Todo: sizes matched design, but current line tags are 2px larger than design
-    //Todo: adjust min x padding
     size: {
       xs: {
         textContainer: {
-          borderRadius: "0.5625rem",
           height: "24px",
           minWidth: "24px",
+          paddingX: 0.5,
         },
         title: {
           fontSize: "13px",
@@ -116,7 +117,6 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       },
       sm: {
         textContainer: {
-          borderRadius: "0.5625rem",
           height: "30px",
           minWidth: "30px",
         },
@@ -126,7 +126,6 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       },
       md: {
         textContainer: {
-          borderRadius: "0.5625rem",
           height: "36px",
           minWidth: "36px",
         },

@@ -13,7 +13,6 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       alignItems: "center",
       textAlign: "center",
       paddingX: 1,
-      borderRadius: "0.5625rem",
     },
     title: {
       lineHeight: "normal",
@@ -110,6 +109,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
           height: "24px",
           minWidth: "24px",
           paddingX: 0.5,
+          borderRadius: "xs",
         },
         title: {
           fontSize: "13px",
@@ -119,6 +119,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
         textContainer: {
           height: "30px",
           minWidth: "30px",
+          borderRadius: "0.5625rem", // 9px
         },
         title: {
           fontSize: "13px",
@@ -128,6 +129,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
         textContainer: {
           height: "36px",
           minWidth: "36px",
+          borderRadius: "0.5625rem", // 9px
         },
         title: {
           fontSize: "mobile.sm",
@@ -135,9 +137,9 @@ export const lineTextSlotRecipe = defineSlotRecipe({
       },
       lg: {
         textContainer: {
-          borderRadius: "sm",
           height: "42px",
           minWidth: "42px",
+          borderRadius: "sm",
         },
         title: {
           fontSize: "mobile.md",

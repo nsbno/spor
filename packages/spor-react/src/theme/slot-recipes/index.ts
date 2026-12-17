@@ -17,6 +17,7 @@ import { floatingActionButtonSlotRecipe } from "./floating-action-button";
 import { infoTagSlotRecipe } from "./info-tag";
 import { inputChipSlotRecipe } from "./input-chip";
 import { lineIconSlotRecipe } from "./line-icon";
+import { lineTextSlotRecipe } from "./line-text";
 import { listSlotRecipe } from "./list";
 import { listBoxSlotRecipe } from "./listbox";
 import { mediaControllerSlotRecipe } from "./media-controller-button";
@@ -52,6 +53,7 @@ export const slotRecipes = {
   floatingActionButton: floatingActionButtonSlotRecipe,
   infoTag: infoTagSlotRecipe,
   lineIcon: lineIconSlotRecipe,
+  lineText: lineTextSlotRecipe,
   list: listSlotRecipe,
   listBox: listBoxSlotRecipe,
   mediaControllerButton: mediaControllerSlotRecipe,

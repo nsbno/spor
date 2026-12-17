@@ -68,6 +68,7 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
  * @see https://spor.vy.no/components/line-tags
  */
 
+//Todo: set correct height and borderRadius
 export const LineIcon = function LineIcon({
   ref,
   variant,

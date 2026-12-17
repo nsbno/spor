@@ -13,6 +13,7 @@ import { Size, Variant } from "./types";
 
 type LineTextVariantProps = RecipeVariantProps<typeof lineTextSlotRecipe>;
 
+//Todo: Omit "walk" from variant?
 type DefaultVariantProps = {
   variant: Variant;
 };
@@ -28,7 +29,7 @@ type VariantProps = DefaultVariantProps | CustomVariantProps;
 export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
   VariantProps &
   PropsWithChildren<BoxProps> & {
-    label: string;
+    title: string;
     size?: Size;
     target?: string;
     backgroundColor?: string;
@@ -40,13 +41,13 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
  * Shows a line text with the correct color scheme.
  *
  * ```tsx
- * <LineText label="5" variant="subway" />
+ * <LineText title="5" variant="subway" />
  * ```
  *
  * They support three different sizes - `sm`, `md` and `lg`.
  *
  * ```tsx
- * <LineText label="5" variant="subway" size="lg" />
+ * <LineText title="5" variant="subway" size="lg" />
  * ```
  *
  * If you require some one-off colors, but still want to use the line tag component,
@@ -54,7 +55,7 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
  *
  * ```tsx
  * <LineText
- *  label="R10"
+ *  title="R10"
  *  variant="custom"
  *  backgroundColor="#b4da55"
  * />
@@ -70,7 +71,7 @@ export const LineText = function LineText({
   disabled,
   style,
   target = "lineText",
-  label,
+  title,
   backgroundColor,
   ...rest
 }: LineTextProps & {
@@ -91,12 +92,11 @@ export const LineText = function LineText({
   return (
     <Box
       {...rest}
-      css={{ ...styles.iconContainer, ...style }}
+      ref={ref}
+      css={{ ...styles.textContainer, ...style }}
       padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
-      aria-label={rest["aria-label"] ?? label}
-      ref={ref}
       className={
         variant === "walk" || disabled
           ? undefined
@@ -104,7 +104,7 @@ export const LineText = function LineText({
       }
       backgroundColor={disabled ? undefined : backgroundColor}
     >
-      <Text>{label}</Text>
+      <Text css={styles.title}>{title}</Text>
     </Box>
   );
 };

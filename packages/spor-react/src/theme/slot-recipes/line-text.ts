@@ -1,134 +1,125 @@
 import { defineSlotRecipe } from "@chakra-ui/react";
 
-import { linjetagAnatomy } from "./anatomy";
+import { lineTextAnatomy } from "./anatomy";
 
+//Todo: add different text sized based on size
 export const lineTextSlotRecipe = defineSlotRecipe({
-  slots: linjetagAnatomy.keys(),
+  slots: lineTextAnatomy.keys(),
   className: "spor-line-text",
   base: {
-    iconContainer: {
+    textContainer: {
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
     },
-    icon: {
-      color: "bg",
-    },
     title: {
-      color: "text",
+      color: "text.brand",
     },
   },
   variants: {
     variant: {
       train: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.tog",
         },
       },
       "local-train": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.lokaltog",
         },
       },
       "region-train": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.regiontog",
         },
       },
       "region-express-train": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.regionEkspress",
         },
       },
       "long-distance-train": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.fjerntog",
         },
       },
       "airport-express-train": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.flytog",
         },
       },
       "vy-bus": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.vyBuss",
         },
       },
       "local-bus": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.lokalbuss",
         },
       },
       ferry: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.ferge",
         },
       },
       subway: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.tbane",
         },
       },
       tram: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.trikk",
         },
       },
       "alt-transport": {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.altTransport",
         },
-        icon: {
-          // eslint-disable-next-line spor/use-semantic-tokens
-          color: "darkGrey",
+        title: {
+          color: "text",
         },
       },
       other: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "linjetag.ukjent",
         },
       },
       walk: {
-        title: {
-          color: "text",
-        },
-        iconContainer: {
+        textContainer: {
           backgroundColor: "none",
-        },
-        icon: {
-          color: "text",
         },
       },
       custom: {
-        iconContainer: {},
+        textContainer: {},
       },
     },
     size: {
       sm: {
-        iconContainer: {
+        textContainer: {
           borderRadius: "0.5625rem",
         },
       },
       md: {
-        iconContainer: {
+        textContainer: {
           borderRadius: "0.5625rem",
         },
       },
       lg: {
-        iconContainer: {
+        textContainer: {
           borderRadius: "sm",
         },
       },
     },
     disabled: {
       true: {
-        iconContainer: {
+        textContainer: {
           backgroundColor: "surface.disabled",
           color: "icon.disabled",
         },
-        icon: {
-          color: "icon.disabled",
+        title: {
+          color: "text.disabled",
         },
       },
     },

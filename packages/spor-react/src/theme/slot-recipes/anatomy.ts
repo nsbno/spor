@@ -111,6 +111,12 @@ export const travelTagAnatomy = createAnatomy("travel-tag").parts(
   "deviationIcon",
 );
 
+//Todo: here
+export const lineTextAnatomy = createAnatomy("line-text").parts(
+  "textContainer",
+  "title",
+);
+
 export const drawerAnatomy = createAnatomy("drawer").parts(
   "header",
   "body",

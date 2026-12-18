@@ -104,20 +104,32 @@ export const lineIconSlotRecipe = defineSlotRecipe({
         iconContainer: {},
       },
     },
-    //Todo: fix sizes. (are two px too big and sm on travel tag has incorrect border radius)
     size: {
+      xs: {
+        iconContainer: {
+          height: "24px",
+          width: "24px",
+          borderRadius: "xs",
+        },
+      },
       sm: {
         iconContainer: {
-          borderRadius: "0.5625rem",
+          height: "30px",
+          width: "30px",
+          borderRadius: "0.5625rem", // 9 px
         },
       },
       md: {
         iconContainer: {
-          borderRadius: "0.5625rem",
+          height: "36px",
+          width: "36px",
+          borderRadius: "0.5625rem", // 9 px
         },
       },
       lg: {
         iconContainer: {
+          height: "42px",
+          width: "42px",
           borderRadius: "sm",
         },
       },

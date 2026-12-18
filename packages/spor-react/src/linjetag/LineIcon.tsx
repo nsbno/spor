@@ -29,7 +29,7 @@ type CustomVariantProps = {
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
+export type LineIconProps = Omit<LineIconVariantProps, "variant" | "size"> &
   VariantProps &
   PropsWithChildren<BoxProps> & {
     size?: Size;
@@ -68,6 +68,27 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
  * @see https://spor.vy.no/components/line-tags
  */
 
+function mapToStylingSize(
+  size: Size,
+  target?: string,
+): "xs" | "sm" | "md" | "lg" {
+  if (target !== "travelTag") {
+    return size;
+  }
+
+  switch (size) {
+    case "sm": {
+      return "xs";
+    }
+    case "md": {
+      return "sm";
+    }
+    case "lg": {
+      return "md";
+    }
+  }
+}
+
 //Todo: set correct height and borderRadius
 export const LineIcon = function LineIcon({
   ref,
@@ -84,11 +105,12 @@ export const LineIcon = function LineIcon({
   ref?: React.Ref<HTMLDivElement>;
 }) {
   const recipe = useSlotRecipe({ key: "lineIcon" });
-  const styles = recipe({ variant, size, disabled, ...rest });
-
-  const targetPadding = () => {
-    return target === "travelTag" ? 0.5 : 1;
-  };
+  const styles = recipe({
+    variant,
+    size: mapToStylingSize(size, target),
+    disabled,
+    ...rest,
+  });
 
   const borderContainer = () => {
     return variant === "walk" && target === "travelTag" ? 0 : "1px";
@@ -105,7 +127,6 @@ export const LineIcon = function LineIcon({
     <Box
       {...rest}
       css={{ ...styles.iconContainer, ...style }}
-      padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
       aria-label={rest["aria-label"] ?? label}

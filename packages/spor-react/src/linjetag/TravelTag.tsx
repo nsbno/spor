@@ -113,7 +113,7 @@ export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
 
 function renderDeviationLevelIcon(
   deviationLevel: DeviationLevels,
-  size: TravelTagProps["size"],
+  size: Size,
   css: SystemStyleObject,
 ) {
   switch (deviationLevel) {

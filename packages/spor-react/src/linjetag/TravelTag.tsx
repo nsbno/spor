@@ -55,7 +55,7 @@ export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
     disabled?: boolean;
     foregroundColor?: string;
     customIconVariant?: Variant;
-    hideIcon?: boolean; //Todo: need better prop name
+    useLineText?: boolean; //Todo: need better prop name
   };
 
 /**
@@ -159,7 +159,6 @@ function mapToLineTextSize(size: Size): "xs" | "sm" | "md" | "lg" {
   }
 }
 
-//Todo: maybe call the prop "hideIcon" ?
 export const TravelTag = function TravelTag({
   ref,
   variant,
@@ -173,7 +172,7 @@ export const TravelTag = function TravelTag({
   customIconVariant,
   descriptionProps,
   titleProps,
-  hideIcon = false,
+  useLineText = false,
   ...rest
 }: TravelTagProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -204,7 +203,7 @@ export const TravelTag = function TravelTag({
     };
   }
 
-  const showTitle = title && !hideIcon;
+  const showTitle = title && !useLineText;
 
   return (
     <Box
@@ -214,7 +213,7 @@ export const TravelTag = function TravelTag({
       backgroundColor={disabled ? undefined : backgroundColor}
       {...rest}
     >
-      {hideIcon ? (
+      {useLineText ? (
         <LineText
           title={title}
           variant={variant === "custom" ? "train" : variant}

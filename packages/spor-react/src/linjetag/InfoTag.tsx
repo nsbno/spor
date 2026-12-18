@@ -25,7 +25,7 @@ type CustomVariantProps = {
   /** When variant="custom", this is the icon you want to display.
    * It should be one of the other variants
    */
-  customIconVariant: Variant;
+  customIconVariant: Variant; //Todo: should not be required if useLineText is true
 };
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
@@ -41,7 +41,7 @@ export type InfoTagProps = Omit<InfoTagVariantProps, "variant"> &
     disabled?: boolean;
     foregroundColor?: string;
     customIconVariant?: Variant;
-    hideIcon?: boolean; //Todo: need better prop name
+    useLineText?: boolean;
   };
 /**
  * An info tag component.
@@ -84,7 +84,7 @@ export const InfoTag = ({
   titleProps,
   customIconVariant,
   disabled,
-  hideIcon = false,
+  useLineText = false,
   ...rest
 }: InfoTagProps) => {
   const recipe = useSlotRecipe({ key: "infoTag" });
@@ -112,11 +112,11 @@ export const InfoTag = ({
     };
   }
 
-  const showTitle = title && !hideIcon;
+  const showTitle = title && !useLineText;
 
   return (
     <Box css={styles.container} {...rest}>
-      {hideIcon ? (
+      {useLineText ? (
         <LineText
           title={title}
           variant={variant === "custom" ? "train" : variant}

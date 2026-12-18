@@ -40,7 +40,6 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       other: {},
     },
     size: {
-      ...travelTagSlotRecipe.variants?.size,
       sm: {
         ...travelTagSlotRecipe.variants?.size!.sm,
       },

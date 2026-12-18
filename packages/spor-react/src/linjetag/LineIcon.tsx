@@ -39,8 +39,12 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant" | "size"> &
     customIconVariant?: Variant;
   };
 
-function mapToStylingSize(size: Size, target?: string): "xs" | Size {
-  if (target !== "travelTag") {
+function mapToStylingSize(
+  size: Size,
+  variant: Variant | "custom",
+  target?: string,
+): "xs" | Size {
+  if (target !== "travelTag" || variant === "walk") {
     return size;
   }
 
@@ -56,6 +60,11 @@ function mapToStylingSize(size: Size, target?: string): "xs" | Size {
     }
   }
 }
+
+const travelTagWalkStyling = {
+  borderWidth: 0,
+  backgroundColor: "surface.disabled",
+};
 
 /**
  * A line icon component.
@@ -102,13 +111,15 @@ export const LineIcon = function LineIcon({
   const recipe = useSlotRecipe({ key: "lineIcon" });
   const styles = recipe({
     variant,
-    size: mapToStylingSize(size, target),
+    size: mapToStylingSize(size, variant, target),
     disabled,
     ...rest,
   });
 
-  const borderContainer = () => {
-    return variant === "walk" && target === "travelTag" ? 0 : "1px";
+  const getWalkStyling = () => {
+    return variant === "walk" && target === "travelTag"
+      ? travelTagWalkStyling
+      : {};
   };
 
   function getIconVariant() {
@@ -121,8 +132,7 @@ export const LineIcon = function LineIcon({
   return (
     <Box
       {...rest}
-      css={{ ...styles.iconContainer, ...style }}
-      borderWidth={borderContainer()}
+      css={{ ...styles.iconContainer, ...getWalkStyling(), ...style }}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
       aria-label={rest["aria-label"] ?? label}
       ref={ref}

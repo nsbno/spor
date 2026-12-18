@@ -95,6 +95,7 @@ export const lineIconSlotRecipe = defineSlotRecipe({
         },
         iconContainer: {
           backgroundColor: "none",
+          borderWidth: "1px",
         },
         icon: {
           color: "text",

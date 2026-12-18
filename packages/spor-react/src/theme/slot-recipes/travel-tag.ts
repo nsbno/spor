@@ -82,21 +82,6 @@ export const travelTagSlotRecipe = defineSlotRecipe({
         container: {
           backgroundColor: "none",
         },
-
-        textContainer: {
-          position: "absolute",
-          left: "0.875rem",
-          bottom: 0,
-        },
-
-        title: {
-          fontSize: "mobile.xs",
-          fontWeight: "normal",
-          color: "text",
-        },
-        description: {
-          display: "none",
-        },
       },
     },
     size: {

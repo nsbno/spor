@@ -87,7 +87,6 @@ export const travelTagSlotRecipe = defineSlotRecipe({
     size: {
       sm: {
         container: {
-          height: "30px",
           borderRadius: "sm",
         },
         textContainer: {
@@ -97,7 +96,6 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       },
       md: {
         container: {
-          height: "36px",
           borderRadius: "sm",
         },
         textContainer: {
@@ -107,7 +105,6 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       },
       lg: {
         container: {
-          height: "42px",
           borderRadius: "sm",
         },
         textContainer: {

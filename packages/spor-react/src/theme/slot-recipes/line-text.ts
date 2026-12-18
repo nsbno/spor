@@ -2,7 +2,6 @@ import { defineSlotRecipe } from "@chakra-ui/react";
 
 import { lineTextAnatomy } from "./anatomy";
 
-//Todo: add different text sized based on size
 export const lineTextSlotRecipe = defineSlotRecipe({
   slots: lineTextAnatomy.keys(),
   className: "spor-line-text",

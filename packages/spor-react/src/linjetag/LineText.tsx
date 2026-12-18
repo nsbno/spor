@@ -12,7 +12,6 @@ import { Variant } from "./types";
 
 type LineTextVariantProps = RecipeVariantProps<typeof lineTextSlotRecipe>;
 
-//Todo: Omit "walk" from variant?
 type DefaultVariantProps = {
   variant: Variant;
 };
@@ -79,7 +78,6 @@ export const LineText = function LineText({
   const recipe = useSlotRecipe({ key: "lineText" });
   const styles = recipe({ variant, size, disabled, ...rest });
 
-  //Todo: disabled design?
   return (
     <Box
       {...rest}

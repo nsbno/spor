@@ -48,6 +48,10 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       },
       lg: {
         ...travelTagSlotRecipe.variants?.size!.lg,
+        textContainer: {
+          marginLeft: 2,
+          fontSize: "mobile.md",
+        },
       },
     },
     disabled: {

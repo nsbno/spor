@@ -102,7 +102,6 @@ export const lineTextSlotRecipe = defineSlotRecipe({
         textContainer: {},
       },
     },
-    //Todo: sizes matched design, but current line tags are 2px larger than design
     size: {
       xs: {
         textContainer: {

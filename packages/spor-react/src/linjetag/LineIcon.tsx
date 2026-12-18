@@ -39,6 +39,24 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant" | "size"> &
     customIconVariant?: Variant;
   };
 
+function mapToStylingSize(size: Size, target?: string): "xs" | Size {
+  if (target !== "travelTag") {
+    return size;
+  }
+
+  switch (size) {
+    case "sm": {
+      return "xs";
+    }
+    case "md": {
+      return "sm";
+    }
+    case "lg": {
+      return "md";
+    }
+  }
+}
+
 /**
  * A line icon component.
  *
@@ -68,28 +86,6 @@ export type LineIconProps = Omit<LineIconVariantProps, "variant" | "size"> &
  * @see https://spor.vy.no/components/line-tags
  */
 
-function mapToStylingSize(
-  size: Size,
-  target?: string,
-): "xs" | "sm" | "md" | "lg" {
-  if (target !== "travelTag") {
-    return size;
-  }
-
-  switch (size) {
-    case "sm": {
-      return "xs";
-    }
-    case "md": {
-      return "sm";
-    }
-    case "lg": {
-      return "md";
-    }
-  }
-}
-
-//Todo: set correct height and borderRadius
 export const LineIcon = function LineIcon({
   ref,
   variant,

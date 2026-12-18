@@ -58,6 +58,54 @@ export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
     useLineText?: boolean; //Todo: need better prop name
   };
 
+function renderDeviationLevelIcon(
+  deviationLevel: DeviationLevels,
+  size: Size,
+  css: SystemStyleObject,
+) {
+  switch (deviationLevel) {
+    case "critical": {
+      return size === "lg" ? (
+        <ErrorFill24Icon color="icon.critical.highlight" css={css} />
+      ) : (
+        <ErrorFill18Icon color="icon.critical.highlight" css={css} />
+      );
+    }
+    case "major":
+    case "minor": {
+      return size === "lg" ? (
+        <WarningFill24Icon color="icon.warning.highlight" css={css} />
+      ) : (
+        <WarningFill18Icon color="icon.warning.highlight" css={css} />
+      );
+    }
+    case "info": {
+      return size === "lg" ? (
+        <InformationFill24Icon color="icon.info.highlight" css={css} />
+      ) : (
+        <InformationFill18Icon color="icon.info.highlight" css={css} />
+      );
+    }
+    default: {
+      return null;
+    }
+  }
+}
+
+function mapToLineTextSize(size: Size): "xs" | "sm" | "md" | "lg" {
+  switch (size) {
+    case "sm": {
+      return "xs";
+    }
+    case "md": {
+      return "sm";
+    }
+    case "lg": {
+      return "md";
+    }
+  }
+}
+
 /**
  * A travel tag component.
  *
@@ -110,54 +158,6 @@ export type TravelTagProps = Omit<TravelTagVariantProps, "variant"> &
  *
  * @see https://spor.vy.no/components/line-tags
  */
-
-function renderDeviationLevelIcon(
-  deviationLevel: DeviationLevels,
-  size: Size,
-  css: SystemStyleObject,
-) {
-  switch (deviationLevel) {
-    case "critical": {
-      return size === "lg" ? (
-        <ErrorFill24Icon color="icon.critical.highlight" css={css} />
-      ) : (
-        <ErrorFill18Icon color="icon.critical.highlight" css={css} />
-      );
-    }
-    case "major":
-    case "minor": {
-      return size === "lg" ? (
-        <WarningFill24Icon color="icon.warning.highlight" css={css} />
-      ) : (
-        <WarningFill18Icon color="icon.warning.highlight" css={css} />
-      );
-    }
-    case "info": {
-      return size === "lg" ? (
-        <InformationFill24Icon color="icon.info.highlight" css={css} />
-      ) : (
-        <InformationFill18Icon color="icon.info.highlight" css={css} />
-      );
-    }
-    default: {
-      return null;
-    }
-  }
-}
-
-function mapToLineTextSize(size: Size): "xs" | "sm" | "md" | "lg" {
-  switch (size) {
-    case "sm": {
-      return "xs";
-    }
-    case "md": {
-      return "sm";
-    }
-    case "lg": {
-      return "md";
-    }
-  }
-}
 
 export const TravelTag = function TravelTag({
   ref,

@@ -158,7 +158,6 @@ function mapToLineTextSize(size: Size): "xs" | "sm" | "md" | "lg" {
  *
  * @see https://spor.vy.no/components/line-tags
  */
-
 export const TravelTag = function TravelTag({
   ref,
   variant,
@@ -214,7 +213,7 @@ export const TravelTag = function TravelTag({
       {...rest}
     >
       {useLineText ? (
-        <LineText
+        <LineText //Todo add support for custom variant
           title={title}
           variant={variant === "custom" ? "train" : variant}
           size={mapToLineTextSize(size)}

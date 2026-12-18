@@ -85,7 +85,6 @@ function mapToStylingSize(size: Size, target?: string): "xs" | Size {
  *
  * @see https://spor.vy.no/components/line-tags
  */
-
 export const LineIcon = function LineIcon({
   ref,
   variant,

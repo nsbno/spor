@@ -43,7 +43,7 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
  * <LineText title="5" variant="subway" />
  * ```
  *
- * They support three different sizes - `sm`, `md` and `lg`.
+ * They support four different sizes - `xs`, `sm`, `md` and `lg`.
  *
  * ```tsx
  * <LineText title="5" variant="subway" size="lg" />
@@ -62,7 +62,6 @@ export type LineTextProps = Omit<LineTextVariantProps, "variant"> &
  *
  * @see https://spor.vy.no/components/line-tags
  */
-
 export const LineText = function LineText({
   ref,
   variant,

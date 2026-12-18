@@ -135,6 +135,7 @@ export const LineIcon = function LineIcon({
       css={{ ...styles.iconContainer, ...getWalkStyling(), ...style }}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
       aria-label={rest["aria-label"] ?? label}
+      padding={target === "travelTag" && variant !== "walk" ? 0.5 : 1}
       ref={ref}
       className={
         variant === "walk" || disabled

@@ -108,29 +108,21 @@ export const lineIconSlotRecipe = defineSlotRecipe({
     size: {
       xs: {
         iconContainer: {
-          height: "24px",
-          width: "24px",
           borderRadius: "xs",
         },
       },
       sm: {
         iconContainer: {
-          height: "30px",
-          width: "30px",
           borderRadius: "0.5625rem", // 9 px
         },
       },
       md: {
         iconContainer: {
-          height: "36px",
-          width: "36px",
           borderRadius: "0.5625rem", // 9 px
         },
       },
       lg: {
         iconContainer: {
-          height: "42px",
-          width: "42px",
           borderRadius: "sm",
         },
       },

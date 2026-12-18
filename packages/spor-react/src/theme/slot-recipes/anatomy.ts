@@ -94,11 +94,9 @@ export const linjetagAnatomy = createAnatomy("linjetag").parts(
 export const infoTagAnatomy = createAnatomy("info-tag").parts(
   "container",
   "iconContainer",
-  "icon",
   "textContainer",
   "title",
   "description",
-  "walk",
 );
 
 export const travelTagAnatomy = createAnatomy("travel-tag").parts(

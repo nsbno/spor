@@ -8,7 +8,6 @@ export const infoTagSlotRecipe = defineSlotRecipe({
   className: "spor-info-tag",
   base: {
     ...travelTagSlotRecipe.base,
-    iconContainer: {},
     textContainer: {
       color: "text",
     },
@@ -44,21 +43,12 @@ export const infoTagSlotRecipe = defineSlotRecipe({
       ...travelTagSlotRecipe.variants?.size,
       sm: {
         ...travelTagSlotRecipe.variants?.size!.sm,
-        iconContainer: {
-          borderRadius: "0.375rem",
-        },
       },
       md: {
         ...travelTagSlotRecipe.variants?.size!.md,
-        iconContainer: {
-          borderRadius: "0.375rem",
-        },
       },
       lg: {
         ...travelTagSlotRecipe.variants?.size!.lg,
-        iconContainer: {
-          borderRadius: "sm",
-        },
       },
     },
     disabled: {

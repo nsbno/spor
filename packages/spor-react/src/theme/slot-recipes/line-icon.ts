@@ -1,9 +1,9 @@
 import { defineSlotRecipe } from "@chakra-ui/react";
 
-import { linjetagAnatomy } from "./anatomy";
+import { lineIconAnatomy } from "./anatomy";
 
 export const lineIconSlotRecipe = defineSlotRecipe({
-  slots: linjetagAnatomy.keys(),
+  slots: lineIconAnatomy.keys(),
   className: "spor-line-icon",
   base: {
     iconContainer: {

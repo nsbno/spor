@@ -83,17 +83,15 @@ export const paginationAnatomy = createAnatomy("pagination").parts(
   "list",
   "item",
 );
-export const linjetagAnatomy = createAnatomy("linjetag").parts(
+
+export const lineIconAnatomy = createAnatomy("line-icon").parts(
   "iconContainer",
   "icon",
-  "root",
   "title",
-  "desc",
 );
 
 export const infoTagAnatomy = createAnatomy("info-tag").parts(
   "container",
-  "iconContainer",
   "textContainer",
   "title",
   "description",

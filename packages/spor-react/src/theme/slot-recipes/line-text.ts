@@ -103,6 +103,7 @@ export const lineTextSlotRecipe = defineSlotRecipe({
     },
     size: {
       xs: {
+        //Todo: might have to switch to minHeight to support large text
         textContainer: {
           height: "24px",
           minWidth: "24px",

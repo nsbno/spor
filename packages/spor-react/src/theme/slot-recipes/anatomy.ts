@@ -103,8 +103,6 @@ export const infoTagAnatomy = createAnatomy("info-tag").parts(
 
 export const travelTagAnatomy = createAnatomy("travel-tag").parts(
   "container",
-  "iconContainer",
-  "icon",
   "textContainer",
   "title",
   "description",

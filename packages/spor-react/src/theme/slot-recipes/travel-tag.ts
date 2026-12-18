@@ -87,10 +87,8 @@ export const travelTagSlotRecipe = defineSlotRecipe({
     size: {
       sm: {
         container: {
+          height: "30px",
           borderRadius: "sm",
-        },
-        iconContainer: {
-          borderRadius: "xs",
         },
         textContainer: {
           marginLeft: 1,
@@ -99,10 +97,8 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       },
       md: {
         container: {
+          height: "36px",
           borderRadius: "sm",
-        },
-        iconContainer: {
-          borderRadius: "0.5625rem", // 9px
         },
         textContainer: {
           marginLeft: 1.5,
@@ -111,10 +107,8 @@ export const travelTagSlotRecipe = defineSlotRecipe({
       },
       lg: {
         container: {
+          height: "42px",
           borderRadius: "sm",
-        },
-        iconContainer: {
-          borderRadius: "0.5625rem", // 9px
         },
         textContainer: {
           marginLeft: 1.5,

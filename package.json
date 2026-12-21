@@ -24,15 +24,15 @@
     "typescript": "catalog:"
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.15.1"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.13.1",
+      "version": "26.15.1",
       "onFail": "download"
     }
   },
   "prettier": {},
-  "packageManager": "pnpm@12.16.0"
+  "packageManager": "pnpm@12.29.0"
 }

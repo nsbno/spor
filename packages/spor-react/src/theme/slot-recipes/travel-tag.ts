@@ -60,8 +60,8 @@ export const travelTagSlotRecipe = defineSlotRecipe({
     deviationLevel: {
       critical: {
         container: {
-          border: "1px solid",
-          borderColor: "outline.critical.highlight",
+          outline: "1px solid",
+          outlineColor: "outline.critical.highlight",
         },
         deviationIcon: {
           background:

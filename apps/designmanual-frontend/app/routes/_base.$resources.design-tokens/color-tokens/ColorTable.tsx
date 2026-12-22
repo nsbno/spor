@@ -11,7 +11,7 @@ import {
 
 import { LinkableHeading } from "~/features/portable-text/LinkableHeading";
 
-import { CopyTokenToClipBoard } from "../CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "../CopyTokenToClipBoard";
 import { TokenColorKey, useDesignTokens } from "../utils/useDesignTokens";
 
 type Props = {
@@ -66,16 +66,16 @@ export const ColorTable = ({ name, colorKey }: Props) => {
                     }
                   />
 
-                  <CopyTokenToClipBoard>{tokenValue}</CopyTokenToClipBoard>
+                  <CopyTokenToClipboard>{tokenValue}</CopyTokenToClipboard>
                 </Flex>
               </TableCell>
               <TableCell>
-                <CopyTokenToClipBoard>{alias?.name}</CopyTokenToClipBoard>
+                <CopyTokenToClipboard>{alias?.name}</CopyTokenToClipboard>
               </TableCell>
               <TableCell>
-                <CopyTokenToClipBoard>
+                <CopyTokenToClipboard>
                   {alias?.value ?? value}
-                </CopyTokenToClipBoard>
+                </CopyTokenToClipboard>
               </TableCell>
             </TableRow>
           );

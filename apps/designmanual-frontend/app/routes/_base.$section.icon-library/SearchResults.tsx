@@ -96,7 +96,7 @@ const NoHits = () => {
         marginTop={7}
         textAlign="center"
       >
-        No matching icons found. Perhaps try a different search term?
+        Dette filteret ga ingen treff. Kanskje prøve et annet søkeord?
       </Heading>
     </Box>
   );

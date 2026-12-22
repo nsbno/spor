@@ -1,29 +1,76 @@
 import { DownloadOutline24Icon } from "@vygruppen/spor-icon-react";
-import {
-  Box,
-  Button,
-  Heading,
-  Separator,
-  Stack,
-  Text,
-} from "@vygruppen/spor-react";
+import { Box, Button, Heading, Separator, Stack } from "@vygruppen/spor-react";
+import { LoaderFunctionArgs, useLoaderData } from "react-router";
+
+import { PortableText } from "~/features/portable-text/PortableText";
+import { getClient } from "~/utils/sanity/client";
 
 import { SearchBar } from "./SearchBar";
 import { SearchFilterProvider } from "./SearchFilterContext";
 import { SearchResults } from "./SearchResults";
 
+type SanityArticle = {
+  title: string;
+  slug: string;
+  introduction?: unknown[];
+  category?: {
+    title: string;
+    slug: string;
+  };
+  resourceLinks?: {
+    linkType: "figma";
+    url: string;
+  };
+  content: unknown[];
+};
+
+export const loader = async ({ url }: LoaderFunctionArgs) => {
+  const sanityClient = getClient();
+  const draftMode =
+    url.searchParams.get("sanity-preview-perspective") === "drafts";
+
+  const article = await sanityClient.fetch<SanityArticle>(
+    `*[_type == "article" && slug.current == "icon-library"][0] {
+        _id,
+        title,
+        "slug": slug.current,
+        introduction,
+        category->{
+          title,
+          "slug": slug.current
+        },
+        resourceLinks[linkType == "figma"],
+        content[]{
+          _type == 'reference' => @->,
+          _type != 'reference' => @,
+        }
+      }`,
+    {},
+    { perspective: draftMode ? "previewDrafts" : "published" },
+  );
+
+  return {
+    article,
+  };
+};
+
 export default function IconsPage() {
+  const { article } = useLoaderData<typeof loader>();
   return (
     <Stack gap={4}>
       <Heading as="h1" variant="xl-display">
-        Icon library
+        {article.title}
       </Heading>
-      <Text variant="sm">
-        We use icons to create better navigation and to clarify which product
-        and service we are referring to. The icons should help users quickly
-        identify and differentiate between different content so that they create
-        value for the user.
-      </Text>
+      {article.introduction && (
+        <Box marginBottom={2}>
+          <PortableText value={article.introduction} />
+        </Box>
+      )}
+      {article.content && (
+        <Box marginBottom={4}>
+          <PortableText value={article.content} />
+        </Box>
+      )}
       <Box maxWidth={["100%", null, null, "50%"]} marginX="auto">
         <Button
           variant="primary"
@@ -33,7 +80,7 @@ export default function IconsPage() {
           download="all-icons.zip"
           href="/resources/icon-library/all-icons.zip"
         >
-          Download all icons
+          Last ned alle ikoner
         </Button>
       </Box>
       <Separator />

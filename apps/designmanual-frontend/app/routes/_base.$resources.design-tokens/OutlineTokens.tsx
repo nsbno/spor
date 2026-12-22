@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@vygruppen/spor-react";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { remToPx, useDesignTokens } from "./utils";
 
@@ -30,9 +30,9 @@ const OutlineTokensTable = () => {
       <Table disableHover>
         <TableHeader>
           <TableRow>
-            <TableColumnHeader>Example</TableColumnHeader>
+            <TableColumnHeader>Eksempel</TableColumnHeader>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -51,9 +51,9 @@ const OutlineTokensTable = () => {
                     />
                   </TableCell>
                   <TableCell>
-                    <CopyTokenToClipBoard>
+                    <CopyTokenToClipboard>
                       {tokenWithVariant}
-                    </CopyTokenToClipBoard>
+                    </CopyTokenToClipboard>
                   </TableCell>
                   <TableCell>{`${value} ${variant} (${remToPx(value)})`}</TableCell>
                 </TableRow>

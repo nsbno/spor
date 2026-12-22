@@ -14,7 +14,7 @@ import {
 import { LinkableHeading } from "~/features/portable-text/LinkableHeading";
 import { capitalizeFirstLetter } from "~/utils/stringUtils";
 
-import { CopyTokenToClipBoard } from "../CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "../CopyTokenToClipBoard";
 import { useDesignTokens } from "../utils/useDesignTokens";
 
 type Props = {
@@ -71,18 +71,18 @@ export const PaletteTable = ({
                         : "none"
                     }
                   />
-                  <CopyTokenToClipBoard>{name}</CopyTokenToClipBoard>
+                  <CopyTokenToClipboard>{name}</CopyTokenToClipboard>
                 </Flex>
               </TableCell>
               <TableCell>
-                <CopyTokenToClipBoard>
+                <CopyTokenToClipboard>
                   {value.replace("colors.", "")}
-                </CopyTokenToClipBoard>
+                </CopyTokenToClipboard>
               </TableCell>
               <TableCell>
-                <CopyTokenToClipBoard copyValue={paletteValue ?? ""}>
+                <CopyTokenToClipboard copyValue={paletteValue ?? ""}>
                   <Badge data-color="neutral">{paletteValue}</Badge>
-                </CopyTokenToClipBoard>
+                </CopyTokenToClipboard>
               </TableCell>
             </TableRow>
           );

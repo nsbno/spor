@@ -13,32 +13,12 @@ import { Fragment } from "react";
 
 import { LinkableHeading } from "~/features/portable-text/LinkableHeading";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { remToPx, useDesignTokens } from "./utils";
 
 export const TypographyTokens = () => (
-  <SharedTokenLayout
-    title="Typography"
-    description={
-      <Stack gap={6}>
-        <Text>
-          We have two &quot;sets&quot; of text styles; one for mobile and one
-          for desktop. The text styles for Mobile should be used in the Vy app,
-          and on the web on mobile, while horizontal tablet, desktop, and
-          widescreen should use the text styles for Desktop. The breakpoint is
-          at screen widths greater than or equal to &gt;=756 pixels wide. Line
-          height should always be 1.333 times the font size, rounded to the
-          nearest pixel.
-        </Text>
-        <Text>
-          The font Vy Display is less readable in small sizes, and should
-          therefore preferably only be used for headings in content, while in
-          the React applications, Vy Sans is preferred.
-        </Text>
-      </Stack>
-    }
-  >
+  <SharedTokenLayout title="Typografi">
     <Stack gap={9}>
       <TypographyTokenTable viewportSize="mobile" title="Mobile" />
       <TypographyTokenTable viewportSize="desktop" title="Desktop" />
@@ -65,12 +45,14 @@ const TypographyTokenTable = ({
 
   return (
     <Box>
-      <LinkableHeading as="h3">{title}</LinkableHeading>
+      <LinkableHeading variant="lg" as="h3">
+        {title}
+      </LinkableHeading>
       <Table disableHover>
         <TableHeader>
           <TableRow>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -78,9 +60,9 @@ const TypographyTokenTable = ({
             <Fragment key={token}>
               <TableRow>
                 <TableCell>
-                  <CopyTokenToClipBoard copyValue={`"${token}"`}>
+                  <CopyTokenToClipboard copyValue={`"${token}"`}>
                     <Text variant={token}>{token}</Text>
-                  </CopyTokenToClipBoard>
+                  </CopyTokenToClipboard>
                 </TableCell>
 
                 <TableCell>

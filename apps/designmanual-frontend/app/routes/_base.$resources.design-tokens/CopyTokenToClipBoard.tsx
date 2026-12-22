@@ -10,7 +10,7 @@ type Props = {
   copyValue?: string;
 } & ClipboardRootProps;
 
-export const CopyTokenToClipBoard = ({ children, copyValue }: Props) => {
+export const CopyTokenToClipboard = ({ children, copyValue }: Props) => {
   const effectiveCopyValue = copyValue ?? `"${children?.toString()}"`;
   if (!children) return null;
 

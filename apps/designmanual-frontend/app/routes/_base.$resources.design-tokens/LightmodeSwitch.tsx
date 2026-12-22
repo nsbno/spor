@@ -19,9 +19,9 @@ export const LightmodeSwitch = () => {
         onValueChange={(v) => setColorMode(v.value as ColorMode)}
       >
         <TabsList onChange={(v) => console.log(v)}>
-          <TabsTrigger value="light">Light</TabsTrigger>
+          <TabsTrigger value="light">Lys</TabsTrigger>
 
-          <TabsTrigger value="dark">Dark</TabsTrigger>
+          <TabsTrigger value="dark">Mørk</TabsTrigger>
         </TabsList>
       </Tabs>
     </ClientOnly>

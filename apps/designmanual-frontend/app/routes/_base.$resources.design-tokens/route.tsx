@@ -8,11 +8,13 @@ import {
   Heading,
   Separator,
   Stack,
-  Text,
 } from "@vygruppen/spor-react";
+import { LoaderFunctionArgs, useLoaderData } from "react-router";
 
+import { PortableText } from "~/features/portable-text/PortableText";
 import { useHeaderOffset } from "~/root/layout/HeaderOffsetContext";
 import { useBrand } from "~/utils/brand";
+import { getClient } from "~/utils/sanity/client";
 
 import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 import { AnimationTokens } from "./AnimationTokens";
@@ -26,84 +28,122 @@ import { ShadowTokens } from "./ShadowTokens";
 import { SpacingTokens } from "./SpacingTokens";
 import { TypographyTokens } from "./TypographyTokens";
 import { ZIndexTokens } from "./ZIndexTokens";
+type SanityArticle = {
+  title: string;
+  slug: string;
+  introduction?: unknown[];
+  category?: {
+    title: string;
+    slug: string;
+  };
+  resourceLinks?: {
+    linkType: "figma";
+    url: string;
+  };
+  content: unknown[];
+};
+
+export const loader = async ({ url }: LoaderFunctionArgs) => {
+  const sanityClient = getClient();
+  const draftMode =
+    url.searchParams.get("sanity-preview-perspective") === "drafts";
+
+  const article = await sanityClient.fetch<SanityArticle>(
+    `*[_type == "article" && slug.current == "design-tokens"][0] {
+        _id,
+        title,
+        "slug": slug.current,
+        introduction,
+        category->{
+          title,
+          "slug": slug.current
+        },
+        resourceLinks[linkType == "figma"],
+        content[]{
+          _type == 'reference' => @->,
+          _type != 'reference' => @,
+        }
+      }`,
+    {},
+    { perspective: draftMode ? "previewDrafts" : "published" },
+  );
+
+  return {
+    article,
+  };
+};
 
 export default function DesignTokensPage() {
   const headerOffset = useHeaderOffset();
   const brand = useBrand();
+  const { article } = useLoaderData<typeof loader>();
 
   const fallback = (
     <Flex gap="6" flexDirection="column" display="none">
-      <Heading as="h2">Color tokens</Heading>
-      <Heading as="h2">Styles</Heading>
-      <Heading as="h2">Pallette</Heading>
-      <Heading as="h2">Rounding</Heading>
-      <Heading as="h2">Typography</Heading>
-      <Heading as="h2">Spacing</Heading>
-      <Heading as="h2">Rounding</Heading>
-      <Heading as="h2">Shadows</Heading>
+      <Heading as="h2">Fargetokens</Heading>
+      <Heading as="h2">Palett</Heading>
+      <Heading as="h2">Typografi</Heading>
+      <Heading as="h2">Avstander</Heading>
+      <Heading as="h2">Avrunding</Heading>
+      <Heading as="h2">Skygger</Heading>
       <Heading as="h2">Outlines</Heading>
-      <Heading as="h2">Breakpoints</Heading>
-      <Heading as="h2">Animation</Heading>
-      <Heading as="h2">Z-index</Heading>
+      <Heading as="h2">Brekkpunkter</Heading>
+      <Heading as="h2">Animasjon</Heading>
+      <Heading as="h2">Z-indeks</Heading>
     </Flex>
   );
   return (
     <Flex gap={5} justifyContent="space-between">
-      <Box flex={1} minWidth={0}>
-        <Box paddingBottom="8">
-          <Heading as="h1" variant="xl-display" marginBottom={2}>
-            Design tokens
+      <Box flex={1} minWidth={0} gap={4}>
+        <Stack gap="4">
+          <Heading as="h1" variant="xl-display">
+            {article.title}
           </Heading>
-          <Stack padding={3}>
-            <Text variant="sm">
-              Design tokens are all the values needed to construct and maintain
-              a design system. These values can represent everything defined by
-              the design: a color as an RGB value, opacity as a number, a simple
-              animation as Bezier coordinates. We use tokens instead of
-              hard-coded values to ensure flexibility and consistency across all
-              product experiences.
-            </Text>
-            <Text variant="sm">
-              Design tokens are directly integrated into our component library.
-              They cover the various options for weights, color themes,
-              component states, and more.
-            </Text>
-          </Stack>
-
-          <Flex gap="6" alignItems="end">
-            <BrandSwitcher />
-            <LightmodeSwitch />
-          </Flex>
-
-          {brand === Brand.VyUtvikling && (
-            <Alert
-              data-color="warning"
-              icon={WarningOutline24Icon}
-              title="Vy Utvikling is deprecated"
-              role="status"
-              aria-live="polite"
-              marginTop={4}
-            >
-              The Vy Utvikling theme is deprecated and will be removed in a
-              future major version. Use Vy Teknologi instead.
-            </Alert>
+          {article.introduction && (
+            <Box marginBottom={2}>
+              <PortableText value={article.introduction} />
+            </Box>
           )}
+          {article.content && (
+            <Box marginBottom={4}>
+              <PortableText value={article.content} />
+            </Box>
+          )}
+        </Stack>
 
-          <Separator marginBottom={8} marginTop={4} />
-          <ClientOnly fallback={fallback}>
-            <Stack gap={9}>
-              <ColorTokens />
-              <TypographyTokens />
-              <SpacingTokens />
-              <RoundingTokens />
-              <ShadowTokens />
-              <OutlineTokens />
-              <BreakpointTokens />
-              <AnimationTokens />
-              <ZIndexTokens />
-            </Stack>
-          </ClientOnly>
-        </Box>
+        <Flex marginTop="4" gap="6" alignItems="end">
+          <BrandSwitcher />
+          <LightmodeSwitch />
+        </Flex>
+
+        {brand === Brand.VyUtvikling && (
+          <Alert
+            data-color="warning"
+            icon={WarningOutline24Icon}
+            title="Vy Utvikling is deprecated"
+            role="status"
+            aria-live="polite"
+            marginTop={4}
+          >
+            The Vy Utvikling theme is deprecated and will be removed in a future
+            major version. Use Vy Teknologi instead.
+          </Alert>
+        )}
+
+        <Separator marginBottom={8} marginTop={4} />
+        <ClientOnly fallback={fallback}>
+          <Stack gap={9}>
+            <ColorTokens />
+            <TypographyTokens />
+            <SpacingTokens />
+            <RoundingTokens />
+            <ShadowTokens />
+            <OutlineTokens />
+            <BreakpointTokens />
+            <AnimationTokens />
+            <ZIndexTokens />
+          </Stack>
+        </ClientOnly>
 
         <Box
           width="20%"

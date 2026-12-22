@@ -13,7 +13,7 @@ export const BrandSwitcher = () => {
   const brandOptions = createListCollection({
     items: [
       { label: "Vy Digital", value: "VyDigital" },
-      { label: "Vy Utvikling (deprecated)", value: "VyUtvikling" },
+      { label: "Vy Utvikling (utdatert)", value: "VyUtvikling" },
       { label: "Vy Teknologi", value: "VyTeknologi" },
       { label: "CargoNet", value: "CargoNet" },
     ],
@@ -22,7 +22,7 @@ export const BrandSwitcher = () => {
   return (
     <fetcher.Form method="post">
       <Select
-        label="Brand"
+        label="Tema"
         collection={brandOptions}
         defaultValue={[brand as string]}
         onValueChange={(brand) => {

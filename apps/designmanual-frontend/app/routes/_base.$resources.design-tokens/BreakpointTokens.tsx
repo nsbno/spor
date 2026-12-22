@@ -8,12 +8,12 @@ import {
   TableRow,
 } from "@vygruppen/spor-react";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { remToPx, useDesignTokens } from "./utils";
 
 export const BreakpointTokens = () => (
-  <SharedTokenLayout title="Breakpoints">
+  <SharedTokenLayout title="Brekkpunkter">
     <BreakpointTokensTable />
   </SharedTokenLayout>
 );
@@ -30,14 +30,14 @@ const BreakpointTokensTable = () => {
         <TableHeader>
           <TableRow>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
           {breakpointTokens.map(([token, value]) => (
             <TableRow key={token}>
               <TableCell>
-                <CopyTokenToClipBoard>{token}</CopyTokenToClipBoard>
+                <CopyTokenToClipboard>{token}</CopyTokenToClipboard>
               </TableCell>
 
               <TableCell>

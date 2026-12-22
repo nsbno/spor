@@ -7,27 +7,14 @@ import {
   TableColumnHeader,
   TableHeader,
   TableRow,
-  Text,
 } from "@vygruppen/spor-react";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { useDesignTokens } from "./utils";
 
 export const AnimationTokens = () => (
-  <SharedTokenLayout
-    title="Animation"
-    description={
-      <Text>
-        It is important that the length of the animation and which attributes
-        are animated do not appear disturbing or make it more difficult for the
-        user to navigate. We have set up three basic animations that one can use
-        when setting up transitions between states. These define three different
-        timings and how the curve of the animation should be executed: Slow,
-        Medium, Fast.
-      </Text>
-    }
-  >
+  <SharedTokenLayout title="Animasjon">
     <AnimationTokensTable />
   </SharedTokenLayout>
 );
@@ -44,9 +31,9 @@ const AnimationTokensTable = () => {
       <Table disableHover>
         <TableHeader>
           <TableRow>
-            <TableColumnHeader>Example</TableColumnHeader>
+            <TableColumnHeader>Eksempel</TableColumnHeader>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -67,7 +54,7 @@ const AnimationTokensTable = () => {
                 />
               </TableCell>
               <TableCell>
-                <CopyTokenToClipBoard>{token}</CopyTokenToClipBoard>
+                <CopyTokenToClipboard>{token}</CopyTokenToClipboard>
               </TableCell>
               <TableCell>
                 <Box>

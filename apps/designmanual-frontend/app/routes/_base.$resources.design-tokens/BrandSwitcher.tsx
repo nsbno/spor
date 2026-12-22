@@ -26,7 +26,7 @@ export const BrandSwitcher = () => {
   return (
     <Stack gap="2">
       <Heading as="h3" variant="md" fontWeight="bold">
-        Theme
+        Tema
       </Heading>
       <fetcher.Form method="post">
         <Tabs

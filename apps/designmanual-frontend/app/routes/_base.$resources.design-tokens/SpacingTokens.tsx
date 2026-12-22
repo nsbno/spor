@@ -7,26 +7,15 @@ import {
   TableColumnHeader,
   TableHeader,
   TableRow,
-  Text,
 } from "@vygruppen/spor-react";
 import { Fragment } from "react";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { remToPx, useDesignTokens } from "./utils";
 
 export const SpacingTokens = () => (
-  <SharedTokenLayout
-    title="Spacing"
-    description={
-      <Text>
-        Vy uses a spacing scale based on 6 px, in combination with a 3 px
-        baseline grid for smaller components. This means that menus, boxes,
-        margins, and padding are based on 6 px. While components like buttons
-        and icons are based on 6 and 12 px.
-      </Text>
-    }
-  >
+  <SharedTokenLayout title="Avstander">
     <Stack gap={9}>
       <SpacingTokensTable />
     </Stack>
@@ -49,10 +38,9 @@ const SpacingTokensTable = () => {
       <Table disableHover>
         <TableHeader>
           <TableRow>
-            <TableColumnHeader>Example</TableColumnHeader>
-
+            <TableColumnHeader>Eksempel</TableColumnHeader>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -67,7 +55,7 @@ const SpacingTokensTable = () => {
                   />
                 </TableCell>
                 <TableCell>
-                  <CopyTokenToClipBoard>{token}</CopyTokenToClipBoard>
+                  <CopyTokenToClipboard>{token}</CopyTokenToClipboard>
                 </TableCell>
                 <TableCell>
                   {remToPx(variable)} / {variable}

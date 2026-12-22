@@ -12,7 +12,7 @@ export function SearchBar() {
   return (
     <Flex as="form" gap={2}>
       <Input
-        label="Look up icon"
+        label="Søk etter ikon"
         onChange={(event) => {
           setSearchString((event.target as HTMLInputElement).value);
         }}
@@ -20,7 +20,7 @@ export function SearchBar() {
       />
 
       <NativeSelect
-        label="Size"
+        label="Størrelse"
         onChange={(event) => setSize((event.target as HTMLSelectElement).value)}
         value={searchFilter.size}
       >
@@ -36,7 +36,7 @@ export function SearchBar() {
           setVariant((event.target as HTMLSelectElement).value)
         }
       >
-        <option value="">All</option>
+        <option value="">Alle</option>
         <option value="outline">Outline</option>
         <option value="fill">Fill</option>
       </NativeSelect>

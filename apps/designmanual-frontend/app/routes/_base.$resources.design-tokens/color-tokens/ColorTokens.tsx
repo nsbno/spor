@@ -1,4 +1,4 @@
-import { BoxProps, Stack, Text } from "@vygruppen/spor-react";
+import { BoxProps, Stack } from "@vygruppen/spor-react";
 
 import { LinkableHeading } from "~/features/portable-text/LinkableHeading";
 
@@ -8,19 +8,7 @@ import { PaletteTable } from "./PaletteTable";
 
 export function ColorTokens(props: BoxProps) {
   return (
-    <SharedTokenLayout
-      {...props}
-      title="Color tokens"
-      description={
-        <Text>
-          Our main colors are the ones we use the most. These are used for,
-          among other things, background colors, in core functionality,
-          navigation, and buttons – to create a framework for our services. By
-          using mostly these colors, we create a unity and recognizability
-          across our digital platforms.
-        </Text>
-      }
-    >
+    <SharedTokenLayout {...props} title="Fargetokens">
       <Stack gap="6">
         <ColorTable colorKey="bg" name="Background" />
         <ColorTable colorKey="text" name="Text" />
@@ -29,7 +17,7 @@ export function ColorTokens(props: BoxProps) {
         <ColorTable colorKey="surface" name="Surface" />
 
         <LinkableHeading as="h2" variant="xl-display" marginBottom={2}>
-          Pallette
+          Palett
         </LinkableHeading>
 
         <PaletteTable colorKey="grey" />

@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@vygruppen/spor-react";
 
-import { CopyTokenToClipBoard } from "./CopyTokenToClipBoard";
+import { CopyTokenToClipboard } from "./CopyTokenToClipBoard";
 import { SharedTokenLayout } from "./SharedTokenLayout";
 import { useDesignTokens } from "./utils";
 
@@ -33,14 +33,14 @@ const ZIndexTokensTable = () => {
         <TableHeader>
           <TableRow>
             <TableColumnHeader>Token</TableColumnHeader>
-            <TableColumnHeader>Value</TableColumnHeader>
+            <TableColumnHeader>Verdi</TableColumnHeader>
           </TableRow>
         </TableHeader>
         <TableBody>
           {zIndexTokens.map(([token, value]) => (
             <TableRow key={token}>
               <TableCell>
-                <CopyTokenToClipBoard>{token}</CopyTokenToClipBoard>
+                <CopyTokenToClipboard>{token}</CopyTokenToClipboard>
               </TableCell>
               <TableCell>{value}</TableCell>
             </TableRow>

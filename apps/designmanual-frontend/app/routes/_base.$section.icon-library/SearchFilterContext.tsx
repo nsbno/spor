@@ -24,7 +24,7 @@ export const SearchFilterProvider = (props: SearchFilterProviderProps) => {
   const initialSearchFilter = {
     searchString: "",
     size: "30",
-    variant: "outline",
+    variant: "",
   };
   const [searchFilter, setSearchFilter] =
     useState<SearchFilter>(initialSearchFilter);

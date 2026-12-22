@@ -8,11 +8,13 @@ import {
   Heading,
   Separator,
   Stack,
-  Text,
 } from "@vygruppen/spor-react";
+import { LoaderFunctionArgs, useLoaderData } from "react-router";
 
+import { PortableText } from "~/features/portable-text/PortableText";
 import { useHeaderOffset } from "~/root/layout/HeaderOffsetContext";
 import { useBrand } from "~/utils/brand";
+import { getClient } from "~/utils/sanity/client";
 
 import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 import { AnimationTokens } from "./AnimationTokens";
@@ -26,10 +28,55 @@ import { ShadowTokens } from "./ShadowTokens";
 import { SpacingTokens } from "./SpacingTokens";
 import { TypographyTokens } from "./TypographyTokens";
 import { ZIndexTokens } from "./ZIndexTokens";
+type SanityArticle = {
+  title: string;
+  slug: string;
+  introduction?: unknown[];
+  category?: {
+    title: string;
+    slug: string;
+  };
+  resourceLinks?: {
+    linkType: "figma";
+    url: string;
+  };
+  content: unknown[];
+};
+
+export const loader = async ({ url }: LoaderFunctionArgs) => {
+  const sanityClient = getClient();
+  const draftMode =
+    url.searchParams.get("sanity-preview-perspective") === "drafts";
+
+  const article = await sanityClient.fetch<SanityArticle>(
+    `*[_type == "article" && slug.current == "design-tokens"][0] {
+        _id,
+        title,
+        "slug": slug.current,
+        introduction,
+        category->{
+          title,
+          "slug": slug.current
+        },
+        resourceLinks[linkType == "figma"],
+        content[]{
+          _type == 'reference' => @->,
+          _type != 'reference' => @,
+        }
+      }`,
+    {},
+    { perspective: draftMode ? "previewDrafts" : "published" },
+  );
+
+  return {
+    article,
+  };
+};
 
 export default function DesignTokensPage() {
   const headerOffset = useHeaderOffset();
   const brand = useBrand();
+  const { article } = useLoaderData<typeof loader>();
 
   const fallback = (
     <Flex gap="6" flexDirection="column" display="none">
@@ -47,62 +94,56 @@ export default function DesignTokensPage() {
   );
   return (
     <Flex gap={5} justifyContent="space-between">
-      <Box flex={1} minWidth={0}>
-        <Box paddingBottom="8">
+      <Box flex={1} minWidth={0} gap={4}>
+        <Stack gap="4">
           <Heading as="h1" variant="xl-display">
-            Design tokens
+            {article.title}
           </Heading>
-          <Stack paddingY={3}>
-            <Text variant="sm">
-              Design-tokens er alle verdiene som trengs for å bygge og
-              vedlikeholde et designsystem. Disse verdiene kan representere alt
-              som er definert i designet: en farge som en RGB-verdi,
-              gjennomsiktighet som et tall, eller en enkel animasjon angitt med
-              Bézier-koordinater. Vi bruker tokens i stedet for hardkodede
-              verdier for å sikre fleksibilitet og konsistens på tvers av alle
-              produktopplevelser.
-            </Text>
-            <Text variant="sm">
-              Design-tokens er direkte integrert i komponentbiblioteket. De
-              dekker ulike alternativer for skriftvekter, fargetemaer,
-              komponenttilstander og mer.
-            </Text>
-          </Stack>
-
-          <Flex gap="6" alignItems="end">
-            <BrandSwitcher />
-            <LightmodeSwitch />
-          </Flex>
-
-          {brand === Brand.VyUtvikling && (
-            <Alert
-              data-color="warning"
-              icon={WarningOutline24Icon}
-              title="Vy Utvikling is deprecated"
-              role="status"
-              aria-live="polite"
-              marginTop={4}
-            >
-              The Vy Utvikling theme is deprecated and will be removed in a
-              future major version. Use Vy Teknologi instead.
-            </Alert>
+          {article.introduction && (
+            <Box marginBottom={2}>
+              <PortableText value={article.introduction} />
+            </Box>
           )}
+          {article.content && (
+            <Box marginBottom={4}>
+              <PortableText value={article.content} />
+            </Box>
+          )}
+        </Stack>
 
-          <Separator marginBottom={8} marginTop={4} />
-          <ClientOnly fallback={fallback}>
-            <Stack gap={9}>
-              <ColorTokens />
-              <TypographyTokens />
-              <SpacingTokens />
-              <RoundingTokens />
-              <ShadowTokens />
-              <OutlineTokens />
-              <BreakpointTokens />
-              <AnimationTokens />
-              <ZIndexTokens />
-            </Stack>
-          </ClientOnly>
-        </Box>
+        <Flex marginTop="4" gap="6" alignItems="end">
+          <BrandSwitcher />
+          <LightmodeSwitch />
+        </Flex>
+
+        {brand === Brand.VyUtvikling && (
+          <Alert
+            data-color="warning"
+            icon={WarningOutline24Icon}
+            title="Vy Utvikling is deprecated"
+            role="status"
+            aria-live="polite"
+            marginTop={4}
+          >
+            The Vy Utvikling theme is deprecated and will be removed in a future
+            major version. Use Vy Teknologi instead.
+          </Alert>
+        )}
+
+        <Separator marginBottom={8} marginTop={4} />
+        <ClientOnly fallback={fallback}>
+          <Stack gap={9}>
+            <ColorTokens />
+            <TypographyTokens />
+            <SpacingTokens />
+            <RoundingTokens />
+            <ShadowTokens />
+            <OutlineTokens />
+            <BreakpointTokens />
+            <AnimationTokens />
+            <ZIndexTokens />
+          </Stack>
+        </ClientOnly>
 
         <Box
           width="20%"

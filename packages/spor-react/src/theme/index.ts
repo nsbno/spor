@@ -2,6 +2,7 @@ import {
   createSystem,
   defaultBaseConfig,
   defineConfig,
+  type SystemContext,
 } from "@chakra-ui/react";
 
 import { Brand } from "./brand";
@@ -36,23 +37,26 @@ const generateTheme = (brand: Brand) => {
   });
 };
 
+const systems: Partial<Record<Brand, SystemContext>> = {};
+
+/** Creating a system is expensive, so each brand's is created when first used. */
+const getSystem = (brand: Brand): SystemContext =>
+  (systems[brand] ??= createSystem(defaultBaseConfig, generateTheme(brand)));
+
 export const themes = {
-  [Brand.VyDigital]: createSystem(
-    defaultBaseConfig,
-    generateTheme(Brand.VyDigital),
-  ),
-  [Brand.CargoNet]: createSystem(
-    defaultBaseConfig,
-    generateTheme(Brand.CargoNet),
-  ),
-  [Brand.VyUtvikling]: createSystem(
-    defaultBaseConfig,
-    generateTheme(Brand.VyUtvikling),
-  ),
-  [Brand.VyTeknologi]: createSystem(
-    defaultBaseConfig,
-    generateTheme(Brand.VyTeknologi),
-  ),
+  get [Brand.VyDigital]() {
+    return getSystem(Brand.VyDigital);
+  },
+  get [Brand.CargoNet]() {
+    return getSystem(Brand.CargoNet);
+  },
+  get [Brand.VyUtvikling]() {
+    return getSystem(Brand.VyUtvikling);
+  },
+  get [Brand.VyTeknologi]() {
+    return getSystem(Brand.VyTeknologi);
+  },
 };
 
-export const system = themes[Brand.VyDigital];
+// Annotated so that bundlers can drop it from apps that use another theme
+export const system = /* @__PURE__ */ getSystem(Brand.VyDigital);

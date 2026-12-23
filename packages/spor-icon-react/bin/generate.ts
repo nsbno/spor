@@ -130,7 +130,6 @@ async function generateComponent(iconData: IconData) {
     {
       icon: false,
       expandProps: "end",
-      ref: true,
       titleProp: false,
       svgProps: {
         role: "img",

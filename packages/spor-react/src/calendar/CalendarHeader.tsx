@@ -1,10 +1,13 @@
+import {
+  DropdownLeftFill24Icon,
+  DropdownRightFill24Icon,
+} from "@vygruppen/spor-icon-react";
 import { useDateFormatter, VisuallyHidden } from "react-aria";
 
 import { IconButton } from "@/button";
 import { useCalendar } from "@/calendar/CalendarContext";
 import { capitalizeFirstLetter } from "@/calendar/utils";
 import { createTexts, useTranslation } from "@/i18n";
-import { DropdownLeftFill24Icon, DropdownRightFill24Icon } from "@/icons";
 import { Flex } from "@/layout";
 import { Text } from "@/typography";
 

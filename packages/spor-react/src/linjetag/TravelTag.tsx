@@ -7,6 +7,8 @@ import {
   useSlotRecipe,
 } from "@chakra-ui/react";
 import {
+  CautionFill18Icon,
+  CautionFill24Icon,
   ErrorFill18Icon,
   ErrorFill24Icon,
   InformationFill18Icon,
@@ -106,7 +108,13 @@ function renderDeviationLevelIcon(
         <ErrorFill18Icon color="icon.critical.highlight" css={css} />
       );
     }
-    case "major":
+    case "major": {
+      return size === "lg" ? (
+        <CautionFill24Icon color="icon.caution.highlight" css={css} />
+      ) : (
+        <CautionFill18Icon color="icon.caution.highlight" css={css} />
+      );
+    }
     case "minor": {
       return size === "lg" ? (
         <WarningFill24Icon color="icon.warning.highlight" css={css} />

@@ -1,15 +1,46 @@
 "use client";
-import { Box, RecipeVariantProps, useSlotRecipe } from "@chakra-ui/react";
+import {
+  Box,
+  BoxProps,
+  RecipeVariantProps,
+  useSlotRecipe,
+} from "@chakra-ui/react";
 import { PropsWithChildren } from "react";
 
 import { infoTagSlotRecipe } from "../theme/slot-recipes/info-tag";
-import { LineIcon } from "./LineIcon";
-import type { TagProps } from "./types";
+import { LineIcon, LineIconProps } from "./LineIcon";
+import type { Size, Variant } from "./types";
 
 type InfoTagVariantProps = RecipeVariantProps<typeof infoTagSlotRecipe>;
 
-export type InfoTagProps = TagProps & PropsWithChildren<InfoTagVariantProps>;
+type DefaultVariantProps = {
+  variant: Variant;
+};
 
+type CustomVariantProps = {
+  variant: "custom";
+  /** When variant="custom", the custom color of the icon */
+  foregroundColor: string;
+  /** When variant="custom", this is the icon you want to display.
+   * It should be one of the other variants
+   */
+  customIconVariant: Variant;
+};
+
+type VariantProps = DefaultVariantProps | CustomVariantProps;
+
+export type InfoTagProps = Omit<InfoTagVariantProps, "variant"> &
+  VariantProps &
+  PropsWithChildren<BoxProps> & {
+    size?: Size;
+    title: string;
+    description?: string;
+    descriptionProps?: BoxProps;
+    titleProps?: BoxProps;
+    disabled?: boolean;
+    foregroundColor?: string;
+    customIconVariant?: Variant;
+  };
 /**
  * An info tag component.
  *
@@ -36,7 +67,6 @@ export type InfoTagProps = TagProps & PropsWithChildren<InfoTagVariantProps>;
  *  variant="custom"
  *  customIconVariant="ferry"
  *  foregroundColor="#b4da55"
- *  backgroundColor="#c0ffee"
  * />
  * ```
  *
@@ -48,25 +78,40 @@ export const InfoTag = ({
   title,
   description,
   descriptionProps,
+  foregroundColor,
   titleProps,
-  ...customProps
+  customIconVariant,
+  disabled,
+  ...rest
 }: InfoTagProps) => {
   const recipe = useSlotRecipe({ key: "infoTag" });
 
   const styles = recipe({
     size,
-    ...customProps,
+    disabled,
+    ...rest,
   });
 
+  function getLineIconProps(): LineIconProps {
+    if (variant === "custom") {
+      return {
+        variant: "custom",
+        foregroundColor: foregroundColor,
+        customIconVariant: customIconVariant,
+        size: size,
+        disabled: disabled,
+      };
+    }
+    return {
+      variant: variant,
+      size: size,
+      disabled: disabled,
+    };
+  }
+
   return (
-    <Box css={styles.container}>
-      <LineIcon
-        variant={variant}
-        size={size}
-        aria-label={title}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        {...(customProps as any)} // TODO: Fix this
-      />
+    <Box css={styles.container} {...rest}>
+      <LineIcon {...getLineIconProps()} />
       <Box css={styles.textContainer}>
         {title && (
           <Box as="span" css={styles.title} {...titleProps}>

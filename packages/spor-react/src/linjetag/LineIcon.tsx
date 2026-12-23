@@ -9,26 +9,34 @@ import { PropsWithChildren } from "react";
 
 import { lineIconSlotRecipe } from "../theme/slot-recipes/line-icon";
 import { LinjeTagIcon } from "./icons";
-import { CustomVariantProps, TagProps } from "./types";
+import { Size, Variant } from "./types";
 
 type LineIconVariantProps = RecipeVariantProps<typeof lineIconSlotRecipe>;
 
-type DefaultVariants = Exclude<TagProps["variant"], "custom">;
-
 type DefaultVariantProps = {
-  variant: DefaultVariants;
+  variant: Variant;
+};
+
+type CustomVariantProps = {
+  variant: "custom";
+  /** When variant="custom", the custom color of the icon */
+  foregroundColor: string;
+  /** When variant="custom", this is the icon you want to display.
+   * It should be one of the other variants
+   */
+  customIconVariant: Variant;
 };
 
 type VariantProps = DefaultVariantProps | CustomVariantProps;
 
-export type LineIconProps = Exclude<BoxProps, "variant"> &
+export type LineIconProps = Omit<LineIconVariantProps, "variant"> &
   VariantProps &
-  PropsWithChildren<LineIconVariantProps> & {
-    size?: TagProps["size"];
-    foregroundColor?: string;
-    backgroundColor?: string;
+  PropsWithChildren<BoxProps> & {
+    size?: Size;
     target?: string;
-    label: string;
+    label?: string;
+    foregroundColor?: string;
+    customIconVariant?: Variant;
   };
 
 /**
@@ -54,7 +62,6 @@ export type LineIconProps = Exclude<BoxProps, "variant"> &
  *  variant="custom"
  *  customIconVariant="ferry"
  *  foregroundColor="#b4da55"
- *  backgroundColor="#c0ffee"
  * />
  * ```
  *
@@ -69,6 +76,8 @@ export const LineIcon = function LineIcon({
   style,
   target = "lineIcon",
   label,
+  foregroundColor,
+  backgroundColor,
   ...rest
 }: LineIconProps & {
   ref?: React.Ref<HTMLDivElement>;
@@ -86,26 +95,31 @@ export const LineIcon = function LineIcon({
 
   function getIconVariant() {
     if (variant === "custom") {
-      if ("customIconVariant" in rest) {
-        return rest.customIconVariant;
-      }
-      return "local-train";
+      return rest.customIconVariant ?? "train";
     }
     return variant;
   }
 
   return (
     <Box
+      {...rest}
       css={{ ...styles.iconContainer, ...style }}
       padding={targetPadding()}
       borderWidth={borderContainer()}
       borderColor={variant === "walk" ? "outline.core" : "transparent"}
-      aria-label={label}
+      aria-label={rest["aria-label"] ?? label}
       ref={ref}
       className={
         variant === "walk" || disabled
           ? undefined
           : ["light", rest.className].filter(Boolean).join(" ")
+      }
+      backgroundColor={
+        disabled
+          ? undefined
+          : variant === "custom" && foregroundColor
+            ? foregroundColor
+            : backgroundColor
       }
     >
       <LinjeTagIcon size={size} css={styles.icon} variant={getIconVariant()} />

@@ -5,9 +5,9 @@ export const typeDefinitionTemplate = (iconsData: IconData[]) => {
 // This file was auto-generated.
 // Please do not change this file directly.
 import type { BoxProps } from "@chakra-ui/react";
-import type { ForwardRefExoticComponent } from "react";
+import type { FunctionComponent } from "react";
 
-export type IconComponent = ForwardRefExoticComponent<BoxProps>;
+export type IconComponent = FunctionComponent<BoxProps>;
 
 ${iconsData
   .map(({ componentName }) => `export const ${componentName}: IconComponent;`)

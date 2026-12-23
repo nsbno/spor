@@ -7,10 +7,10 @@ import {
 import { Global } from "@emotion/react";
 
 import { Language, LanguageProvider } from "@/i18n";
-import { system } from "@/theme";
+import { themes } from "@/theme";
 
 import { ColorModeProvider } from "../color-mode";
-import { fontFaces } from "../theme/brand";
+import { Brand, fontFaces } from "../theme/brand";
 import { Toaster } from "../toast/toast";
 
 type SporProviderProps = Omit<ChakraProviderProps, "value"> & {
@@ -71,7 +71,7 @@ import { theme } from '../../../../apps/docs/app/features/portable-text/code-blo
  */
 export const SporProvider = ({
   language = Language.NorwegianBokmal,
-  theme = system,
+  theme = themes[Brand.VyDigital],
   enableSystemColorMode = true,
   useSporFonts = true,
   children,

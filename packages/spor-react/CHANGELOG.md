@@ -1,5 +1,12 @@
 # @vygruppen/spor-react
 
+## 15.1.2
+
+### Patch Changes
+
+- 6348f4e: Update the major deviation TravelTag with the caution icon and outline.
+- 9021818: Restored the critical outline on TravelTag and added a background to the cancellation icon's center.
+
 ## 15.1.1
 
 ### Patch Changes

@@ -134,6 +134,10 @@ export const travelTagSlotRecipe = defineSlotRecipe({
         container: {
           borderRadius: "sm",
         },
+        deviationIcon: {
+          // The 18px icon extends 6px right and 7px above the tag.
+          transform: "translate(33.333333%, -38.888889%)",
+        },
         iconContainer: {
           borderRadius: "0.5625rem", // 9px
         },

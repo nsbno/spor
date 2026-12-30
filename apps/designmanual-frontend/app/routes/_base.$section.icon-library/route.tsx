@@ -4,6 +4,7 @@ import { LoaderFunctionArgs, useLoaderData } from "react-router";
 
 import { PortableText } from "~/features/portable-text/PortableText";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 import { SearchBar } from "./SearchBar";
 import { SearchFilterProvider } from "./SearchFilterContext";
@@ -24,10 +25,9 @@ type SanityArticle = {
   content: unknown[];
 };
 
-export const loader = async ({ url }: LoaderFunctionArgs) => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
   const sanityClient = getClient();
-  const draftMode =
-    url.searchParams.get("sanity-preview-perspective") === "drafts";
+  const draftMode = await isDraftMode(request);
 
   const article = await sanityClient.fetch<SanityArticle>(
     `*[_type == "article" && slug.current == "icon-library"][0] {

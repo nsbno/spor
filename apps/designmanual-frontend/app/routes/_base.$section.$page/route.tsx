@@ -21,6 +21,7 @@ import {
 import { PortableText } from "~/features/portable-text/PortableText";
 import { useHeaderOffset } from "~/root/layout/HeaderOffsetContext";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 
@@ -32,9 +33,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     throw new Error("Expected params.page");
   }
   const draftId = new URL(request.url).searchParams.get("preview") ?? null;
-  const draftMode =
-    new URL(request.url).searchParams.get("sanity-preview-perspective") ===
-    "drafts";
+  const draftMode = await isDraftMode(request);
 
   const query = groq`*[_type == "page" && slug.current == $page][0] {
     _id,

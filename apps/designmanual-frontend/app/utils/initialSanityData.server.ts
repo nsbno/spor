@@ -53,7 +53,7 @@ export type InitialSanityData = {
   menus: Menu[];
   siteSettings: SiteSettings;
 };
-export const getInitialSanityData = async (stega = false) => {
+export const getInitialSanityData = async (draftMode = false) => {
   return getClient().fetch<InitialSanityData>(
     `{
       "sections": *[_type == "section"] { 
@@ -119,6 +119,9 @@ export const getInitialSanityData = async (stega = false) => {
       }
     }`,
     {},
-    { stega },
+    {
+      perspective: draftMode ? "previewDrafts" : "published",
+      stega: draftMode,
+    },
   );
 };

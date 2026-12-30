@@ -15,6 +15,7 @@ import { PortableText } from "~/features/portable-text/PortableText";
 import { useHeaderOffset } from "~/root/layout/HeaderOffsetContext";
 import { useBrand } from "~/utils/brand";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 import { RightSidebar } from "../_base/right-sidebar/RightSidebar";
 import { AnimationTokens } from "./AnimationTokens";
@@ -43,10 +44,9 @@ type SanityArticle = {
   content: unknown[];
 };
 
-export const loader = async ({ url }: LoaderFunctionArgs) => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
   const sanityClient = getClient();
-  const draftMode =
-    url.searchParams.get("sanity-preview-perspective") === "drafts";
+  const draftMode = await isDraftMode(request);
 
   const article = await sanityClient.fetch<SanityArticle>(
     `*[_type == "article" && slug.current == "design-tokens"][0] {

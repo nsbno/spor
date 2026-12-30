@@ -16,6 +16,7 @@ import {
 } from "react-router";
 
 import { PortableText } from "~/features/portable-text/PortableText";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 import { Filters } from "./filters";
 import { IllustationGrid } from "./illustration-grid";
@@ -51,7 +52,7 @@ function getUrlWithIllustrationSearchParameters(url: URL): URL | null {
   return changed ? url : null;
 }
 
-export const loader = async ({ url }: LoaderFunctionArgs) => {
+export const loader = async ({ request, url }: LoaderFunctionArgs) => {
   const updatedUrl = getUrlWithIllustrationSearchParameters(new URL(url));
   if (updatedUrl) {
     return redirect(
@@ -59,8 +60,7 @@ export const loader = async ({ url }: LoaderFunctionArgs) => {
     );
   }
 
-  const draftMode =
-    url.searchParams.get("sanity-preview-perspective") === "drafts";
+  const draftMode = await isDraftMode(request);
 
   const illustrations = await getIllustrationsQuery(url.toString(), draftMode);
   const article = await getArticlesQuery(draftMode);

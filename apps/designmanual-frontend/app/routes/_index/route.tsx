@@ -18,11 +18,10 @@ import {
 } from "~/features/cms/sanity/query";
 import { PortableText } from "~/features/portable-text/PortableText";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const draftMode =
-    new URL(request.url).searchParams.get("sanity-preview-perspective") ===
-    "drafts";
+  const draftMode = await isDraftMode(request);
 
   const query = groq`*[_type == "section" && default == true] {
     _id,

@@ -15,6 +15,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  type ShouldRevalidateFunction,
   useLoaderData,
   useLocation,
   useRouteError,
@@ -31,7 +32,7 @@ import {
   setBrandInCookie,
 } from "./utils/brand-cookie.server";
 import { getInitialSanityData } from "./utils/initialSanityData.server";
-import { previewContext } from "./utils/sanity/preview";
+import { isDraftMode, previewContext } from "./utils/sanity/preview";
 import { urlBuilder } from "./utils/sanity/utils";
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
@@ -95,17 +96,15 @@ export const links: LinksFunction = () => {
   return [
     {
       rel: "icon",
-      href: "/favicon.svg",
-      type: "image/svg+xml",
+      href: "/favicon.ico",
+      type: "image/x-icon",
     },
     ...fonts,
   ];
 };
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-  const draftMode =
-    new URL(request.url).searchParams.get("sanity-preview-perspective") ===
-    "drafts";
+  const draftMode = await isDraftMode(request);
   const initialSanityData = await getInitialSanityData(draftMode);
   const brand = await getBrandFromCookie(request.headers.get("cookie") ?? "");
 
@@ -140,6 +139,23 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     readToken,
     env: process.env.VITE_ENVIRONMENT || "dev",
   };
+};
+
+/**
+ * The root data doesn't depend on the path, so don't reload it on navigation.
+ * Form submissions, explicit revalidation and draft previews still reload it.
+ */
+export const shouldRevalidate: ShouldRevalidateFunction = ({
+  currentUrl,
+  nextUrl,
+  formMethod,
+  defaultShouldRevalidate,
+}) => {
+  const isNavigation = !formMethod && currentUrl.href !== nextUrl.href;
+  const involvesDrafts = [currentUrl, nextUrl].some(
+    (url) => url.searchParams.get("sanity-preview-perspective") === "drafts",
+  );
+  return isNavigation && !involvesDrafts ? false : defaultShouldRevalidate;
 };
 
 /**

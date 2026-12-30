@@ -20,15 +20,19 @@ import { getIcon } from "~/utils/getIcon";
 import { useLinkProps } from "~/utils/link";
 import { sanitizeInternalHref } from "~/utils/sanitize";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   if (!params.section) {
     throw new Error("Expected params.section");
   }
+  // Requests for missing files end up here, and section slugs have no dots
+  if (params.section.includes(".")) {
+    throw new Response("Not Found", { status: 404 });
+  }
   const url = new URL(request.url);
   const draftId = url.searchParams.get("preview") ?? null;
-  const draftMode =
-    url.searchParams.get("sanity-preview-perspective") === "drafts";
+  const draftMode = await isDraftMode(request);
 
   const query = groq`*[_id == $draftId || (_type == "section" && slug.current == $section)][0] {
     _id,

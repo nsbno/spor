@@ -1,12 +1,13 @@
 import { Box, Button, slugify, Stack, Text } from "@vygruppen/spor-react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { useHeadingsMenu } from "~/utils/useHeadingsMenu";
 
 export const RightSidebar = () => {
   const rawHeadingsMenu = useHeadingsMenu();
   const onThisPageLinks = rawHeadingsMenu;
-  const isSpor = location.pathname?.includes("spor") ?? false;
+  const location = useLocation();
+  const isSpor = location.pathname.includes("spor");
 
   return (
     <Stack gap={1} as="nav" paddingLeft="3">

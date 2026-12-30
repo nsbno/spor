@@ -10,6 +10,7 @@ import { Link, LoaderFunctionArgs, useLoaderData } from "react-router";
 
 import { PortableText } from "~/features/portable-text/PortableText";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 import { urlBuilder } from "~/utils/sanity/utils";
 
 type ComponentData = {
@@ -20,10 +21,7 @@ type ComponentData = {
   content: unknown[];
 };
 
-const componentsQuery = async ({ request }: LoaderFunctionArgs) => {
-  const draftMode =
-    new URL(request.url).searchParams.get("sanity-preview-perspective") ===
-    "drafts";
+const componentsQuery = async (draftMode: boolean) => {
   const query = `*[
       _type == "article" && 
       category->slug.current == "components" && 
@@ -57,13 +55,20 @@ type ArticleData = {
   content: unknown[];
 };
 
-const articleQuery = async () => {
+const articleQuery = async (draftMode: boolean) => {
   const query = `*[_type == "article" && slug.current == "overview"] {
     _id,
     title,
     content
   }[0]`;
-  const article = await getClient().fetch<ArticleData>(query);
+  const article = await getClient().fetch<ArticleData>(
+    query,
+    {},
+    {
+      perspective: draftMode ? "previewDrafts" : "published",
+      stega: draftMode,
+    },
+  );
 
   if (!article) {
     throw new Response("Not Found", { status: 404 });
@@ -71,9 +76,10 @@ const articleQuery = async () => {
   return article;
 };
 
-export const loader = async (arguments_: LoaderFunctionArgs) => {
-  const componentsPromise = componentsQuery(arguments_);
-  const articlePromise = articleQuery();
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const draftMode = await isDraftMode(request);
+  const componentsPromise = componentsQuery(draftMode);
+  const articlePromise = articleQuery(draftMode);
   const [components, article] = await Promise.all([
     componentsPromise,
     articlePromise,

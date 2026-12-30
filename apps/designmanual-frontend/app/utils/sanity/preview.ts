@@ -38,4 +38,23 @@ async function previewContext(
   };
 }
 
-export { commitSession, destroySession, getSession, previewContext };
+/**
+ * Drafts bypass the API CDN and show unpublished content, so the query
+ * parameter only counts together with a preview session.
+ */
+async function isDraftMode(request: Request) {
+  const perspective = new URL(request.url).searchParams.get(
+    "sanity-preview-perspective",
+  );
+  if (perspective !== "drafts") return false;
+  const { preview } = await previewContext(request.headers);
+  return preview;
+}
+
+export {
+  commitSession,
+  destroySession,
+  getSession,
+  isDraftMode,
+  previewContext,
+};

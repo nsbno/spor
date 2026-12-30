@@ -26,6 +26,7 @@ import { ComponentDocs } from "~/routes/_base.$section.$category.$slug/component
 import { getIcon } from "~/utils/getIcon";
 import { ArticleBadgeType } from "~/utils/initialSanityData.server";
 import { getClient } from "~/utils/sanity/client";
+import { isDraftMode } from "~/utils/sanity/preview";
 import {
   blockContentToPlainText,
   isValidPreviewRequest,
@@ -78,9 +79,7 @@ export const loader = async ({ params, request }: LoaderFunctionArgs) => {
   if (!params.section) {
     throw new Error("Expected params.section");
   }
-  const draftMode =
-    new URL(request.url).searchParams.get("sanity-preview-perspective") ===
-    "drafts";
+  const draftMode = await isDraftMode(request);
 
   const query = groq`*[_type == "article" && category->slug.current == $categorySlug && slug.current == $articleSlug] {
     _id,

@@ -23,28 +23,30 @@ const getSortOrder = (searchParameters: URLSearchParams) => {
   return "order(title asc)";
 };
 
+// User input goes in as parameters, never into the query string itself
 const getFilter = (searchParameters: URLSearchParams) => {
   let filter = `_type == "illustration"`;
+  const parameters: Record<string, string> = {};
 
   const search = searchParameters.get("search")?.trim();
   if (search) {
-    const escaped = search.replaceAll('"', String.raw`\"`);
-    filter += ` && (title match "*${escaped}*" || tags[] match "*${escaped}*")`;
+    filter += ` && (title match $search || tags[] match $search)`;
+    parameters.search = `*${search}*`;
   }
 
   const illustrationType = searchParameters.get("illustrationType")?.trim();
   if (illustrationType && illustrationType !== "all") {
-    const escaped = illustrationType.replaceAll('"', String.raw`\"`);
-    filter += ` && illustrationType == "${escaped}"`;
+    filter += ` && illustrationType == $illustrationType`;
+    parameters.illustrationType = illustrationType;
   }
 
   const size = searchParameters.get("size")?.trim();
   if (size && size !== "all") {
-    const escaped = size.replaceAll('"', String.raw`\"`);
-    filter += ` && size == "${escaped}"`;
+    filter += ` && size == $size`;
+    parameters.size = size;
   }
 
-  return filter;
+  return { filter, parameters };
 };
 
 const getPaginationParameters = (searchParameters: URLSearchParams) => {
@@ -64,7 +66,7 @@ export const getIllustrationsQuery = async (
 ) => {
   const url = new URL(requestUrl);
 
-  const filter = getFilter(url.searchParams);
+  const { filter, parameters } = getFilter(url.searchParams);
 
   const perspective = draftMode ? "previewDrafts" : "published";
 
@@ -96,7 +98,7 @@ export const getIllustrationsQuery = async (
   const result = await sanityClient.fetch<{
     total: number;
     items: SanityIllustration[];
-  }>(groqQuery, {}, { perspective });
+  }>(groqQuery, parameters, { perspective });
 
   return {
     items: result.items,
